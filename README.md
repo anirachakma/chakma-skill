@@ -48,3 +48,9 @@ Roman Chakma only. English meanings only. Never invent a form.
 Makson-taught forms are the authority. If not in the database, say so.
 
 Made by MAXNEX Studio. Database: Supabase + Firebase (chakma-language).
+
+## Connected: Supabase + Firebase
+- `config.json` — Supabase URL/publishable key + Firebase project config
+- `scripts/sync.mjs` — sync `data/chakma.json` to Supabase, check Firebase
+- `.github/workflows/sync.yml` — GitHub Actions runs sync on every push
+- Write sync needs repo Secrets: `SUPABASE_SERVICE_KEY`, `FIREBASE_TOKEN`
