@@ -23,7 +23,8 @@ GET {Base}/rest/v1/chakma_entries?select=chakma,english&chakma=ilike.*WORD*  Hea
 ## Database (Chakma = English)
 - Tik age sale ai = It's okay then
 - Sijibo = child, my baby
-- Odey = ok; "sibo" = child; couples who love each other call each other sibo
+- Odey = ok
+- sibo = child; also what couples who love each other call each other
 - Poran = heart, piece of my heart
 - Gum jangor doa sibjibo = I am going to sleep, my baby
 - Di jone gum jey = let us both go to sleep; jey = go
