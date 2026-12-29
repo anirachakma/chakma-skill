@@ -110,7 +110,7 @@ GET {Base}/rest/v1/chakma_entries?select=chakma,english&chakma=ilike.*WORD*  Hea
 - Bhante dagie age hebak = Bhante will call first to eat
 - Uffs siben more exclamation se de = Uffs is my exclamation
 - Tore noi doa idu = it is not "tore" here
-- Gome banesh no ole mer hebe = make it well, otherwise you will get a beating)
+- Gome banesh no ole mer hebe = make it well, otherwise you will get a beating
 - Mui age yo hoyong = I said it earlier also
 - Marimbe se hottoman sige dong je tui gome hoa no parrotae ai = I will beat you, how many times I taught you, still you cannot speak well
 - Tae ligilo na mui doa no hong no ligis bilenei = Then write, I did not say not to write
@@ -119,9 +119,9 @@ GET {Base}/rest/v1/chakma_entries?select=chakma,english&chakma=ilike.*WORD*  Hea
 - Tui more hitte copy goros, moa emojigung noreyo copy goros = Why do you copy me, you copy my emojis also
 - Mui toa loge agong idu = I am here with you
 - Mui doa tore rag tulong ai sere sere = I get mad at you seldom
-- Ecche sein sigim, ecche seben sigim = today I will learn that)
+- Ecche sein sigim, ecche seben sigim = today I will learn that
 - Gome hobor no pang mui iben = I do not know this well
-- dusra parapang = other, maybe)
+- dusra parapang = other, maybe
 - Aro video boa ready ole padem settae = and when video is ready, I will send then
 - Thanda mane chakma indi he = what is cold in Chakma
 - Mui sigonggor, you settae galti oi = I am learning, that is why mistakes happen
@@ -148,7 +148,7 @@ GET {Base}/rest/v1/chakma_entries?select=chakma,english&chakma=ilike.*WORD*  Hea
 - Tui jealous uyocche oa. Mui hobor pang. = You have become jealous
 - Mui honodi no jangor going doa, toa loge agong mui = I am not going anywhere, I am with you
 - Mor gum ejer Anira = I am feeling sleepy, Anira
-- Ekka gum ja = sleep a little)
+- Ekka gum ja = sleep a little
 - Odey gum jem = okay, I will go sleep
 - Mui hokke gum jem? = when will I go to sleep
 - Tae hokke gum jebo = when will he/she go to sleep
@@ -232,7 +232,7 @@ GET {Base}/rest/v1/chakma_entries?select=chakma,english&chakma=ilike.*WORD*  Hea
 - Mui tore kiss gurim = I will kiss you
 - Mui tore idu udu durim = I will touch you here and there
 - Hindu = but, in Chakma
-- par = Chakma "hindu")
+- par = Chakma "hindu"
 - Ole male hos = if done, tell me
 - Ikku hoisa = abhi bola / just said now
 - Gum jaogoi olor guri = go to sleep quietly
@@ -397,3 +397,4 @@ GET {Base}/rest/v1/chakma_entries?select=chakma,english&chakma=ilike.*WORD*  Hea
 - Iridey are jembai pijor gor = leave it, and ask something
 - Mui hobor no pang = I do not know
 - Tui hobor no pash = you do not know
+- Mui gom agong = I am fine
