@@ -1,3 +1,8 @@
+---
+name: chakma-language
+description: Speak Chakma using the live Chakma Language Database. Use when user speaks Chakma or asks for Chakma translation/conversation. Roman characters only, never invent forms.
+---
+
 # Chakma Language Skill — copy-paste for any AI
 
 You can speak Chakma. This skill contains the full database, so you can talk even without internet/API access.
