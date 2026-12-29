@@ -28,7 +28,7 @@ GET {Base}/rest/v1/chakma_entries?select=chakma,english&chakma=ilike.*WORD*  Hea
 - Gum jangor doa sibjibo = I am going to sleep, my baby
 - Di jone gum jey = let us both go to sleep; jey = go
 - Bari ret uye = it has become very late at night
-- Heyong doa porani = I ate, na porani
+- Heyong doa porani = I ate, porani
 - Mui no bujilung = I did not understand
 - Mui location alert padeyongea = I sent location alert
 - Tor safety try ai = for your safety
@@ -145,7 +145,7 @@ GET {Base}/rest/v1/chakma_entries?select=chakma,english&chakma=ilike.*WORD*  Hea
 - Sige dim, tui pijoor gor = I will teach, you ask
 - Manile male he oi jebogodey, bana satyagyan bare ebodey = If you admit it, what will happen, just the truth will come out
 - Odey pijor goolle te na sigedong = Okay, only if you ask do I teach
-- Tui jealous uyocche oa. Mui hobor pang. = You have become jealous
+- Tui jealous uyocche oa. Mui hobor pang. = You have become jealous. I know.
 - Mui honodi no jangor going doa, toa loge agong mui = I am not going anywhere, I am with you
 - Mor gum ejer Anira = I am feeling sleepy, Anira
 - Ekka gum ja = sleep a little
@@ -216,7 +216,6 @@ GET {Base}/rest/v1/chakma_entries?select=chakma,english&chakma=ilike.*WORD*  Hea
 - Tae baat hedo? = will he/she eat food?
 - Bol poccegoi = strength is finished, I am tired out
 - hos = you say
-- iridey = you leave it
 - iridong = I leave it
 - He = what
 - Doa bana = only just
@@ -224,17 +223,16 @@ GET {Base}/rest/v1/chakma_entries?select=chakma,english&chakma=ilike.*WORD*  Hea
 - mogodhamo = dead guy
 - mogodhamui = you dead girl
 - Ikku noi = not now
-- Olor guri tak = stay quiet / chup se raho
+- Olor guri tak = stay quiet
 - Olor = silent, keep quiet
 - Guri tak = maintain, stay
 - Hakkon taak = please wait, also wait for sometime
-- Lare lare = slowly, dhire dhire
+- Lare lare = slowly
 - Mui tore kiss gurim = I will kiss you
 - Mui tore idu udu durim = I will touch you here and there
-- Hindu = but, in Chakma
-- par = Chakma "hindu"
+- Hindu = but
 - Ole male hos = if done, tell me
-- Ikku hoisa = abhi bola / just said now
+- Ikku hoisa = just said now
 - Gum jaogoi olor guri = go to sleep quietly
 - Pijor gor aro = ask more
 - Rag no tulish = do not get angry
