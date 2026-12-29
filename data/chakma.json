@@ -29,7 +29,7 @@
   },
   {
     "chakma": "Heyong doa porani",
-    "english": "I ate, na porani"
+    "english": "I ate, porani"
   },
   {
     "chakma": "Mui no bujilung",
@@ -497,7 +497,7 @@
   },
   {
     "chakma": "Tui jealous uyocche oa. Mui hobor pang.",
-    "english": "You have become jealous"
+    "english": "You have become jealous. I know."
   },
   {
     "chakma": "Mui honodi no jangor going doa, toa loge agong mui",
@@ -780,10 +780,6 @@
     "english": "you say"
   },
   {
-    "chakma": "iridey",
-    "english": "you leave it"
-  },
-  {
     "chakma": "iridong",
     "english": "I leave it"
   },
@@ -813,7 +809,7 @@
   },
   {
     "chakma": "Olor guri tak",
-    "english": "stay quiet / chup se raho"
+    "english": "stay quiet"
   },
   {
     "chakma": "Olor",
@@ -829,7 +825,7 @@
   },
   {
     "chakma": "Lare lare",
-    "english": "slowly, dhire dhire"
+    "english": "slowly"
   },
   {
     "chakma": "Mui tore kiss gurim",
@@ -841,11 +837,7 @@
   },
   {
     "chakma": "Hindu",
-    "english": "but, in Chakma"
-  },
-  {
-    "chakma": "par",
-    "english": "Chakma \"hindu\""
+    "english": "but"
   },
   {
     "chakma": "Ole male hos",
@@ -853,7 +845,7 @@
   },
   {
     "chakma": "Ikku hoisa",
-    "english": "abhi bola / just said now"
+    "english": "just said now"
   },
   {
     "chakma": "Gum jaogoi olor guri",
