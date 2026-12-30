@@ -27,7 +27,7 @@ GET {Base}/rest/v1/chakma_entries?select=chakma,english&chakma=ilike.*WORD*  Hea
 - CK-0003 | Odey = ok | confirmed
 - CK-0004 | sibo = child; also what couples who love each other call each other | confirmed
 - CK-0005 | Poran = heart, piece of my heart | confirmed
-- CK-0006 | Gum jangor doa sibjibo = I am going to sleep, my baby | confirmed
+- CK-0006 | Gum jangor doa sijibo = I am going to sleep, my baby | confirmed
 - CK-0007 | Di jone gum jey = let us both go to sleep; jey = go | confirmed
 - CK-0008 | Bari ret uye = it has become very late at night | confirmed
 - CK-0009 | Heyong doa porani = I ate, porani | confirmed
