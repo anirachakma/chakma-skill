@@ -3,7 +3,7 @@ name: chakma-language
 description: Speak Chakma using the live Chakma Language Database. Use when user speaks Chakma or asks for Chakma translation/conversation. Roman characters only, never invent forms.
 ---
 
-# Chakma Language Skill v1.1.0 — copy-paste for any AI
+# Chakma Language Skill v1.2.0 — copy-paste for any AI
 
 ## Rules (Claude teaching applied, Makson authority)
 - Roman Chakma only. English meanings only.
@@ -13,7 +13,7 @@ description: Speak Chakma using the live Chakma Language Database. Use when user
 - Unknown: say in English "This is not in the database yet." Do not guess from Hindi/Bengali/Assamese. Closest entry only with its own meaning labelled.
 - Variants: accept variant spelling when reading, reply with one database spelling, list variants if asked.
 - Reply: Chakma, then English meaning in brackets.
-- Every database update = new version + backup snapshot. v1.1.0, 378 entries, 29 Dec 2026.
+- Every database update = new version + backup snapshot. v1.2.0, 509 entries, 1 Jan 2027.
 
 ## Live API (optional)
 Base: https://zbmvjdasxbtynwpxszil.supabase.co
@@ -42,7 +42,7 @@ GET {Base}/rest/v1/chakma_entries?select=chakma,english&chakma=ilike.*WORD*  Hea
 - CK-0018 | Dos ta baji porendi = after 10 o clock | confirmed
 - CK-0019 | Mui tottund pijor gocchongey = I ask from you / I asked you | confirmed
 - CK-0020 | Mui tore hoyong = I told you / I said to you | confirmed
-- CK-0021 | Tui more heyocche = you told me | confirmed
+- CK-0021 | Tui more hoyocche = you told me | confirmed
 - CK-0022 | Tui more hoyongay = you told me | confirmed
 - CK-0023 | Tui more hoyocche = you told me | confirmed
 - CK-0024 | Ari pijor gorong/gurim = ask more, I ask / I will ask | confirmed
@@ -58,7 +58,7 @@ GET {Base}/rest/v1/chakma_entries?select=chakma,english&chakma=ilike.*WORD*  Hea
 - CK-0034 | Mui hokke tore bejal gocchongey hode? = when did I make it complicated for you, tell me | confirmed
 - CK-0035 | Sibeni bejal noi doa = these are not complicated | confirmed
 - CK-0036 | Ecche hudu jeyoch nahi tui? = did you go anywhere today? | confirmed
-- CK-0037 | Ecche hudu hudu jeyong, honor no pash nahi tui? = where all did I go today, did you not see? pash = see | confirmed
+- CK-0037 | Ecche hudu hudu jeyong, hobor no pash nahi tui? = where all did I go today, did you not see? pash = see | confirmed
 - CK-0038 | hobor no pash nahi tui = did you not get/see the news/info | confirmed
 - CK-0039 | Hobor pang mui = I got the news/info | confirmed
 - CK-0040 | hobor pang = yes I do know | confirmed
@@ -400,3 +400,139 @@ GET {Base}/rest/v1/chakma_entries?select=chakma,english&chakma=ilike.*WORD*  Hea
 - CK-0376 | Mui gom agong = I am fine | confirmed
 - CK-0377 | mui hiccho no gorongor = I am doing nothing | confirmed
 - CK-0378 | hobor = news | confirmed
+- CK-0379 | Tui baat heyocche nahi? = Did you eat rice or not? | confirmed
+- CK-0380 | Tui more hoyocche, mui hobor pang = You told me, I know | confirmed
+- CK-0381 | Mui tore hom, tui hobor no pash = I will tell you, you do not know | confirmed
+- CK-0382 | Ami hoda hor, tumi hoda hotte = We are talking, you all are talking | confirmed
+- CK-0383 | Iben judo, iben gom = This is different, this is good | confirmed
+- CK-0384 | Mui gum jangor doa sijibo = I am going to sleep, my baby | confirmed
+- CK-0385 | Tui ikke hi goror? = What are you doing now? | confirmed
+- CK-0386 | Mui baat hem, tae baat hebo = I will eat rice, he/she will eat rice | confirmed
+- CK-0387 | Tarai hoda hadon, ami hoda hor = They are talking, we are talking | confirmed
+- CK-0388 | Mui hoda hongor, tui hobor pash = I am talking, you know | confirmed
+- CK-0389 | Tae hoda har, ami hobor no pey = He/she is talking, we do not know | confirmed
+- CK-0390 | Mui baat heyong, tui baat no heyocche = I ate rice, you did not eat rice | confirmed
+- CK-0391 | Tumi hoda hotte nahi? = Are you all talking or not? | confirmed
+- CK-0392 | Mui tore hakke hom, ikku no hom = I will tell you later, I will not tell now | confirmed
+- CK-0393 | Iben gom, iben judo gom = This is good, this is differently good | confirmed
+- CK-0394 | Tarai baat hadon, mui baat hangor = They are eating rice, I am eating rice | confirmed
+- CK-0395 | Tui more hobe, mui hobor pang = You will tell me, I know | confirmed
+- CK-0396 | Ami gum jebong, tumi gum jeba = We will go to sleep, you all will go to sleep | confirmed
+- CK-0397 | Mui sijibo, tui poran = I am sijibo, you are poran | confirmed
+- CK-0398 | Mui hakke baat hem = I will eat rice later | confirmed
+- CK-0399 | Tui hakke more hobe nahi? = Will you tell me later? | confirmed
+- CK-0400 | Ami hobor no pey, tumi hobor poa = We do not know, you all know | confirmed
+- CK-0401 | Tae judo, mui judo = He/she is different, I am different | confirmed
+- CK-0402 | Mui ikku gum jangor, hakke hoda hom = I am going to sleep now, I will talk later | confirmed
+- CK-0403 | Tarai hoyond, ami hoye = They told, we told | confirmed
+- CK-0404 | Tui baat hebe, mui baat heyong = You will eat rice, I ate rice | confirmed
+- CK-0405 | Mui tore hoyong, tui hobor no pash = I told you, you do not know | confirmed
+- CK-0406 | Iben sijibo gom, iben poran gom = This sijibo is good, this poran is good | confirmed
+- CK-0407 | Ami hakke jebong, ikku hoda hor = We will go later, we are talking now | confirmed
+- CK-0408 | Mui ecche baat heyong = I ate rice today | confirmed
+- CK-0409 | Tui ikku hoda hor = You are talking now | confirmed
+- CK-0410 | Ami hakke hoda hobong = We will talk later | confirmed
+- CK-0411 | Tae more hoye = He/she told me | confirmed
+- CK-0412 | Mui hakke gum jem = I will go to sleep later | confirmed
+- CK-0413 | Tumi hobor poa, ami hobor no pey = You all know, we do not know | confirmed
+- CK-0414 | Tui ecche more hoyocche = You told me today | confirmed
+- CK-0415 | Mui ikku judo hoda hongor = I am talking differently now | confirmed
+- CK-0416 | Tae hakke baat hebo, mui hakke baat hem = He/she will eat rice later, I will eat rice later | confirmed
+- CK-0417 | Mui ecche gum jeyong = I went to sleep today | confirmed
+- CK-0418 | Tui ikku baat hor nahi? = Are you eating rice now? | confirmed
+- CK-0419 | Tarai hakke hoda hobak = They will talk later | confirmed
+- CK-0420 | Ami ecche baat heye = We ate rice today | confirmed
+- CK-0421 | Mui ikku hobor pang, tui hobor no pash = I know now, you do not know | confirmed
+- CK-0422 | Tumi hakke gum jeba = You all will go to sleep later | confirmed
+- CK-0423 | Tae ecche more hoye, mui hobor pang = He/she told me today, I know | confirmed
+- CK-0424 | Mui ikku sijibo loi hoda hongor = I am talking with sijibo now | confirmed
+- CK-0425 | Mui hakke tore judo hoda hom = I will tell you a different talk later | confirmed
+- CK-0426 | Ami ikku gom agong, tumi gom aga = We are well now, you all are well | confirmed
+- CK-0427 | Mui ecche tore hoyong = I told you today | confirmed
+- CK-0428 | Tui ikku gum jor nahi? = Are you going to sleep now? | confirmed
+- CK-0429 | Ami hakke baat hebong = We will eat rice later | confirmed
+- CK-0430 | Tarai ecche baat heyond = They ate rice today | confirmed
+- CK-0431 | Mui ikku poran loi hoda hongor = I am talking with poran now | confirmed
+- CK-0432 | Tae hakke more hobo = He/she will tell me later | confirmed
+- CK-0433 | Tumi ecche hoda hoyo = You all talked today | confirmed
+- CK-0434 | Mui ikku judo agong = I am different now | confirmed
+- CK-0435 | Mui hakke idu em = I will come here later | confirmed
+- CK-0436 | Ami ikku hoda hor, tarai hoda hadon = We are talking now, they are talking | confirmed
+- CK-0437 | Mui ikke tolloi hoda hongor = I am talking with you now | confirmed
+- CK-0438 | Tui hiya lajor? = Why are you shy? | confirmed
+- CK-0439 | Mile lajar, morod lajar = The girl is shy, the boy is shy | confirmed
+- CK-0440 | Ami hakke KFC hinibong = We will buy KFC later | confirmed
+- CK-0441 | Mui ecche baat heyong, ikke lajang = I ate rice today, now I am shy | confirmed
+- CK-0442 | Tae more hoye, mui hobor pang = He/she told me, I know | confirmed
+- CK-0443 | Mui hakke idu em, tolloi hoda hom = I will come here later, I will talk with you | confirmed
+- CK-0444 | Tarai lajand, ami lajittee = They are shy, we are shy | confirmed
+- CK-0445 | Ami KFC hinibatte jebongoi = We will go to buy KFC | confirmed
+- CK-0446 | Mui lajang = I am shy | confirmed
+- CK-0447 | Ami iridegoi = We left it | confirmed
+- CK-0448 | Tae he uyede? = So what up? | confirmed
+- CK-0449 | Mui murim = I will die | confirmed
+- CK-0450 | Tore loi bera nejem = I will take you around with me | confirmed
+- CK-0451 | Bari bes goros tui = You are doing too much | confirmed
+- CK-0452 | Mui bari bes gorongor = I am doing too much | confirmed
+- CK-0453 | Tui bari bes goror = You are doing too much | confirmed
+- CK-0454 | Tae bari bes gorer = He/She is doing too much | confirmed
+- CK-0455 | Ami bari bes goritte = We are doing too much | confirmed
+- CK-0456 | Tumi bari bes gorotte = You all are doing too much | confirmed
+- CK-0457 | Tarai bari bes gorodond = They are doing too much | confirmed
+- CK-0458 | Ami baat hebatte jette tara gorot = We are going to their house to eat | confirmed
+- CK-0459 | Tarai baat hebatte jadond tara gorot = They are going to their house to eat | confirmed
+- CK-0460 | Tui hitte lajor? = Why are you shy? | confirmed
+- CK-0461 | guro = small kid | confirmed
+- CK-0462 | mile so = girl child | confirmed
+- CK-0463 | mile saw = look girls | confirmed
+- CK-0464 | Tui mile so boa loi baat hebe nahi? = Will you eat rice with the girl child? | confirmed
+- CK-0465 | Guro boa bera jeye = The small kid went roaming | confirmed
+- CK-0466 | Mile so boa bera jebo = The girl child will go roaming | confirmed
+- CK-0467 | Idu ai, tore mui bera nejem = Come here, I will take you roaming | confirmed
+- CK-0468 | Ami idu agi = We are here | confirmed
+- CK-0469 | Mui idu agong = I am here | confirmed
+- CK-0470 | Tumi idu ago = You all are here | confirmed
+- CK-0471 | hubot = where | confirmed
+- CK-0472 | hudu = where | confirmed
+- CK-0473 | Jei gada = Let us go to bathe | confirmed
+- CK-0474 | Hoi tenga? = How much money? | confirmed
+- CK-0475 | balok durot = very far | confirmed
+- CK-0476 | balok durot age = it is very far | confirmed
+- CK-0477 | Tara gorand balok durot age = Their house is very far | confirmed
+- CK-0478 | hanjaba = near | confirmed
+- CK-0479 | KFC hanjaba gure age nahi? = Is KFC near here? | confirmed
+- CK-0480 | Balok durot noi, hanjaba gure age = Not very far, it is near here | confirmed
+- CK-0481 | Mui tore marim = I will beat you | confirmed
+- CK-0482 | Mui no marim tore = I will not beat you | confirmed
+- CK-0483 | Tuoi more maribe na no maribe = Will you beat me or not? | confirmed
+- CK-0484 | Tui more maribe nahi? = Will you beat me? | confirmed
+- CK-0485 | Ami mundirot siyong dibar jebong = We will go to the temple to give food | confirmed
+- CK-0486 | Ami mundirottund ecchedey = We came from the temple | confirmed
+- CK-0487 | Mui mundirottund ecchongay = I came from the temple | confirmed
+- CK-0488 | Tumi mundirottund ecchodey = You all came from the temple | confirmed
+- CK-0489 | Tarai mundirottund ecchondey = They came from the temple | confirmed
+- CK-0490 | mama = mummy/mom | confirmed
+- CK-0491 | Mama hoyede tore nejebar = Mom said to take you | confirmed
+- CK-0492 | Mama hoi tenga loi hinilo? = For how much money did mom buy? | confirmed
+- CK-0493 | Mama gada jebattey hoyede = Mom said let us go to bathe | confirmed
+- CK-0494 | Mui no arim = I will not | confirmed
+- CK-0495 | Mui no parim = I will not be able | confirmed
+- CK-0496 | Tumi no ariba no ariba? = Will you all or will you all not? | confirmed
+- CK-0497 | Jemboi, no ole mer hemboi mamattund = I will go, if not I will get beaten by mom | confirmed
+- CK-0498 | Guro boa jebogoi, no ole mer hebo mamattund = The small kid will go, if not he will get beaten by mom | confirmed
+- CK-0499 | Mui Chakma hoda sigonggor = I am learning Chakma | confirmed
+- CK-0500 | Tui more sige dosh = You teach me | confirmed
+- CK-0501 | judo = different, other | confirmed
+- CK-0502 | tolloi = with you | confirmed
+- CK-0503 | molloi = with me | confirmed
+- CK-0504 | mile = girl | confirmed
+- CK-0505 | morod = boy | confirmed
+- CK-0506 | laja = shy | confirmed
+- CK-0507 | Ami hobor no pey = We do not know | confirmed
+- CK-0508 | Tumi hobor poa = You all know | confirmed
+- CK-0509 | Mui tore hakke hom = I will tell you later | confirmed
+
+## Patterns (Makson, 1 Jan 2027)
+- verb + nahi? = simple question. verb na no verb = or not question.
+- Learn verb patterns from corrections; if doubt in person/tense, ask, do not guess.
+- heyocche = you ate, hoyocche = you told. sijibo not sibjibo, hobor not honor.
