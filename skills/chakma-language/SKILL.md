@@ -3,17 +3,46 @@ name: chakma-language
 description: Speak Chakma using the live Chakma Language Database. Use when user speaks Chakma or asks for Chakma translation/conversation. Roman characters only, never invent forms.
 ---
 
-# Chakma Language Skill v1.2.0 — copy-paste for any AI
+# Chakma Language Skill v1.2.1 — copy-paste for any AI
 
-## Rules (Claude teaching applied, Makson authority)
+## Rules (Makson authority)
 - Roman Chakma only. English meanings only.
-- Lookup first: search database/API before replying. Exact copy, no spelling change.
-- Match person/tense/polarity of the entry. Do not build new sentences by swapping words/endings.
-- Status: confirmed = Makson-taught in notes; unconfirmed = in database, Makson confirmation pending — use exact form, do not present as confirmed grammar.
-- Unknown: say in English "This is not in the database yet." Do not guess from Hindi/Bengali/Assamese. Closest entry only with its own meaning labelled.
-- Variants: accept variant spelling when reading, reply with one database spelling, list variants if asked.
-- Reply: Chakma, then English meaning in brackets.
-- Every database update = new version + backup snapshot. v1.2.0, 509 entries, 1 Jan 2027.
+- Lookup first. Exact copy, no spelling change. Match person/tense.
+- Learn verb patterns from Makson corrections; if doubt in person/tense, ask Makson, do not guess.
+- Unknown: say "This is not in the database yet."
+- Every update = new version + backup. v1.2.1, 538 entries (incl. 30 grammar rules), 1 Jan 2027.
+
+## Grammar Rules (Makson-taught, updated every version — never skip)
+- verb + nahi? — GRAMMAR: verb + nahi? = simple question. Example Tui more maribe nahi? = Will you beat me? nahi is Chakma question particle, not Hindi not.
+- verb na no verb — GRAMMAR: verb na no verb = or-not question. Example Tuoi more maribe na no maribe = Will you beat me or not? Do not add nahi for or-not.
+- Mui / Tui / Tae / Ami / Tumi / Tarai — GRAMMAR persons: Mui=I, Tui=you, Tae=he/she, Ami=we, Tumi=you all, Tarai=they. Check person form before speaking; Ami form with Tui is wrong (Tui hudu jebe?, not jebongoi).
+- baat hangor / hor / har / her / hotte / hadon — GRAMMAR eat present: Mui baat hangor, Tui baat hor, Tae baat har, Ami baat her, Tumi baat hotte, Tarai baat hadon.
+- baat heyong / heyocche / heye / heye / heyo / heyond — GRAMMAR eat past: Mui baat heyong, Tui baat heyocche, Tae baat heye, Ami baat heye, Tumi baat heyo, Tarai baat heyond.
+- baat hem / hebe / hebo / hebong / heba / hebak — GRAMMAR eat future: Mui baat hem, Tui baat hebe, Tae baat hebo, Ami baat hebong, Tumi baat heba, Tarai baat hebak.
+- hoyong / hoyocche / hoye / hoye / hoyo / hoyond — GRAMMAR tell past: Mui hoyong, Tui hoyocche, Tae hoye, Ami hoye, Tumi hoyo, Tarai hoyond.
+- hoda hongor / hor / har / hor-hotte / hotte / hadon — GRAMMAR tell present: Mui hoda hongor, Tui hoda hor, Tae hoda har, Ami hoda hor / Ami hoda hotte, Tumi hoda hotte, Tarai hoda hadon.
+- hom / hobe / hobo / hobong / hoba / hobak — GRAMMAR tell future: Mui hom, Tui hobe, Tae hobo, Ami hobong, Tumi hoba, Tarai hobak.
+- lajang / lajor / lajar / lajittee / lajotte / lajand — GRAMMAR laja shy present: Mui lajang, Tui lajor, Tae lajar, Ami lajittee, Tumi lajotte, Tarai lajand.
+- lajilong / lajile / lajilo / lajilongoi / lajila / lajilak — GRAMMAR laja shy past: Mui lajilong, Tui lajile, Tae lajilo, Ami lajilongoi, Tumi lajila, Tarai lajilak.
+- lajem / lajibe / lajibo / lajibong / lajiba / lajibak — GRAMMAR laja shy future: Mui lajem, Tui lajibe, Tae lajibo, Ami lajibong, Tumi lajiba, Tarai lajibak.
+- hinim / hinibe / hinibo / hinibong / hiniba / hinibak — GRAMMAR hin- buy future: Mui hinim, Tui hinibe, Tae hinibo, Ami hinibong, Tumi hiniba, Tarai hinibak. Past Mui/Ami hinilong(oi), present Mui hinongor, Ami hinitte (not hinotte).
+- bari bes gorongor / goror / gorer / goritte / gorotte / gorodond — GRAMMAR gor- do present: Mui bari bes gorongor, Tui bari bes goror, Tae bari bes gorer, Ami bari bes goritte, Tumi bari bes gorotte, Tarai bari bes gorodond. Past gorilong/gorile/gorilo/gorilongoi/gorila/gorilak. Future gorim/goribe/goribo/goribong/goriba/goribak.
+- gor- endings — GRAMMAR DOUBT: gor- endings vary by verb (goror/gorer/goritte/gorodond vs ham gurir/gorodon). Pattern not sure, it comes — Makson. If doubt ask Makson, do not guess.
+- Mui idu agong / Ami idu agi / Tumi idu ago — GRAMMAR ag- be here: Mui idu agong=I am here, Ami idu agi=we are here (not agong), Tumi idu ago=you all are here, Tae age, Tarai agond.
+- Mui tore marim / Mui no marim tore — GRAMMAR marim: Mui tore marim=I will beat you, Mui no marim tore=I will not beat you. Future marim/maribe/maribo/maribong/mariba/maribak.
+- boa — GRAMMAR boa: helping particle like doa; boa particular par lagta hai, tui/tarai/tumi par nahi. Examples mile so boa loi, guro boa bera jeye.
+- gure — GRAMMAR gure: like in but not completely, helps complete in indirectly, helping-verb-like. Exact meaning DOUBT. Example hanjaba gure age = it is near here.
+- -batte / -bar — GRAMMAR purpose: -batte/-bar = to do. hebatte=to eat, hinibatte=to buy, dibar=to give, jebattey in Mama gada jebattey hoyede.
+- -t / -ttund — GRAMMAR place: -t = at/in (mundirot=at temple, gorot=at home), -ttund = from (mundirottund=from temple, mamattund=from mom).
+- -boi / -goi — GRAMMAR emphasis: -boi/-goi emphasis forms jemboi, jebogoi, hemboi. Example Jemboi, no ole mer hemboi mamattund.
+- hitte / hiya — GRAMMAR why: hiya=why, hitte=why in Tui hitte lajor? = Why are you shy? Use hitte there, not hiya.
+- hobor — GRAMMAR hobor = news/info/knowledge, only hobor, not honor. Hobor pang=I know, Tui hobor no pash=you do not know, Ami hobor no pey=we do not know, Tumi hobor poa=you all know.
+- sijibo — GRAMMAR sijibo correct, sibjibo wrong. Sijibo=child/my baby, sibo only for a girl.
+- heyocche / hoyocche — GRAMMAR heyocche=you ate (he-=eat), hoyocche=you told (ho-=say/tell). Do not mix.
+- hakke / idu / ikku — GRAMMAR hakke=later (double k), idu=here, ikku/ikke=now. Mui hakke idu em=I will come here later.
+- tolloi / molloi — GRAMMAR tolloi=with you, molloi=with me. Mui ikke tolloi hoda hongor=I am talking with you now.
+- sigonggor / sige dosh — GRAMMAR Mui Chakma hoda sigonggor=I am learning Chakma (not sikkor). Tui more sige dosh=You teach me.
+- jadond / gorand / noi — GRAMMAR corrections: Tarai ... jadond (not jand), Tara gorand (their house), Balok durot noi (noi here, not no).
 
 ## Live API (optional)
 Base: https://zbmvjdasxbtynwpxszil.supabase.co
@@ -44,7 +73,6 @@ GET {Base}/rest/v1/chakma_entries?select=chakma,english&chakma=ilike.*WORD*  Hea
 - CK-0020 | Mui tore hoyong = I told you / I said to you | confirmed
 - CK-0021 | Tui more hoyocche = you told me | confirmed
 - CK-0022 | Tui more hoyongay = you told me | confirmed
-- CK-0023 | Tui more hoyocche = you told me | confirmed
 - CK-0024 | Ari pijor gorong/gurim = ask more, I ask / I will ask | confirmed
 - CK-0025 | Aro pijor gorong/gurim = ask more / I will ask more | confirmed
 - CK-0026 | He pijor gotte? = what question | confirmed
@@ -138,7 +166,7 @@ GET {Base}/rest/v1/chakma_entries?select=chakma,english&chakma=ilike.*WORD*  Hea
 - CK-0114 | Por oi gelo = morning has come | confirmed
 - CK-0115 | Tui ikke hi goror = what are you doing now | confirmed
 - CK-0116 | Mui baat no hang = I have not eaten food | confirmed
-- CK-0117 | baat heyocche nahi = did you eat food or not | confirmed
+- CK-0117 | baat heyocche nahi = did you eat food? | confirmed
 - CK-0118 | Ikku hedong? = Shall we eat now | confirmed
 - CK-0119 | Muiyo no hang ebosong = I also have not eaten till now | confirmed
 - CK-0120 | Tui bekkani hobor pass. Bana manibar no taccche. = You know everything | confirmed
@@ -400,7 +428,7 @@ GET {Base}/rest/v1/chakma_entries?select=chakma,english&chakma=ilike.*WORD*  Hea
 - CK-0376 | Mui gom agong = I am fine | confirmed
 - CK-0377 | mui hiccho no gorongor = I am doing nothing | confirmed
 - CK-0378 | hobor = news | confirmed
-- CK-0379 | Tui baat heyocche nahi? = Did you eat rice or not? | confirmed
+- CK-0379 | Tui baat heyocche nahi? = Did you eat rice? | confirmed
 - CK-0380 | Tui more hoyocche, mui hobor pang = You told me, I know | confirmed
 - CK-0381 | Mui tore hom, tui hobor no pash = I will tell you, you do not know | confirmed
 - CK-0382 | Ami hoda hor, tumi hoda hotte = We are talking, you all are talking | confirmed
@@ -412,7 +440,7 @@ GET {Base}/rest/v1/chakma_entries?select=chakma,english&chakma=ilike.*WORD*  Hea
 - CK-0388 | Mui hoda hongor, tui hobor pash = I am talking, you know | confirmed
 - CK-0389 | Tae hoda har, ami hobor no pey = He/she is talking, we do not know | confirmed
 - CK-0390 | Mui baat heyong, tui baat no heyocche = I ate rice, you did not eat rice | confirmed
-- CK-0391 | Tumi hoda hotte nahi? = Are you all talking or not? | confirmed
+- CK-0391 | Tumi hoda hotte nahi? = Are you all talking? | confirmed
 - CK-0392 | Mui tore hakke hom, ikku no hom = I will tell you later, I will not tell now | confirmed
 - CK-0393 | Iben gom, iben judo gom = This is good, this is differently good | confirmed
 - CK-0394 | Tarai baat hadon, mui baat hangor = They are eating rice, I am eating rice | confirmed
@@ -531,8 +559,33 @@ GET {Base}/rest/v1/chakma_entries?select=chakma,english&chakma=ilike.*WORD*  Hea
 - CK-0507 | Ami hobor no pey = We do not know | confirmed
 - CK-0508 | Tumi hobor poa = You all know | confirmed
 - CK-0509 | Mui tore hakke hom = I will tell you later | confirmed
-
-## Patterns (Makson, 1 Jan 2027)
-- verb + nahi? = simple question. verb na no verb = or not question.
-- Learn verb patterns from corrections; if doubt in person/tense, ask, do not guess.
-- heyocche = you ate, hoyocche = you told. sijibo not sibjibo, hobor not honor.
+- CK-0510 | verb + nahi? = GRAMMAR: verb + nahi? = simple question. Example Tui more maribe nahi? = Will you beat me? nahi is Chakma question particle, not Hindi not. | confirmed
+- CK-0511 | verb na no verb = GRAMMAR: verb na no verb = or-not question. Example Tuoi more maribe na no maribe = Will you beat me or not? Do not add nahi for or-not. | confirmed
+- CK-0512 | Mui / Tui / Tae / Ami / Tumi / Tarai = GRAMMAR persons: Mui=I, Tui=you, Tae=he/she, Ami=we, Tumi=you all, Tarai=they. Check person form before speaking; Ami form with Tui is wrong (Tui hudu jebe?, not jebongoi). | confirmed
+- CK-0513 | baat hangor / hor / har / her / hotte / hadon = GRAMMAR eat present: Mui baat hangor, Tui baat hor, Tae baat har, Ami baat her, Tumi baat hotte, Tarai baat hadon. | confirmed
+- CK-0514 | baat heyong / heyocche / heye / heye / heyo / heyond = GRAMMAR eat past: Mui baat heyong, Tui baat heyocche, Tae baat heye, Ami baat heye, Tumi baat heyo, Tarai baat heyond. | confirmed
+- CK-0515 | baat hem / hebe / hebo / hebong / heba / hebak = GRAMMAR eat future: Mui baat hem, Tui baat hebe, Tae baat hebo, Ami baat hebong, Tumi baat heba, Tarai baat hebak. | confirmed
+- CK-0516 | hoyong / hoyocche / hoye / hoye / hoyo / hoyond = GRAMMAR tell past: Mui hoyong, Tui hoyocche, Tae hoye, Ami hoye, Tumi hoyo, Tarai hoyond. | confirmed
+- CK-0517 | hoda hongor / hor / har / hor-hotte / hotte / hadon = GRAMMAR tell present: Mui hoda hongor, Tui hoda hor, Tae hoda har, Ami hoda hor / Ami hoda hotte, Tumi hoda hotte, Tarai hoda hadon. | confirmed
+- CK-0518 | hom / hobe / hobo / hobong / hoba / hobak = GRAMMAR tell future: Mui hom, Tui hobe, Tae hobo, Ami hobong, Tumi hoba, Tarai hobak. | confirmed
+- CK-0519 | lajang / lajor / lajar / lajittee / lajotte / lajand = GRAMMAR laja shy present: Mui lajang, Tui lajor, Tae lajar, Ami lajittee, Tumi lajotte, Tarai lajand. | confirmed
+- CK-0520 | lajilong / lajile / lajilo / lajilongoi / lajila / lajilak = GRAMMAR laja shy past: Mui lajilong, Tui lajile, Tae lajilo, Ami lajilongoi, Tumi lajila, Tarai lajilak. | confirmed
+- CK-0521 | lajem / lajibe / lajibo / lajibong / lajiba / lajibak = GRAMMAR laja shy future: Mui lajem, Tui lajibe, Tae lajibo, Ami lajibong, Tumi lajiba, Tarai lajibak. | confirmed
+- CK-0522 | hinim / hinibe / hinibo / hinibong / hiniba / hinibak = GRAMMAR hin- buy future: Mui hinim, Tui hinibe, Tae hinibo, Ami hinibong, Tumi hiniba, Tarai hinibak. Past Mui/Ami hinilong(oi), present Mui hinongor, Ami hinitte (not hinotte). | confirmed
+- CK-0523 | bari bes gorongor / goror / gorer / goritte / gorotte / gorodond = GRAMMAR gor- do present: Mui bari bes gorongor, Tui bari bes goror, Tae bari bes gorer, Ami bari bes goritte, Tumi bari bes gorotte, Tarai bari bes gorodond. Past gorilong/gorile/gorilo/gorilongoi/gorila/gorilak. Future gorim/goribe/goribo/goribong/goriba/goribak. | confirmed
+- CK-0524 | gor- endings = GRAMMAR DOUBT: gor- endings vary by verb (goror/gorer/goritte/gorodond vs ham gurir/gorodon). Pattern not sure, it comes — Makson. If doubt ask Makson, do not guess. | confirmed
+- CK-0525 | Mui idu agong / Ami idu agi / Tumi idu ago = GRAMMAR ag- be here: Mui idu agong=I am here, Ami idu agi=we are here (not agong), Tumi idu ago=you all are here, Tae age, Tarai agond. | confirmed
+- CK-0526 | Mui tore marim / Mui no marim tore = GRAMMAR marim: Mui tore marim=I will beat you, Mui no marim tore=I will not beat you. Future marim/maribe/maribo/maribong/mariba/maribak. | confirmed
+- CK-0527 | boa = GRAMMAR boa: helping particle like doa; boa particular par lagta hai, tui/tarai/tumi par nahi. Examples mile so boa loi, guro boa bera jeye. | confirmed
+- CK-0528 | gure = GRAMMAR gure: like in but not completely, helps complete in indirectly, helping-verb-like. Exact meaning DOUBT. Example hanjaba gure age = it is near here. | confirmed
+- CK-0529 | -batte / -bar = GRAMMAR purpose: -batte/-bar = to do. hebatte=to eat, hinibatte=to buy, dibar=to give, jebattey in Mama gada jebattey hoyede. | confirmed
+- CK-0530 | -t / -ttund = GRAMMAR place: -t = at/in (mundirot=at temple, gorot=at home), -ttund = from (mundirottund=from temple, mamattund=from mom). | confirmed
+- CK-0531 | -boi / -goi = GRAMMAR emphasis: -boi/-goi emphasis forms jemboi, jebogoi, hemboi. Example Jemboi, no ole mer hemboi mamattund. | confirmed
+- CK-0532 | hitte / hiya = GRAMMAR why: hiya=why, hitte=why in Tui hitte lajor? = Why are you shy? Use hitte there, not hiya. | confirmed
+- CK-0533 | hobor = GRAMMAR hobor = news/info/knowledge, only hobor, not honor. Hobor pang=I know, Tui hobor no pash=you do not know, Ami hobor no pey=we do not know, Tumi hobor poa=you all know. | confirmed
+- CK-0534 | sijibo = GRAMMAR sijibo correct, sibjibo wrong. Sijibo=child/my baby, sibo only for a girl. | confirmed
+- CK-0535 | heyocche / hoyocche = GRAMMAR heyocche=you ate (he-=eat), hoyocche=you told (ho-=say/tell). Do not mix. | confirmed
+- CK-0536 | hakke / idu / ikku = GRAMMAR hakke=later (double k), idu=here, ikku/ikke=now. Mui hakke idu em=I will come here later. | confirmed
+- CK-0537 | tolloi / molloi = GRAMMAR tolloi=with you, molloi=with me. Mui ikke tolloi hoda hongor=I am talking with you now. | confirmed
+- CK-0538 | sigonggor / sige dosh = GRAMMAR Mui Chakma hoda sigonggor=I am learning Chakma (not sikkor). Tui more sige dosh=You teach me. | confirmed
+- CK-0539 | jadond / gorand / noi = GRAMMAR corrections: Tarai ... jadond (not jand), Tara gorand (their house), Balok durot noi (noi here, not no). | confirmed
