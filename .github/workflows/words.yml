@@ -1,0 +1,32 @@
+name: Generate words dataset
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - data/chakma.json
+permissions:
+  contents: write
+jobs:
+  words:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract word-type entries
+        run: |
+          python3 - <<'PY'
+          import json
+          entries=json.load(open('data/chakma.json'))
+          words=[e for e in entries if e.get('type')=='word']
+          words.sort(key=lambda e:e['id'])
+          with open('data/words.json','w') as f:
+              json.dump(words,f,ensure_ascii=False,indent=2)
+              f.write('\n')
+          print(len(words))
+          PY
+      - name: Commit words.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/words.json
+          git diff --cached --quiet || git commit -m "Add data/words.json word dataset"
+          git push
