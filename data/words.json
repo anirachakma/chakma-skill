@@ -1,0 +1,1305 @@
+[
+  {
+    "id": "CK-0002",
+    "chakma": "Sijibo",
+    "english": "child, my baby",
+    "type": "word",
+    "person": "unknown",
+    "tense": "unknown",
+    "polarity": "positive",
+    "variants": [],
+    "status": "confirmed",
+    "source": "Makson-taught notes.md",
+    "date": "2026-12-29",
+    "version": "1.2.3",
+    "category": "word",
+    "gender": "female (mile/sibo taught; sijibo baby)",
+    "grammar_way": "sijibo correct, sibo girl only",
+    "grammar_links": [
+      "CK-0534"
+    ],
+    "grammar_link_names": [
+      "sijibo/sibo"
+    ],
+    "grammar_link_reasons": {
+      "CK-0534": "sijibo/sibo"
+    },
+    "style_way": "sijibo correct, sibo girl only",
+    "persons": [
+      "unknown"
+    ],
+    "person_refs": [
+      "unknown"
+    ],
+    "tenses": [
+      "unknown"
+    ],
+    "particular": "none: sijibo",
+    "particular_particle": "none",
+    "particular_subject": "sijibo",
+    "verb_forms": [],
+    "verb_families": [
+      "unknown"
+    ],
+    "doubts": [
+      "person unknown",
+      "tense unknown"
+    ],
+    "connection_status": "connected_with_unknowns"
+  },
+  {
+    "id": "CK-0003",
+    "chakma": "Odey",
+    "english": "ok",
+    "type": "word",
+    "person": "unknown",
+    "tense": "unknown",
+    "polarity": "positive",
+    "variants": [],
+    "status": "confirmed",
+    "source": "Makson-taught notes.md",
+    "date": "2026-12-29",
+    "version": "1.2.3",
+    "category": "word",
+    "gender": "unknown",
+    "grammar_way": "word style; specific way unknown",
+    "grammar_links": [
+      "CK-0512"
+    ],
+    "grammar_link_names": [
+      "persons mui/tui/tae/ami/tumi/tarai"
+    ],
+    "grammar_link_reasons": {
+      "CK-0512": "person/tense connection check; specific rule unknown"
+    },
+    "style_way": "word style; specific way unknown",
+    "persons": [
+      "unknown"
+    ],
+    "person_refs": [
+      "unknown"
+    ],
+    "tenses": [
+      "unknown"
+    ],
+    "particular": "none: unknown",
+    "particular_particle": "none",
+    "particular_subject": "unknown",
+    "verb_forms": [],
+    "verb_families": [
+      "unknown"
+    ],
+    "doubts": [
+      "person unknown",
+      "specific grammar rule unknown, person/tense check only",
+      "tense unknown"
+    ],
+    "connection_status": "connected_with_unknowns"
+  },
+  {
+    "id": "CK-0004",
+    "chakma": "sibo",
+    "english": "child; also what couples who love each other call each other",
+    "type": "word",
+    "person": "unknown",
+    "tense": "unknown",
+    "polarity": "positive",
+    "variants": [],
+    "status": "confirmed",
+    "source": "Makson-taught notes.md",
+    "date": "2026-12-29",
+    "version": "1.2.3",
+    "category": "word",
+    "gender": "female (mile/sibo taught; sijibo baby)",
+    "grammar_way": "sijibo correct, sibo girl only",
+    "grammar_links": [
+      "CK-0534"
+    ],
+    "grammar_link_names": [
+      "sijibo/sibo"
+    ],
+    "grammar_link_reasons": {
+      "CK-0534": "sijibo/sibo"
+    },
+    "style_way": "sijibo correct, sibo girl only",
+    "persons": [
+      "unknown"
+    ],
+    "person_refs": [
+      "unknown"
+    ],
+    "tenses": [
+      "unknown"
+    ],
+    "particular": "none: sibo",
+    "particular_particle": "none",
+    "particular_subject": "sibo",
+    "verb_forms": [],
+    "verb_families": [
+      "unknown"
+    ],
+    "doubts": [
+      "person unknown",
+      "tense unknown"
+    ],
+    "connection_status": "connected_with_unknowns"
+  },
+  {
+    "id": "CK-0005",
+    "chakma": "Poran",
+    "english": "heart, piece of my heart",
+    "type": "word",
+    "person": "unknown",
+    "tense": "unknown",
+    "polarity": "positive",
+    "variants": [],
+    "status": "confirmed",
+    "source": "Makson-taught notes.md",
+    "date": "2026-12-29",
+    "version": "1.2.3",
+    "category": "word",
+    "gender": "unknown",
+    "grammar_way": "word style; specific way unknown",
+    "grammar_links": [
+      "CK-0512"
+    ],
+    "grammar_link_names": [
+      "persons mui/tui/tae/ami/tumi/tarai"
+    ],
+    "grammar_link_reasons": {
+      "CK-0512": "person/tense connection check; specific rule unknown"
+    },
+    "style_way": "word style; specific way unknown",
+    "persons": [
+      "unknown"
+    ],
+    "person_refs": [
+      "unknown"
+    ],
+    "tenses": [
+      "unknown"
+    ],
+    "particular": "none: poran",
+    "particular_particle": "none",
+    "particular_subject": "poran",
+    "verb_forms": [],
+    "verb_families": [
+      "unknown"
+    ],
+    "doubts": [
+      "person unknown",
+      "specific grammar rule unknown, person/tense check only",
+      "tense unknown"
+    ],
+    "connection_status": "connected_with_unknowns"
+  },
+  {
+    "id": "CK-0196",
+    "chakma": "hos",
+    "english": "you say",
+    "type": "word",
+    "person": "unknown",
+    "tense": "unknown",
+    "polarity": "positive",
+    "variants": [],
+    "status": "confirmed",
+    "source": "Makson-taught notes.md",
+    "date": "2026-12-29",
+    "version": "1.2.3",
+    "category": "word",
+    "gender": "unknown",
+    "grammar_way": "word style; specific way unknown",
+    "grammar_links": [
+      "CK-0512"
+    ],
+    "grammar_link_names": [
+      "persons mui/tui/tae/ami/tumi/tarai"
+    ],
+    "grammar_link_reasons": {
+      "CK-0512": "person/tense connection check; specific rule unknown"
+    },
+    "style_way": "word style; specific way unknown",
+    "persons": [
+      "unknown"
+    ],
+    "person_refs": [
+      "unknown"
+    ],
+    "tenses": [
+      "unknown"
+    ],
+    "particular": "none: unknown",
+    "particular_particle": "none",
+    "particular_subject": "unknown",
+    "verb_forms": [],
+    "verb_families": [
+      "unknown"
+    ],
+    "doubts": [
+      "person unknown",
+      "specific grammar rule unknown, person/tense check only",
+      "tense unknown"
+    ],
+    "connection_status": "connected_with_unknowns"
+  },
+  {
+    "id": "CK-0197",
+    "chakma": "iridong",
+    "english": "I leave it",
+    "type": "word",
+    "person": "unknown",
+    "tense": "past",
+    "polarity": "positive",
+    "variants": [],
+    "status": "confirmed",
+    "source": "Makson-taught notes.md",
+    "date": "2026-12-29",
+    "version": "1.2.3",
+    "category": "word",
+    "gender": "unknown",
+    "grammar_way": "word style; specific way unknown",
+    "grammar_links": [
+      "CK-0512"
+    ],
+    "grammar_link_names": [
+      "persons mui/tui/tae/ami/tumi/tarai"
+    ],
+    "grammar_link_reasons": {
+      "CK-0512": "person/tense connection check; specific rule unknown"
+    },
+    "style_way": "word style; specific way unknown",
+    "persons": [
+      "unknown"
+    ],
+    "person_refs": [
+      "unknown"
+    ],
+    "tenses": [
+      "past"
+    ],
+    "particular": "none: unknown",
+    "particular_particle": "none",
+    "particular_subject": "unknown",
+    "verb_forms": [],
+    "verb_families": [
+      "unknown"
+    ],
+    "doubts": [
+      "person unknown",
+      "specific grammar rule unknown, person/tense check only"
+    ],
+    "connection_status": "connected_with_unknowns"
+  },
+  {
+    "id": "CK-0198",
+    "chakma": "He",
+    "english": "what",
+    "type": "word",
+    "person": "unknown",
+    "tense": "unknown",
+    "polarity": "positive",
+    "variants": [],
+    "status": "confirmed",
+    "source": "Makson-taught notes.md",
+    "date": "2026-12-29",
+    "version": "1.2.3",
+    "category": "word",
+    "gender": "unknown",
+    "grammar_way": "word style; specific way unknown",
+    "grammar_links": [
+      "CK-0512"
+    ],
+    "grammar_link_names": [
+      "persons mui/tui/tae/ami/tumi/tarai"
+    ],
+    "grammar_link_reasons": {
+      "CK-0512": "person/tense connection check; specific rule unknown"
+    },
+    "style_way": "word style; specific way unknown",
+    "persons": [
+      "unknown"
+    ],
+    "person_refs": [
+      "unknown"
+    ],
+    "tenses": [
+      "unknown"
+    ],
+    "particular": "none: unknown",
+    "particular_particle": "none",
+    "particular_subject": "unknown",
+    "verb_forms": [],
+    "verb_families": [
+      "unknown"
+    ],
+    "doubts": [
+      "person unknown",
+      "specific grammar rule unknown, person/tense check only",
+      "tense unknown"
+    ],
+    "connection_status": "connected_with_unknowns"
+  },
+  {
+    "id": "CK-0201",
+    "chakma": "mogodhamo",
+    "english": "dead guy",
+    "type": "word",
+    "person": "unknown",
+    "tense": "unknown",
+    "polarity": "positive",
+    "variants": [],
+    "status": "confirmed",
+    "source": "Makson-taught notes.md",
+    "date": "2026-12-29",
+    "version": "1.2.3",
+    "category": "word",
+    "gender": "unknown",
+    "grammar_way": "word style; specific way unknown",
+    "grammar_links": [
+      "CK-0512"
+    ],
+    "grammar_link_names": [
+      "persons mui/tui/tae/ami/tumi/tarai"
+    ],
+    "grammar_link_reasons": {
+      "CK-0512": "person/tense connection check; specific rule unknown"
+    },
+    "style_way": "word style; specific way unknown",
+    "persons": [
+      "unknown"
+    ],
+    "person_refs": [
+      "unknown"
+    ],
+    "tenses": [
+      "unknown"
+    ],
+    "particular": "none: unknown",
+    "particular_particle": "none",
+    "particular_subject": "unknown",
+    "verb_forms": [],
+    "verb_families": [
+      "unknown"
+    ],
+    "doubts": [
+      "person unknown",
+      "specific grammar rule unknown, person/tense check only",
+      "tense unknown"
+    ],
+    "connection_status": "connected_with_unknowns"
+  },
+  {
+    "id": "CK-0202",
+    "chakma": "mogodhamui",
+    "english": "you dead girl",
+    "type": "word",
+    "person": "unknown",
+    "tense": "unknown",
+    "polarity": "positive",
+    "variants": [],
+    "status": "confirmed",
+    "source": "Makson-taught notes.md",
+    "date": "2026-12-29",
+    "version": "1.2.3",
+    "category": "word",
+    "gender": "unknown",
+    "grammar_way": "word style; specific way unknown",
+    "grammar_links": [
+      "CK-0512"
+    ],
+    "grammar_link_names": [
+      "persons mui/tui/tae/ami/tumi/tarai"
+    ],
+    "grammar_link_reasons": {
+      "CK-0512": "person/tense connection check; specific rule unknown"
+    },
+    "style_way": "word style; specific way unknown",
+    "persons": [
+      "unknown"
+    ],
+    "person_refs": [
+      "unknown"
+    ],
+    "tenses": [
+      "unknown"
+    ],
+    "particular": "none: unknown",
+    "particular_particle": "none",
+    "particular_subject": "unknown",
+    "verb_forms": [],
+    "verb_families": [
+      "unknown"
+    ],
+    "doubts": [
+      "person unknown",
+      "specific grammar rule unknown, person/tense check only",
+      "tense unknown"
+    ],
+    "connection_status": "connected_with_unknowns"
+  },
+  {
+    "id": "CK-0205",
+    "chakma": "Olor",
+    "english": "silent, keep quiet",
+    "type": "word",
+    "person": "unknown",
+    "tense": "unknown",
+    "polarity": "positive",
+    "variants": [],
+    "status": "confirmed",
+    "source": "Makson-taught notes.md",
+    "date": "2026-12-29",
+    "version": "1.2.3",
+    "category": "word",
+    "gender": "unknown",
+    "grammar_way": "word style; specific way unknown",
+    "grammar_links": [
+      "CK-0512"
+    ],
+    "grammar_link_names": [
+      "persons mui/tui/tae/ami/tumi/tarai"
+    ],
+    "grammar_link_reasons": {
+      "CK-0512": "person/tense connection check; specific rule unknown"
+    },
+    "style_way": "word style; specific way unknown",
+    "persons": [
+      "unknown"
+    ],
+    "person_refs": [
+      "unknown"
+    ],
+    "tenses": [
+      "unknown"
+    ],
+    "particular": "none: unknown",
+    "particular_particle": "none",
+    "particular_subject": "unknown",
+    "verb_forms": [],
+    "verb_families": [
+      "unknown"
+    ],
+    "doubts": [
+      "person unknown",
+      "specific grammar rule unknown, person/tense check only",
+      "tense unknown"
+    ],
+    "connection_status": "connected_with_unknowns"
+  },
+  {
+    "id": "CK-0211",
+    "chakma": "Hindu",
+    "english": "but",
+    "type": "word",
+    "person": "unknown",
+    "tense": "unknown",
+    "polarity": "positive",
+    "variants": [],
+    "status": "confirmed",
+    "source": "Makson-taught notes.md",
+    "date": "2026-12-29",
+    "version": "1.2.3",
+    "category": "word",
+    "gender": "unknown",
+    "grammar_way": "word style; specific way unknown",
+    "grammar_links": [
+      "CK-0512"
+    ],
+    "grammar_link_names": [
+      "persons mui/tui/tae/ami/tumi/tarai"
+    ],
+    "grammar_link_reasons": {
+      "CK-0512": "person/tense connection check; specific rule unknown"
+    },
+    "style_way": "word style; specific way unknown",
+    "persons": [
+      "unknown"
+    ],
+    "person_refs": [
+      "unknown"
+    ],
+    "tenses": [
+      "unknown"
+    ],
+    "particular": "none: unknown",
+    "particular_particle": "none",
+    "particular_subject": "unknown",
+    "verb_forms": [],
+    "verb_families": [
+      "unknown"
+    ],
+    "doubts": [
+      "person unknown",
+      "specific grammar rule unknown, person/tense check only",
+      "tense unknown"
+    ],
+    "connection_status": "connected_with_unknowns"
+  },
+  {
+    "id": "CK-0345",
+    "chakma": "Ej",
+    "english": "come",
+    "type": "word",
+    "person": "unknown",
+    "tense": "unknown",
+    "polarity": "positive",
+    "variants": [],
+    "status": "confirmed",
+    "source": "Makson-taught notes.md",
+    "date": "2026-12-29",
+    "version": "1.2.3",
+    "category": "word",
+    "gender": "unknown",
+    "grammar_way": "word style; specific way unknown",
+    "grammar_links": [
+      "CK-0512"
+    ],
+    "grammar_link_names": [
+      "persons mui/tui/tae/ami/tumi/tarai"
+    ],
+    "grammar_link_reasons": {
+      "CK-0512": "person/tense connection check; specific rule unknown"
+    },
+    "style_way": "word style; specific way unknown",
+    "persons": [
+      "unknown"
+    ],
+    "person_refs": [
+      "unknown"
+    ],
+    "tenses": [
+      "unknown"
+    ],
+    "particular": "none: unknown",
+    "particular_particle": "none",
+    "particular_subject": "unknown",
+    "verb_forms": [],
+    "verb_families": [
+      "unknown"
+    ],
+    "doubts": [
+      "person unknown",
+      "specific grammar rule unknown, person/tense check only",
+      "tense unknown"
+    ],
+    "connection_status": "connected_with_unknowns"
+  },
+  {
+    "id": "CK-0369",
+    "chakma": "hakke",
+    "english": "later / afterwards",
+    "type": "word",
+    "person": "unknown",
+    "tense": "unknown",
+    "polarity": "positive",
+    "variants": [],
+    "status": "confirmed",
+    "source": "Makson-taught notes.md",
+    "date": "2026-12-29",
+    "version": "1.2.3",
+    "category": "word",
+    "gender": "unknown",
+    "grammar_way": "hakke later / idu here / ikku-ikke now",
+    "grammar_links": [
+      "CK-0536"
+    ],
+    "grammar_link_names": [
+      "hakke/idu/ikku"
+    ],
+    "grammar_link_reasons": {
+      "CK-0536": "hakke/idu/ikku"
+    },
+    "style_way": "hakke later / idu here / ikku-ikke now",
+    "persons": [
+      "unknown"
+    ],
+    "person_refs": [
+      "unknown"
+    ],
+    "tenses": [
+      "unknown"
+    ],
+    "particular": "none: unknown",
+    "particular_particle": "none",
+    "particular_subject": "unknown",
+    "verb_forms": [],
+    "verb_families": [
+      "unknown"
+    ],
+    "doubts": [
+      "person unknown",
+      "tense unknown"
+    ],
+    "connection_status": "connected_with_unknowns"
+  },
+  {
+    "id": "CK-0371",
+    "chakma": "iridey",
+    "english": "leave it",
+    "type": "word",
+    "person": "unknown",
+    "tense": "unknown",
+    "polarity": "positive",
+    "variants": [],
+    "status": "confirmed",
+    "source": "Makson-taught notes.md",
+    "date": "2026-12-29",
+    "version": "1.2.3",
+    "category": "word",
+    "gender": "unknown",
+    "grammar_way": "word style; specific way unknown",
+    "grammar_links": [
+      "CK-0512"
+    ],
+    "grammar_link_names": [
+      "persons mui/tui/tae/ami/tumi/tarai"
+    ],
+    "grammar_link_reasons": {
+      "CK-0512": "person/tense connection check; specific rule unknown"
+    },
+    "style_way": "word style; specific way unknown",
+    "persons": [
+      "unknown"
+    ],
+    "person_refs": [
+      "unknown"
+    ],
+    "tenses": [
+      "unknown"
+    ],
+    "particular": "none: unknown",
+    "particular_particle": "none",
+    "particular_subject": "unknown",
+    "verb_forms": [],
+    "verb_families": [
+      "unknown"
+    ],
+    "doubts": [
+      "person unknown",
+      "specific grammar rule unknown, person/tense check only",
+      "tense unknown"
+    ],
+    "connection_status": "connected_with_unknowns"
+  },
+  {
+    "id": "CK-0372",
+    "chakma": "jembai",
+    "english": "something",
+    "type": "word",
+    "person": "unknown",
+    "tense": "future",
+    "polarity": "positive",
+    "variants": [],
+    "status": "confirmed",
+    "source": "Makson-taught notes.md",
+    "date": "2026-12-29",
+    "version": "1.2.3",
+    "category": "word",
+    "gender": "unknown",
+    "grammar_way": "word style; specific way unknown",
+    "grammar_links": [
+      "CK-0512"
+    ],
+    "grammar_link_names": [
+      "persons mui/tui/tae/ami/tumi/tarai"
+    ],
+    "grammar_link_reasons": {
+      "CK-0512": "person/tense connection check; specific rule unknown"
+    },
+    "style_way": "word style; specific way unknown",
+    "persons": [
+      "unknown"
+    ],
+    "person_refs": [
+      "unknown"
+    ],
+    "tenses": [
+      "future"
+    ],
+    "particular": "none: unknown",
+    "particular_particle": "none",
+    "particular_subject": "unknown",
+    "verb_forms": [],
+    "verb_families": [
+      "unknown"
+    ],
+    "doubts": [
+      "person unknown",
+      "specific grammar rule unknown, person/tense check only"
+    ],
+    "connection_status": "connected_with_unknowns"
+  },
+  {
+    "id": "CK-0378",
+    "chakma": "hobor",
+    "english": "news",
+    "type": "word",
+    "person": "unknown",
+    "tense": "future",
+    "polarity": "positive",
+    "variants": [],
+    "status": "confirmed",
+    "source": "Makson-taught notes.md",
+    "date": "2026-12-29",
+    "version": "1.2.3",
+    "category": "word",
+    "gender": "unknown",
+    "grammar_way": "hobor only, not honor",
+    "grammar_links": [
+      "CK-0533"
+    ],
+    "grammar_link_names": [
+      "hobor"
+    ],
+    "grammar_link_reasons": {
+      "CK-0533": "hobor"
+    },
+    "style_way": "hobor only, not honor",
+    "persons": [
+      "unknown"
+    ],
+    "person_refs": [
+      "unknown"
+    ],
+    "tenses": [
+      "future"
+    ],
+    "particular": "none: unknown",
+    "particular_particle": "none",
+    "particular_subject": "unknown",
+    "verb_forms": [],
+    "verb_families": [
+      "unknown"
+    ],
+    "doubts": [
+      "person unknown"
+    ],
+    "connection_status": "connected_with_unknowns"
+  },
+  {
+    "id": "CK-0461",
+    "chakma": "guro",
+    "english": "small kid",
+    "type": "word",
+    "person": "unknown",
+    "tense": "present",
+    "polarity": "positive",
+    "variants": [],
+    "status": "confirmed",
+    "source": "Makson-taught notes.md 31 Dec 2026-1 Jan 2027",
+    "date": "2027-01-01",
+    "version": "1.2.3",
+    "category": "word",
+    "gender": "unknown",
+    "grammar_way": "word style; specific way unknown",
+    "grammar_links": [
+      "CK-0512"
+    ],
+    "grammar_link_names": [
+      "persons mui/tui/tae/ami/tumi/tarai"
+    ],
+    "grammar_link_reasons": {
+      "CK-0512": "person/tense connection check; specific rule unknown"
+    },
+    "style_way": "word style; specific way unknown",
+    "persons": [
+      "unknown"
+    ],
+    "person_refs": [
+      "unknown"
+    ],
+    "tenses": [
+      "present"
+    ],
+    "particular": "none: guro",
+    "particular_particle": "none",
+    "particular_subject": "guro",
+    "verb_forms": [],
+    "verb_families": [
+      "unknown"
+    ],
+    "doubts": [
+      "person unknown",
+      "specific grammar rule unknown, person/tense check only"
+    ],
+    "connection_status": "connected_with_unknowns"
+  },
+  {
+    "id": "CK-0471",
+    "chakma": "hubot",
+    "english": "where",
+    "type": "word",
+    "person": "unknown",
+    "tense": "present",
+    "polarity": "positive",
+    "variants": [],
+    "status": "confirmed",
+    "source": "Makson-taught notes.md 31 Dec 2026-1 Jan 2027",
+    "date": "2027-01-01",
+    "version": "1.2.3",
+    "category": "word",
+    "gender": "unknown",
+    "grammar_way": "word style; specific way unknown",
+    "grammar_links": [
+      "CK-0512"
+    ],
+    "grammar_link_names": [
+      "persons mui/tui/tae/ami/tumi/tarai"
+    ],
+    "grammar_link_reasons": {
+      "CK-0512": "person/tense connection check; specific rule unknown"
+    },
+    "style_way": "word style; specific way unknown",
+    "persons": [
+      "unknown"
+    ],
+    "person_refs": [
+      "unknown"
+    ],
+    "tenses": [
+      "present"
+    ],
+    "particular": "none: unknown",
+    "particular_particle": "none",
+    "particular_subject": "unknown",
+    "verb_forms": [],
+    "verb_families": [
+      "unknown"
+    ],
+    "doubts": [
+      "person unknown",
+      "specific grammar rule unknown, person/tense check only"
+    ],
+    "connection_status": "connected_with_unknowns"
+  },
+  {
+    "id": "CK-0472",
+    "chakma": "hudu",
+    "english": "where",
+    "type": "word",
+    "person": "unknown",
+    "tense": "present",
+    "polarity": "positive",
+    "variants": [],
+    "status": "confirmed",
+    "source": "Makson-taught notes.md 31 Dec 2026-1 Jan 2027",
+    "date": "2027-01-01",
+    "version": "1.2.3",
+    "category": "word",
+    "gender": "unknown",
+    "grammar_way": "word style; specific way unknown",
+    "grammar_links": [
+      "CK-0512"
+    ],
+    "grammar_link_names": [
+      "persons mui/tui/tae/ami/tumi/tarai"
+    ],
+    "grammar_link_reasons": {
+      "CK-0512": "person/tense connection check; specific rule unknown"
+    },
+    "style_way": "word style; specific way unknown",
+    "persons": [
+      "unknown"
+    ],
+    "person_refs": [
+      "unknown"
+    ],
+    "tenses": [
+      "present"
+    ],
+    "particular": "none: unknown",
+    "particular_particle": "none",
+    "particular_subject": "unknown",
+    "verb_forms": [],
+    "verb_families": [
+      "unknown"
+    ],
+    "doubts": [
+      "person unknown",
+      "specific grammar rule unknown, person/tense check only"
+    ],
+    "connection_status": "connected_with_unknowns"
+  },
+  {
+    "id": "CK-0478",
+    "chakma": "hanjaba",
+    "english": "near",
+    "type": "word",
+    "person": "unknown",
+    "tense": "present",
+    "polarity": "positive",
+    "variants": [],
+    "status": "confirmed",
+    "source": "Makson-taught notes.md 31 Dec 2026-1 Jan 2027",
+    "date": "2027-01-01",
+    "version": "1.2.3",
+    "category": "word",
+    "gender": "unknown",
+    "grammar_way": "word style; specific way unknown",
+    "grammar_links": [
+      "CK-0512"
+    ],
+    "grammar_link_names": [
+      "persons mui/tui/tae/ami/tumi/tarai"
+    ],
+    "grammar_link_reasons": {
+      "CK-0512": "person/tense connection check; specific rule unknown"
+    },
+    "style_way": "word style; specific way unknown",
+    "persons": [
+      "unknown"
+    ],
+    "person_refs": [
+      "unknown"
+    ],
+    "tenses": [
+      "present"
+    ],
+    "particular": "none: unknown",
+    "particular_particle": "none",
+    "particular_subject": "unknown",
+    "verb_forms": [],
+    "verb_families": [
+      "unknown"
+    ],
+    "doubts": [
+      "person unknown",
+      "specific grammar rule unknown, person/tense check only"
+    ],
+    "connection_status": "connected_with_unknowns"
+  },
+  {
+    "id": "CK-0490",
+    "chakma": "mama",
+    "english": "mummy/mom",
+    "type": "word",
+    "person": "unknown",
+    "tense": "present",
+    "polarity": "positive",
+    "variants": [],
+    "status": "confirmed",
+    "source": "Makson-taught notes.md 31 Dec 2026-1 Jan 2027",
+    "date": "2027-01-01",
+    "version": "1.2.3",
+    "category": "word",
+    "gender": "female (mama=mom taught)",
+    "grammar_way": "word style; specific way unknown",
+    "grammar_links": [
+      "CK-0512"
+    ],
+    "grammar_link_names": [
+      "persons mui/tui/tae/ami/tumi/tarai"
+    ],
+    "grammar_link_reasons": {
+      "CK-0512": "person/tense connection check; specific rule unknown"
+    },
+    "style_way": "word style; specific way unknown",
+    "persons": [
+      "unknown"
+    ],
+    "person_refs": [
+      "unknown"
+    ],
+    "tenses": [
+      "present"
+    ],
+    "particular": "none: mama",
+    "particular_particle": "none",
+    "particular_subject": "mama",
+    "verb_forms": [],
+    "verb_families": [
+      "unknown"
+    ],
+    "doubts": [
+      "person unknown",
+      "specific grammar rule unknown, person/tense check only"
+    ],
+    "connection_status": "connected_with_unknowns"
+  },
+  {
+    "id": "CK-0501",
+    "chakma": "judo",
+    "english": "different, other",
+    "type": "word",
+    "person": "unknown",
+    "tense": "present",
+    "polarity": "positive",
+    "variants": [],
+    "status": "confirmed",
+    "source": "Makson-taught notes.md 31 Dec 2026-1 Jan 2027",
+    "date": "2027-01-01",
+    "version": "1.2.3",
+    "category": "word",
+    "gender": "unknown",
+    "grammar_way": "word style; specific way unknown",
+    "grammar_links": [
+      "CK-0512"
+    ],
+    "grammar_link_names": [
+      "persons mui/tui/tae/ami/tumi/tarai"
+    ],
+    "grammar_link_reasons": {
+      "CK-0512": "person/tense connection check; specific rule unknown"
+    },
+    "style_way": "word style; specific way unknown",
+    "persons": [
+      "unknown"
+    ],
+    "person_refs": [
+      "unknown"
+    ],
+    "tenses": [
+      "present"
+    ],
+    "particular": "none: unknown",
+    "particular_particle": "none",
+    "particular_subject": "unknown",
+    "verb_forms": [],
+    "verb_families": [
+      "unknown"
+    ],
+    "doubts": [
+      "person unknown",
+      "specific grammar rule unknown, person/tense check only"
+    ],
+    "connection_status": "connected_with_unknowns"
+  },
+  {
+    "id": "CK-0502",
+    "chakma": "tolloi",
+    "english": "with you",
+    "type": "word",
+    "person": "unknown",
+    "tense": "present",
+    "polarity": "positive",
+    "variants": [],
+    "status": "confirmed",
+    "source": "Makson-taught notes.md 31 Dec 2026-1 Jan 2027",
+    "date": "2027-01-01",
+    "version": "1.2.3",
+    "category": "word",
+    "gender": "unknown",
+    "grammar_way": "tolloi with you / molloi with me",
+    "grammar_links": [
+      "CK-0537"
+    ],
+    "grammar_link_names": [
+      "tolloi/molloi"
+    ],
+    "grammar_link_reasons": {
+      "CK-0537": "tolloi/molloi"
+    },
+    "style_way": "tolloi with you / molloi with me",
+    "persons": [
+      "unknown"
+    ],
+    "person_refs": [
+      "second_singular"
+    ],
+    "tenses": [
+      "present"
+    ],
+    "particular": "none: unknown",
+    "particular_particle": "none",
+    "particular_subject": "unknown",
+    "verb_forms": [],
+    "verb_families": [
+      "unknown"
+    ],
+    "doubts": [
+      "person unknown"
+    ],
+    "connection_status": "connected_with_unknowns"
+  },
+  {
+    "id": "CK-0503",
+    "chakma": "molloi",
+    "english": "with me",
+    "type": "word",
+    "person": "unknown",
+    "tense": "present",
+    "polarity": "positive",
+    "variants": [],
+    "status": "confirmed",
+    "source": "Makson-taught notes.md 31 Dec 2026-1 Jan 2027",
+    "date": "2027-01-01",
+    "version": "1.2.3",
+    "category": "word",
+    "gender": "unknown",
+    "grammar_way": "tolloi with you / molloi with me",
+    "grammar_links": [
+      "CK-0537"
+    ],
+    "grammar_link_names": [
+      "tolloi/molloi"
+    ],
+    "grammar_link_reasons": {
+      "CK-0537": "tolloi/molloi"
+    },
+    "style_way": "tolloi with you / molloi with me",
+    "persons": [
+      "unknown"
+    ],
+    "person_refs": [
+      "first_singular"
+    ],
+    "tenses": [
+      "present"
+    ],
+    "particular": "none: unknown",
+    "particular_particle": "none",
+    "particular_subject": "unknown",
+    "verb_forms": [],
+    "verb_families": [
+      "unknown"
+    ],
+    "doubts": [
+      "person unknown"
+    ],
+    "connection_status": "connected_with_unknowns"
+  },
+  {
+    "id": "CK-0504",
+    "chakma": "mile",
+    "english": "girl",
+    "type": "word",
+    "person": "unknown",
+    "tense": "present",
+    "polarity": "positive",
+    "variants": [],
+    "status": "confirmed",
+    "source": "Makson-taught notes.md 31 Dec 2026-1 Jan 2027",
+    "date": "2027-01-01",
+    "version": "1.2.3",
+    "category": "word",
+    "gender": "female (mile/sibo taught; sijibo baby)",
+    "grammar_way": "word style; specific way unknown",
+    "grammar_links": [
+      "CK-0512"
+    ],
+    "grammar_link_names": [
+      "persons mui/tui/tae/ami/tumi/tarai"
+    ],
+    "grammar_link_reasons": {
+      "CK-0512": "person/tense connection check; specific rule unknown"
+    },
+    "style_way": "word style; specific way unknown",
+    "persons": [
+      "unknown"
+    ],
+    "person_refs": [
+      "unknown"
+    ],
+    "tenses": [
+      "present"
+    ],
+    "particular": "none: mile",
+    "particular_particle": "none",
+    "particular_subject": "mile",
+    "verb_forms": [],
+    "verb_families": [
+      "unknown"
+    ],
+    "doubts": [
+      "person unknown",
+      "specific grammar rule unknown, person/tense check only"
+    ],
+    "connection_status": "connected_with_unknowns"
+  },
+  {
+    "id": "CK-0505",
+    "chakma": "morod",
+    "english": "boy",
+    "type": "word",
+    "person": "unknown",
+    "tense": "present",
+    "polarity": "positive",
+    "variants": [],
+    "status": "confirmed",
+    "source": "Makson-taught notes.md 31 Dec 2026-1 Jan 2027",
+    "date": "2027-01-01",
+    "version": "1.2.3",
+    "category": "word",
+    "gender": "male (morod boy taught)",
+    "grammar_way": "word style; specific way unknown",
+    "grammar_links": [
+      "CK-0512"
+    ],
+    "grammar_link_names": [
+      "persons mui/tui/tae/ami/tumi/tarai"
+    ],
+    "grammar_link_reasons": {
+      "CK-0512": "person/tense connection check; specific rule unknown"
+    },
+    "style_way": "word style; specific way unknown",
+    "persons": [
+      "unknown"
+    ],
+    "person_refs": [
+      "unknown"
+    ],
+    "tenses": [
+      "present"
+    ],
+    "particular": "none: morod",
+    "particular_particle": "none",
+    "particular_subject": "morod",
+    "verb_forms": [],
+    "verb_families": [
+      "unknown"
+    ],
+    "doubts": [
+      "person unknown",
+      "specific grammar rule unknown, person/tense check only"
+    ],
+    "connection_status": "connected_with_unknowns"
+  },
+  {
+    "id": "CK-0506",
+    "chakma": "laja",
+    "english": "shy",
+    "type": "word",
+    "person": "unknown",
+    "tense": "present",
+    "polarity": "positive",
+    "variants": [],
+    "status": "confirmed",
+    "source": "Makson-taught notes.md 31 Dec 2026-1 Jan 2027",
+    "date": "2027-01-01",
+    "version": "1.2.3",
+    "category": "word",
+    "gender": "unknown",
+    "grammar_way": "word style; specific way unknown",
+    "grammar_links": [
+      "CK-0512"
+    ],
+    "grammar_link_names": [
+      "persons mui/tui/tae/ami/tumi/tarai"
+    ],
+    "grammar_link_reasons": {
+      "CK-0512": "person/tense connection check; specific rule unknown"
+    },
+    "style_way": "word style; specific way unknown",
+    "persons": [
+      "unknown"
+    ],
+    "person_refs": [
+      "unknown"
+    ],
+    "tenses": [
+      "present"
+    ],
+    "particular": "none: unknown",
+    "particular_particle": "none",
+    "particular_subject": "unknown",
+    "verb_forms": [],
+    "verb_families": [
+      "unknown"
+    ],
+    "doubts": [
+      "person unknown",
+      "specific grammar rule unknown, person/tense check only"
+    ],
+    "connection_status": "connected_with_unknowns"
+  }
+]
