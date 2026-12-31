@@ -3,14 +3,14 @@ name: chakma-language
 description: Speak Chakma using the live Chakma Language Database. Use when user speaks Chakma or asks for Chakma translation/conversation. Roman characters only, never invent forms.
 ---
 
-# Chakma Language Skill v1.2.1 — copy-paste for any AI
+# Chakma Language Skill v1.2.2 — copy-paste for any AI
 
 ## Rules (Makson authority)
 - Roman Chakma only. English meanings only.
 - Lookup first. Exact copy, no spelling change. Match person/tense.
 - Learn verb patterns from Makson corrections; if doubt in person/tense, ask Makson, do not guess.
 - Unknown: say "This is not in the database yet."
-- Every update = new version + backup. v1.2.1, 538 entries (incl. 30 grammar rules), 1 Jan 2027.
+- Every update = new version + backup. v1.2.2, 538 entries (incl. 30 grammar rules), 1 Jan 2027.
 
 ## Grammar Rules (Makson-taught, updated every version — never skip)
 - verb + nahi? — GRAMMAR: verb + nahi? = simple question. Example Tui more maribe nahi? = Will you beat me? nahi is Chakma question particle, not Hindi not.
@@ -49,543 +49,544 @@ Base: https://zbmvjdasxbtynwpxszil.supabase.co
 Key: sb_publishable_AbQei2var1HbAxVTT1lj-Q_SROjq_RR
 GET {Base}/rest/v1/chakma_entries?select=chakma,english&chakma=ilike.*WORD*  Header: apikey: {Key}
 
-## Database (id | Chakma = English | status)
 
-- CK-0001 | Tik age sale ai = It's okay then | confirmed
-- CK-0002 | Sijibo = child, my baby | confirmed
-- CK-0003 | Odey = ok | confirmed
-- CK-0004 | sibo = child; also what couples who love each other call each other | confirmed
-- CK-0005 | Poran = heart, piece of my heart | confirmed
-- CK-0006 | Gum jangor doa sijibo = I am going to sleep, my baby | confirmed
-- CK-0007 | Di jone gum jey = let us both go to sleep; jey = go | confirmed
-- CK-0008 | Bari ret uye = it has become very late at night | confirmed
-- CK-0009 | Heyong doa porani = I ate, porani | confirmed
-- CK-0010 | Mui no bujilung = I did not understand | confirmed
-- CK-0011 | Mui location alert padeyongea = I sent location alert | confirmed
-- CK-0012 | Tor safety try ai = for your safety | confirmed
-- CK-0013 | Tor safety tey ai = for your safety | confirmed
-- CK-0014 | Mui tor sidey tai = I have concern for your safety / I am by your side for safety | confirmed
-- CK-0015 | tui gom tebede = you will stay well | confirmed
-- CK-0016 | Ikku ami jelloi = we are now going | confirmed
-- CK-0017 | Mui tor sidey tabao = I will be by your side | confirmed
-- CK-0018 | Dos ta baji porendi = after 10 o clock | confirmed
-- CK-0019 | Mui tottund pijor gocchongey = I ask from you / I asked you | confirmed
-- CK-0020 | Mui tore hoyong = I told you / I said to you | confirmed
-- CK-0021 | Tui more hoyocche = you told me | confirmed
-- CK-0022 | Tui more hoyongay = you told me | confirmed
-- CK-0024 | Ari pijor gorong/gurim = ask more, I ask / I will ask | confirmed
-- CK-0025 | Aro pijor gorong/gurim = ask more / I will ask more | confirmed
-- CK-0026 | He pijor gotte? = what question | confirmed
-- CK-0027 | Mui helle embay = I will come by tomorrow | confirmed
-- CK-0028 | Mui helle em = I will come tomorrow, like a promise | confirmed
-- CK-0029 | Tui helle no eabey nahi? = will you not come tomorrow? Both correct, different contexts | confirmed
-- CK-0030 | Bari gome sikkhos tui = you learn very well | confirmed
-- CK-0031 | Ouh porani sedok nang no sune dis more = oh porani, do not praise me so much | confirmed
-- CK-0032 | Sedok nang no sunem = okay I will not praise that much more / will not say that much | confirmed
-- CK-0033 | Aye sedok bejal tui? = why are you so complicated | confirmed
-- CK-0034 | Mui hokke tore bejal gocchongey hode? = when did I make it complicated for you, tell me | confirmed
-- CK-0035 | Sibeni bejal noi doa = these are not complicated | confirmed
-- CK-0036 | Ecche hudu jeyoch nahi tui? = did you go anywhere today? | confirmed
-- CK-0037 | Ecche hudu hudu jeyong, hobor no pash nahi tui? = where all did I go today, did you not see? pash = see | confirmed
-- CK-0038 | hobor no pash nahi tui = did you not get/see the news/info | confirmed
-- CK-0039 | Hobor pang mui = I got the news/info | confirmed
-- CK-0040 | hobor pang = yes I do know | confirmed
-- CK-0041 | Ekkore right hoyocche = now you said it right | confirmed
-- CK-0042 | Oboa ai day = it will be, then | confirmed
-- CK-0043 | Hobor no pang = I do not know | confirmed
-- CK-0044 | jadi gum jabeday = go to sleep early | confirmed
-- CK-0045 | jadi gum jeccchoi = go to sleep as soon as possible | confirmed
-- CK-0046 | jadi gum jesh = sleep early | confirmed
-- CK-0047 | jadi gummot puris = sleep early | confirmed
-- CK-0048 | jadi gumot jesh = sleep early | confirmed
-- CK-0049 | Helle jadi udi pebe = tomorrow have to wake up early | confirmed
-- CK-0050 | Hilloi heyocche? = with what did you eat? | confirmed
-- CK-0051 | Baat boda ai = rice and eggs | confirmed
-- CK-0052 | Aro murichoi ai = and chillies also / more chillies also | confirmed
-- CK-0053 | Mui helle aro bera jem = tomorrow I will go out again | confirmed
-- CK-0054 | Helle ami bbojjhanakondat jebogay = tomorrow we will go to Bojjannakonda | confirmed
-- CK-0055 | Gum ejer doa, tolloi hoda hodey bari gom lager, esonotte ebosong gum no jangey = sleep is coming, talking with you feels very good, that is why I am still not sleeping | confirmed
-- CK-0056 | muyo tolloi hoda hodey bari gom lager = me too, talking with you feels very good | confirmed
-- CK-0057 | Hottoman gom lagey? Molloi hoda hodey? = how much good does it feel, talking with me? hottoman = how much | confirmed
-- CK-0058 | Hottoman hom hobor no pang = I do not know how much to say | confirmed
-- CK-0059 | Mui no janong = I do not know | confirmed
-- CK-0060 | Hikle guri hobor pash? = how did you know / get to know | confirmed
-- CK-0061 | Tor hoda suniney hobor pang = after hearing your words I got to know | confirmed
-- CK-0062 | Monot rages, no oleh mer hebe mottund tui = remember it, otherwise you will get a beating from me | confirmed
-- CK-0063 | no maris more = do not beat me | confirmed
-- CK-0064 | Mui jadi sigim = I will learn quickly | confirmed
-- CK-0065 | Hodok din lagibo sigodey tor? = how many days will it take you to learn | confirmed
-- CK-0066 | Tui he ho sash? = what do you want to say | confirmed
-- CK-0067 | Mui mari mari sigangey = I will teach by beating | confirmed
-- CK-0068 | Mui honodi no jem = I will not go anywhere | confirmed
-- CK-0069 | Moa hoda gani no suniley marim se tore = if you do not listen to my words I will beat you | confirmed
-- CK-0070 | Toa idu agong = I am with you | confirmed
-- CK-0071 | Gome gum jesh, more sobone digis = sleep well, see me in your dream | confirmed
-- CK-0072 | Sobonot flirting gurile more maris = if I flirt in the dream with you, beat me | confirmed
-- CK-0073 | Mui tore lombodey = I will take you, in context of marriage | confirmed
-- CK-0074 | Locchoi ai more = take me | confirmed
-- CK-0075 | Locchoi ai more agendi gele = take me when that time comes | confirmed
-- CK-0076 | Lomboi ai tore, tae bere bongoi = I will take you, then we will wander | confirmed
-- CK-0077 | Helle sesh, gome gum ja = tomorrow is over/finished, sleep well | confirmed
-- CK-0078 | Jadi uttong, bhante jage dedey = I woke up early, Bhante woke me up | confirmed
-- CK-0079 | Tar he hono = then what to say | confirmed
-- CK-0080 | Tae he hono = then what to say | confirmed
-- CK-0081 | Tore pele jemboi mui ecche = I will leave you and go today | confirmed
-- CK-0082 | More pele no jesh = do not leave me and go | confirmed
-- CK-0083 | No jangor doa, aro emboi ai. Bes sidey no guris = I am not going, I will come again | confirmed
-- CK-0084 | More injam lagotte = blaming me is happening / you are pointing at me | confirmed
-- CK-0085 | Mui tore injam no lagangor = I am not blaming you | confirmed
-- CK-0086 | Tui tannebi sinukkoi lagocche = you do look like Tannebi | confirmed
-- CK-0087 | Age bhante dagei hebakke boa, tae mui hembey = first Bhante will call to eat, then I will eat | confirmed
-- CK-0088 | Bhante dagie age hebak = Bhante will call first to eat | confirmed
-- CK-0089 | Uffs siben more exclamation se de = Uffs is my exclamation | confirmed
-- CK-0090 | Tore noi doa idu = it is not "tore" here | confirmed
-- CK-0091 | Gome banesh no ole mer hebe = make it well, otherwise you will get a beating | confirmed
-- CK-0092 | Mui age yo hoyong = I said it earlier also | confirmed
-- CK-0093 | Marimbe se hottoman sige dong je tui gome hoa no parrotae ai = I will beat you, how many times I taught you, still you cannot speak well | confirmed
-- CK-0094 | Tae ligilo na mui doa no hong no ligis bilenei = Then write, I did not say not to write | confirmed
-- CK-0095 | Hokkani sikkhos ebosong? = How much did you learn till now? | confirmed
-- CK-0096 | Bana ibeni nahi = only this much | confirmed
-- CK-0097 | Tui more hitte copy goros, moa emojigung noreyo copy goros = Why do you copy me, you copy my emojis also | confirmed
-- CK-0098 | Mui toa loge agong idu = I am here with you | confirmed
-- CK-0099 | Mui doa tore rag tulong ai sere sere = I get mad at you seldom | confirmed
-- CK-0100 | Ecche sein sigim, ecche seben sigim = today I will learn that | confirmed
-- CK-0101 | Gome hobor no pang mui iben = I do not know this well | confirmed
-- CK-0102 | dusra parapang = other, maybe | confirmed
-- CK-0103 | Aro video boa ready ole padem settae = and when video is ready, I will send then | confirmed
-- CK-0104 | Thanda mane chakma indi he = what is cold in Chakma | confirmed
-- CK-0105 | Mui sigonggor, you settae galti oi = I am learning, that is why mistakes happen | confirmed
-- CK-0106 | Ekke no hosh more = do not say like this to me | confirmed
-- CK-0107 | Mui gorot jangor doa = I am going home | confirmed
-- CK-0108 | Nade ebosong no lunggoigoi = not arrived yet | confirmed
-- CK-0109 | Ode hom ai tore jekke lunggimboi = okay, I will tell you when I arrive | confirmed
-- CK-0110 | Baat hemme ikku = I will eat food now | confirmed
-- CK-0111 | Tuiyo hebe nahi? = will you eat too? | confirmed
-- CK-0112 | Ouh, era agede boa ai na, hagei = oh, there is meat there, come and eat it | confirmed
-- CK-0113 | Sep pele dibe = you will spit it out | confirmed
-- CK-0114 | Por oi gelo = morning has come | confirmed
-- CK-0115 | Tui ikke hi goror = what are you doing now | confirmed
-- CK-0116 | Mui baat no hang = I have not eaten food | confirmed
-- CK-0117 | baat heyocche nahi = did you eat food? | confirmed
-- CK-0118 | Ikku hedong? = Shall we eat now | confirmed
-- CK-0119 | Muiyo no hang ebosong = I also have not eaten till now | confirmed
-- CK-0120 | Tui bekkani hobor pass. Bana manibar no taccche. = You know everything | confirmed
-- CK-0121 | Chakma indi hoa = say it in Chakma | confirmed
-- CK-0122 | Tui sigedey more = you teach me | confirmed
-- CK-0123 | Sige dim, tui pijoor gor = I will teach, you ask | confirmed
-- CK-0124 | Manile male he oi jebogodey, bana satyagyan bare ebodey = If you admit it, what will happen, just the truth will come out | confirmed
-- CK-0125 | Odey pijor goolle te na sigedong = Okay, only if you ask do I teach | confirmed
-- CK-0126 | Tui jealous uyocche oa. Mui hobor pang. = You have become jealous. I know. | confirmed
-- CK-0127 | Mui honodi no jangor going doa, toa loge agong mui = I am not going anywhere, I am with you | confirmed
-- CK-0128 | Mor gum ejer Anira = I am feeling sleepy, Anira | confirmed
-- CK-0129 | Ekka gum ja = sleep a little | confirmed
-- CK-0130 | Odey gum jem = okay, I will go sleep | confirmed
-- CK-0131 | Mui hokke gum jem? = when will I go to sleep | confirmed
-- CK-0132 | Tae hokke gum jebo = when will he/she go to sleep | confirmed
-- CK-0133 | Ami hokke/hokkenay gum jebong = when will we go to sleep | confirmed
-- CK-0134 | Tumi hokke/hokkenay gum jeba? = when will you all go to sleep | confirmed
-- CK-0135 | Tarai hokke/hokkenay gum jebak = when will they go to sleep | confirmed
-- CK-0136 | Mui ikku/ikkunu gum jangor = I am going to sleep now | confirmed
-- CK-0137 | Tui gum jor = you are going to sleep | confirmed
-- CK-0138 | Tae ikku gum jar = he/she is going to sleep now | confirmed
-- CK-0139 | Ami ikku gum jer = we are going to sleep now | confirmed
-- CK-0140 | Tumi ikku/ikkunu gum jotte = you all are going to sleep now | confirmed
-- CK-0141 | Tarai ikku gum jadon = they are going to sleep now | confirmed
-- CK-0142 | Mui gum jeyong = I went to sleep / I slept | confirmed
-- CK-0143 | Tae gum jeye/jeyegoi = he/she went to sleep | confirmed
-- CK-0144 | Ami gum jeye = we went to sleep | confirmed
-- CK-0145 | Tumi gum jeyogoi = you all went to sleep | confirmed
-- CK-0146 | Tarai gum jeyongoi = they went to sleep | confirmed
-- CK-0147 | Mui gum no jem = I will not go to sleep | confirmed
-- CK-0148 | Tui gum no jebedey = you will not go to sleep | confirmed
-- CK-0149 | Tae gum no jebo/jebodey = he/she will not go to sleep | confirmed
-- CK-0150 | Ami gum no jebong = we will not go to sleep | confirmed
-- CK-0151 | Tumi gum no jebadey = you all will not go to sleep | confirmed
-- CK-0152 | Tarai gum no jebak = they will not go to sleep | confirmed
-- CK-0153 | Mui gum jedung nahi? = shall I go to sleep? | confirmed
-- CK-0154 | Tui gum jede nahi? = will you go to sleep? | confirmed
-- CK-0155 | Tae gum jebodey nahi? = will he/she go to sleep? | confirmed
-- CK-0156 | Gum jedong nahi ami? = shall we go to sleep? | confirmed
-- CK-0157 | Tae tumi gum jeda nahi? = so, will you all go to sleep? | confirmed
-- CK-0158 | Tae tarai gum jebak? = so, will they go to sleep? | confirmed
-- CK-0159 | Gum ja = go to sleep | confirmed
-- CK-0160 | Tumi gum joa = you all go to sleep | confirmed
-- CK-0161 | Gum no jesh = do not go to sleep | confirmed
-- CK-0162 | Gum no jebadey = do not go to sleep | confirmed
-- CK-0163 | Tor gum ejer na no ejer = are you feeling sleepy or not | confirmed
-- CK-0164 | Tar gum ejer = he/she is feeling sleepy | confirmed
-- CK-0165 | Amar gum ejer = we are feeling sleepy | confirmed
-- CK-0166 | Tomar gum ejer = you all are feeling sleepy | confirmed
-- CK-0167 | Tarar bekkunor gum ejer = they all are feeling sleepy | confirmed
-- CK-0168 | Mui baat hangor = I am eating food | confirmed
-- CK-0169 | Tui baat hor = you are eating food | confirmed
-- CK-0170 | Tae baat har = he/she is eating food | confirmed
-- CK-0171 | Ami baat her = we are eating food | confirmed
-- CK-0172 | Tumi baat hotte = you all are eating food | confirmed
-- CK-0173 | Tarai baat hadon = they are eating food | confirmed
-- CK-0174 | Mui baat he poreyong = I have eaten food / I finished eating | confirmed
-- CK-0175 | Tui baat he poreyocch = you have eaten food | confirmed
-- CK-0176 | Tae baat he poreye = he/she has eaten food | confirmed
-- CK-0177 | Ami baat he poreye = we have eaten food | confirmed
-- CK-0178 | Tumi baat he poreye = you all have eaten food | confirmed
-- CK-0179 | Tarai baat he poreyond = they have eaten food | confirmed
-- CK-0180 | Mui baat hem = I will eat rice | confirmed
-- CK-0181 | Tui baat hebe = you will eat rice | confirmed
-- CK-0182 | Tae baat hebo = he/she will eat rice | confirmed
-- CK-0183 | Ami baat hebong = we will eat rice | confirmed
-- CK-0184 | Tumi baat heba = you all will eat rice | confirmed
-- CK-0185 | Tarai baat hebak = they will eat rice | confirmed
-- CK-0186 | Mui baat no hem = I will not eat rice | confirmed
-- CK-0187 | Tui baat no hebedey = you will not eat rice | confirmed
-- CK-0188 | Tae baat no hebodey = he/she will not eat rice | confirmed
-- CK-0189 | Ami baat no hebong = we will not eat rice | confirmed
-- CK-0190 | Tumi baat no hebadey = you all, do not eat rice | confirmed
-- CK-0191 | Tarai baat no hebak = they will not eat rice | confirmed
-- CK-0192 | Mui baat hedung nahi? = shall I eat rice? | confirmed
-- CK-0193 | Baat hede? = will you eat food? | confirmed
-- CK-0194 | Tae baat hedo? = will he/she eat food? | confirmed
-- CK-0195 | Bol poccegoi = strength is finished, I am tired out | confirmed
-- CK-0196 | hos = you say | confirmed
-- CK-0197 | iridong = I leave it | confirmed
-- CK-0198 | He = what | confirmed
-- CK-0199 | Doa bana = only just | confirmed
-- CK-0200 | Rag uyoch = became angry / anger happened | confirmed
-- CK-0201 | mogodhamo = dead guy | confirmed
-- CK-0202 | mogodhamui = you dead girl | confirmed
-- CK-0203 | Ikku noi = not now | confirmed
-- CK-0204 | Olor guri tak = stay quiet | confirmed
-- CK-0205 | Olor = silent, keep quiet | confirmed
-- CK-0206 | Guri tak = maintain, stay | confirmed
-- CK-0207 | Hakkon taak = please wait, also wait for sometime | confirmed
-- CK-0208 | Lare lare = slowly | confirmed
-- CK-0209 | Mui tore kiss gurim = I will kiss you | confirmed
-- CK-0210 | Mui tore idu udu durim = I will touch you here and there | confirmed
-- CK-0211 | Hindu = but | confirmed
-- CK-0212 | Ole male hos = if done, tell me | confirmed
-- CK-0213 | Ikku hoisa = just said now | confirmed
-- CK-0214 | Gum jaogoi olor guri = go to sleep quietly | confirmed
-- CK-0215 | Pijor gor aro = ask more | confirmed
-- CK-0216 | Rag no tulish = do not get angry | confirmed
-- CK-0217 | Ikku mui ham gorongotte = I am working now | confirmed
-- CK-0218 | Tui ikku ham goror = you are working now | confirmed
-- CK-0219 | Tae ikku ham gorer = he/she is working now | confirmed
-- CK-0220 | Ami ikku ham gurir = we are working now | confirmed
-- CK-0221 | Tumi ikku ham gorotte = you all are working now | confirmed
-- CK-0222 | Tarai ikku ham gorodon = they are working now | confirmed
-- CK-0223 | Mui ham gocchongey = I worked | confirmed
-- CK-0224 | Tui ham gocchocche = you worked | confirmed
-- CK-0225 | Tae ham gocche = he/she worked | confirmed
-- CK-0226 | Ami ham gocche = we worked | confirmed
-- CK-0227 | Tumi ham goccho = you all worked | confirmed
-- CK-0228 | Tarai ham gocchond = they worked | confirmed
-- CK-0229 | Mui ham gurim = I will work | confirmed
-- CK-0230 | Tui ham guribe = you will work | confirmed
-- CK-0231 | Tae ham guribo = he/she will work | confirmed
-- CK-0232 | Ami ham guribong = we will work | confirmed
-- CK-0233 | Tumi ham guriba = you all will work | confirmed
-- CK-0234 | Tarai ham guribak = they will work | confirmed
-- CK-0235 | Mui ham no gurim = I will not work | confirmed
-- CK-0236 | Tui ham no guribedey = you will not work | confirmed
-- CK-0237 | Tae ham no guribodey = he/she will not work | confirmed
-- CK-0238 | Ami ham no guribong = we will not work | confirmed
-- CK-0239 | Tumi ham no guribadey = you all, do not work | confirmed
-- CK-0240 | Tarai ham no guribak = they will not work | confirmed
-- CK-0241 | Mui ham guridung nahi? = shall I work? | confirmed
-- CK-0242 | Tui ham guride nahi? = will you work? | confirmed
-- CK-0243 | Tae ham gurido nahi? = will he/she work? | confirmed
-- CK-0244 | Ami ham guridong nahi? = shall we work? | confirmed
-- CK-0245 | Tumi ham gurida nahi? = will you all work? | confirmed
-- CK-0246 | Tarai ham guribak nahi? = will they work? | confirmed
-- CK-0247 | Ham gor = work / do the work | confirmed
-- CK-0248 | Tumi ham goroa = you all, work | confirmed
-- CK-0249 | Ham no guris = do not work | confirmed
-- CK-0250 | Mui ikku video bananggor = I am making a video now | confirmed
-- CK-0251 | Tui ikku video banor = you are making a video now | confirmed
-- CK-0252 | Tae ikku video banar = he/she is making a video now | confirmed
-- CK-0253 | Ami ikku video baner = we are making a video now | confirmed
-- CK-0254 | Tumi ikku video banotte = you all are making a video now | confirmed
-- CK-0255 | Tarai ikku video banodon = they are making a video now | confirmed
-- CK-0256 | Mui video baneyong = I made a video | confirmed
-- CK-0257 | Tui video baneyocche = you made a video | confirmed
-- CK-0258 | Tae video baneye = he/she made a video | confirmed
-- CK-0259 | Ami video baneye = we made a video | confirmed
-- CK-0260 | Tumi video baneyo = you all made a video | confirmed
-- CK-0261 | Tarai video baneyond = they made a video | confirmed
-- CK-0262 | Mui video banem = I will make a video | confirmed
-- CK-0263 | Tui video banebe = you will make a video | confirmed
-- CK-0264 | Tae video banebo = he/she will make a video | confirmed
-- CK-0265 | Ami video banebong = we will make a video | confirmed
-- CK-0266 | Tumi video baneda = you all will make a video | confirmed
-- CK-0267 | Tarai video banebak = they will make a video | confirmed
-- CK-0268 | Mui video no banem = I will not make a video | confirmed
-- CK-0269 | Tui video no banebedey = you will not make a video | confirmed
-- CK-0270 | Tae video no banebodey = he/she will not make a video | confirmed
-- CK-0271 | Ami video no banebong = we will not make a video | confirmed
-- CK-0272 | Tumi video no banebadey = you all, do not make a video | confirmed
-- CK-0273 | Tarai video no banebak = they will not make a video | confirmed
-- CK-0274 | Mui video banedung nahi? = shall I make a video? | confirmed
-- CK-0275 | Tui video banede nahi? = will you make a video? | confirmed
-- CK-0276 | Tae video banedo nahi? = will he/she make a video? | confirmed
-- CK-0277 | Ami video banedong nahi? = shall we make a video? | confirmed
-- CK-0278 | Tumi video baneda nahi? = will you all make a video? | confirmed
-- CK-0279 | Tarai video banebak nahi? = will they make a video? | confirmed
-- CK-0280 | Video bana = make a video | confirmed
-- CK-0281 | Tumi video banoa = you all, make a video | confirmed
-- CK-0282 | Video no banesh = do not make a video | confirmed
-- CK-0283 | Mui ikku jangor = I am going now | confirmed
-- CK-0284 | Tui ikku jor = you are going now | confirmed
-- CK-0285 | Tae ikku jar = he/she is going now | confirmed
-- CK-0286 | Ami ikku jer = we are going now | confirmed
-- CK-0287 | Tumi ikku jotte = you all are going now | confirmed
-- CK-0288 | Tarai ikku jadon = they are going now | confirmed
-- CK-0289 | Mui jeyong = I went | confirmed
-- CK-0290 | Tui jeyoch = you went | confirmed
-- CK-0291 | Tae jeye = he/she went | confirmed
-- CK-0292 | Ami jeye = we went | confirmed
-- CK-0293 | Tumi jeyogoi = you all went | confirmed
-- CK-0294 | Tarai jeyondoi = they went | confirmed
-- CK-0295 | Mui jem = I will go | confirmed
-- CK-0296 | Tui jebe = you will go | confirmed
-- CK-0297 | Tae jebo = he/she will go | confirmed
-- CK-0298 | Ami jebong = we will go | confirmed
-- CK-0299 | Tumi jeba = you all will go | confirmed
-- CK-0300 | Tarai jebak = they will go | confirmed
-- CK-0301 | Mui no jem = I will not go | confirmed
-- CK-0302 | Tui no jebedey = you will not go | confirmed
-- CK-0303 | Tae no jebodey = he/she will not go | confirmed
-- CK-0304 | Ami no jebong = we will not go | confirmed
-- CK-0305 | Tumi no jebadey = you all, do not go | confirmed
-- CK-0306 | Tarai no jebak = they will not go | confirmed
-- CK-0307 | Mui jedung nahi? = shall I go? | confirmed
-- CK-0308 | Tui jede nahi? = will you go? | confirmed
-- CK-0309 | Tae jedo nahi? = will he/she go? | confirmed
-- CK-0310 | Ami jedong nahi? = shall we go? | confirmed
-- CK-0311 | Tumi jeda nahi? = will you all go? | confirmed
-- CK-0312 | Tarai jebak nahi? = will they go? | confirmed
-- CK-0313 | Tumi joa = you all, go | confirmed
-- CK-0314 | No jesh = do not go | confirmed
-- CK-0315 | Mui ikku ejongor = I am coming now | confirmed
-- CK-0316 | Tui ikku ejor = you are coming now | confirmed
-- CK-0317 | Tae ikku ejer = he/she is coming now | confirmed
-- CK-0318 | Ami ikku ejir = we are coming now | confirmed
-- CK-0319 | Tumi ikku ejotte = you all are coming now | confirmed
-- CK-0320 | Tarai ikku ejodon = they are coming now | confirmed
-- CK-0321 | Mui ecchong = I came | confirmed
-- CK-0322 | Tui ecchocche = you came | confirmed
-- CK-0323 | Tae ecche = he/she came | confirmed
-- CK-0324 | Ami ecche = we came | confirmed
-- CK-0325 | Tumi eccho = you all came | confirmed
-- CK-0326 | Tarai ecchond = they came | confirmed
-- CK-0327 | Mui em = I will come | confirmed
-- CK-0328 | Tui ebe = you will come | confirmed
-- CK-0329 | Tae ebo = he/she will come | confirmed
-- CK-0330 | Ami ebong = we will come | confirmed
-- CK-0331 | Tumi eba = you all will come | confirmed
-- CK-0332 | Tarai ebak = they will come | confirmed
-- CK-0333 | Mui no em = I will not come | confirmed
-- CK-0334 | Tui no ebedey = you will not come | confirmed
-- CK-0335 | Tae no ebodey = he/she will not come | confirmed
-- CK-0336 | Ami no ebong = we will not come | confirmed
-- CK-0337 | Tumi no ebadey = you all, do not come | confirmed
-- CK-0338 | Tarai no ebak = they will not come | confirmed
-- CK-0339 | Mui edung nahi? = shall I come? | confirmed
-- CK-0340 | Tui ede nahi? = will you come? | confirmed
-- CK-0341 | Tae edo nahi? = will he/she come? | confirmed
-- CK-0342 | Ami edong nahi? = shall we come? | confirmed
-- CK-0343 | Tumi eda nahi? = will you all come? | confirmed
-- CK-0344 | Tarai ebak nahi? = will they come? | confirmed
-- CK-0345 | Ej = come | confirmed
-- CK-0346 | Tumi ejoa = you all, come | confirmed
-- CK-0347 | No ech = do not come | confirmed
-- CK-0348 | Idu ai = come here | confirmed
-- CK-0349 | Mui ikku baat hangor = I am eating rice now | confirmed
-- CK-0350 | Tui ikku baat hor = you are eating rice now | confirmed
-- CK-0351 | Tae ikku baat har = he/she is eating rice now | confirmed
-- CK-0352 | Ami ikku baat her = we are eating rice now | confirmed
-- CK-0353 | Tumi ikku baat hotte = you all are eating rice now | confirmed
-- CK-0354 | Tarai ikku baat hadon = they are eating rice now | confirmed
-- CK-0355 | Mui baat heyong = I ate rice | confirmed
-- CK-0356 | Tui baat heyocche = you ate rice | confirmed
-- CK-0357 | Tae baat heye = he/she ate rice | confirmed
-- CK-0358 | Ami baat heye = we ate rice | confirmed
-- CK-0359 | Tumi baat heyo = you all ate rice | confirmed
-- CK-0360 | Tarai baat heyond = they ate rice | confirmed
-- CK-0361 | Tui baat hede nahi? = will you eat rice? | confirmed
-- CK-0362 | Tae baat hedo nahi? = will he/she eat rice? | confirmed
-- CK-0363 | Ami baat hedong nahi? = shall we eat rice? | confirmed
-- CK-0364 | Tumi baat heda nahi? = will you all eat rice? | confirmed
-- CK-0365 | Tarai baat hebak nahi? = will they eat rice? | confirmed
-- CK-0366 | Baat ha = eat rice | confirmed
-- CK-0367 | Tumi baat hoa = you all, eat rice | confirmed
-- CK-0368 | Baat no hesh = do not eat rice | confirmed
-- CK-0369 | hakke = later / afterwards | confirmed
-- CK-0370 | Hakke tae sigembey = later, then will teach | confirmed
-- CK-0371 | iridey = leave it | confirmed
-- CK-0372 | jembai = something | confirmed
-- CK-0373 | Iridey are jembai pijor gor = leave it, and ask something | confirmed
-- CK-0374 | Mui hobor no pang = I do not know | confirmed
-- CK-0375 | Tui hobor no pash = you do not know | confirmed
-- CK-0376 | Mui gom agong = I am fine | confirmed
-- CK-0377 | mui hiccho no gorongor = I am doing nothing | confirmed
-- CK-0378 | hobor = news | confirmed
-- CK-0379 | Tui baat heyocche nahi? = Did you eat rice? | confirmed
-- CK-0380 | Tui more hoyocche, mui hobor pang = You told me, I know | confirmed
-- CK-0381 | Mui tore hom, tui hobor no pash = I will tell you, you do not know | confirmed
-- CK-0382 | Ami hoda hor, tumi hoda hotte = We are talking, you all are talking | confirmed
-- CK-0383 | Iben judo, iben gom = This is different, this is good | confirmed
-- CK-0384 | Mui gum jangor doa sijibo = I am going to sleep, my baby | confirmed
-- CK-0385 | Tui ikke hi goror? = What are you doing now? | confirmed
-- CK-0386 | Mui baat hem, tae baat hebo = I will eat rice, he/she will eat rice | confirmed
-- CK-0387 | Tarai hoda hadon, ami hoda hor = They are talking, we are talking | confirmed
-- CK-0388 | Mui hoda hongor, tui hobor pash = I am talking, you know | confirmed
-- CK-0389 | Tae hoda har, ami hobor no pey = He/she is talking, we do not know | confirmed
-- CK-0390 | Mui baat heyong, tui baat no heyocche = I ate rice, you did not eat rice | confirmed
-- CK-0391 | Tumi hoda hotte nahi? = Are you all talking? | confirmed
-- CK-0392 | Mui tore hakke hom, ikku no hom = I will tell you later, I will not tell now | confirmed
-- CK-0393 | Iben gom, iben judo gom = This is good, this is differently good | confirmed
-- CK-0394 | Tarai baat hadon, mui baat hangor = They are eating rice, I am eating rice | confirmed
-- CK-0395 | Tui more hobe, mui hobor pang = You will tell me, I know | confirmed
-- CK-0396 | Ami gum jebong, tumi gum jeba = We will go to sleep, you all will go to sleep | confirmed
-- CK-0397 | Mui sijibo, tui poran = I am sijibo, you are poran | confirmed
-- CK-0398 | Mui hakke baat hem = I will eat rice later | confirmed
-- CK-0399 | Tui hakke more hobe nahi? = Will you tell me later? | confirmed
-- CK-0400 | Ami hobor no pey, tumi hobor poa = We do not know, you all know | confirmed
-- CK-0401 | Tae judo, mui judo = He/she is different, I am different | confirmed
-- CK-0402 | Mui ikku gum jangor, hakke hoda hom = I am going to sleep now, I will talk later | confirmed
-- CK-0403 | Tarai hoyond, ami hoye = They told, we told | confirmed
-- CK-0404 | Tui baat hebe, mui baat heyong = You will eat rice, I ate rice | confirmed
-- CK-0405 | Mui tore hoyong, tui hobor no pash = I told you, you do not know | confirmed
-- CK-0406 | Iben sijibo gom, iben poran gom = This sijibo is good, this poran is good | confirmed
-- CK-0407 | Ami hakke jebong, ikku hoda hor = We will go later, we are talking now | confirmed
-- CK-0408 | Mui ecche baat heyong = I ate rice today | confirmed
-- CK-0409 | Tui ikku hoda hor = You are talking now | confirmed
-- CK-0410 | Ami hakke hoda hobong = We will talk later | confirmed
-- CK-0411 | Tae more hoye = He/she told me | confirmed
-- CK-0412 | Mui hakke gum jem = I will go to sleep later | confirmed
-- CK-0413 | Tumi hobor poa, ami hobor no pey = You all know, we do not know | confirmed
-- CK-0414 | Tui ecche more hoyocche = You told me today | confirmed
-- CK-0415 | Mui ikku judo hoda hongor = I am talking differently now | confirmed
-- CK-0416 | Tae hakke baat hebo, mui hakke baat hem = He/she will eat rice later, I will eat rice later | confirmed
-- CK-0417 | Mui ecche gum jeyong = I went to sleep today | confirmed
-- CK-0418 | Tui ikku baat hor nahi? = Are you eating rice now? | confirmed
-- CK-0419 | Tarai hakke hoda hobak = They will talk later | confirmed
-- CK-0420 | Ami ecche baat heye = We ate rice today | confirmed
-- CK-0421 | Mui ikku hobor pang, tui hobor no pash = I know now, you do not know | confirmed
-- CK-0422 | Tumi hakke gum jeba = You all will go to sleep later | confirmed
-- CK-0423 | Tae ecche more hoye, mui hobor pang = He/she told me today, I know | confirmed
-- CK-0424 | Mui ikku sijibo loi hoda hongor = I am talking with sijibo now | confirmed
-- CK-0425 | Mui hakke tore judo hoda hom = I will tell you a different talk later | confirmed
-- CK-0426 | Ami ikku gom agong, tumi gom aga = We are well now, you all are well | confirmed
-- CK-0427 | Mui ecche tore hoyong = I told you today | confirmed
-- CK-0428 | Tui ikku gum jor nahi? = Are you going to sleep now? | confirmed
-- CK-0429 | Ami hakke baat hebong = We will eat rice later | confirmed
-- CK-0430 | Tarai ecche baat heyond = They ate rice today | confirmed
-- CK-0431 | Mui ikku poran loi hoda hongor = I am talking with poran now | confirmed
-- CK-0432 | Tae hakke more hobo = He/she will tell me later | confirmed
-- CK-0433 | Tumi ecche hoda hoyo = You all talked today | confirmed
-- CK-0434 | Mui ikku judo agong = I am different now | confirmed
-- CK-0435 | Mui hakke idu em = I will come here later | confirmed
-- CK-0436 | Ami ikku hoda hor, tarai hoda hadon = We are talking now, they are talking | confirmed
-- CK-0437 | Mui ikke tolloi hoda hongor = I am talking with you now | confirmed
-- CK-0438 | Tui hiya lajor? = Why are you shy? | confirmed
-- CK-0439 | Mile lajar, morod lajar = The girl is shy, the boy is shy | confirmed
-- CK-0440 | Ami hakke KFC hinibong = We will buy KFC later | confirmed
-- CK-0441 | Mui ecche baat heyong, ikke lajang = I ate rice today, now I am shy | confirmed
-- CK-0442 | Tae more hoye, mui hobor pang = He/she told me, I know | confirmed
-- CK-0443 | Mui hakke idu em, tolloi hoda hom = I will come here later, I will talk with you | confirmed
-- CK-0444 | Tarai lajand, ami lajittee = They are shy, we are shy | confirmed
-- CK-0445 | Ami KFC hinibatte jebongoi = We will go to buy KFC | confirmed
-- CK-0446 | Mui lajang = I am shy | confirmed
-- CK-0447 | Ami iridegoi = We left it | confirmed
-- CK-0448 | Tae he uyede? = So what up? | confirmed
-- CK-0449 | Mui murim = I will die | confirmed
-- CK-0450 | Tore loi bera nejem = I will take you around with me | confirmed
-- CK-0451 | Bari bes goros tui = You are doing too much | confirmed
-- CK-0452 | Mui bari bes gorongor = I am doing too much | confirmed
-- CK-0453 | Tui bari bes goror = You are doing too much | confirmed
-- CK-0454 | Tae bari bes gorer = He/She is doing too much | confirmed
-- CK-0455 | Ami bari bes goritte = We are doing too much | confirmed
-- CK-0456 | Tumi bari bes gorotte = You all are doing too much | confirmed
-- CK-0457 | Tarai bari bes gorodond = They are doing too much | confirmed
-- CK-0458 | Ami baat hebatte jette tara gorot = We are going to their house to eat | confirmed
-- CK-0459 | Tarai baat hebatte jadond tara gorot = They are going to their house to eat | confirmed
-- CK-0460 | Tui hitte lajor? = Why are you shy? | confirmed
-- CK-0461 | guro = small kid | confirmed
-- CK-0462 | mile so = girl child | confirmed
-- CK-0463 | mile saw = look girls | confirmed
-- CK-0464 | Tui mile so boa loi baat hebe nahi? = Will you eat rice with the girl child? | confirmed
-- CK-0465 | Guro boa bera jeye = The small kid went roaming | confirmed
-- CK-0466 | Mile so boa bera jebo = The girl child will go roaming | confirmed
-- CK-0467 | Idu ai, tore mui bera nejem = Come here, I will take you roaming | confirmed
-- CK-0468 | Ami idu agi = We are here | confirmed
-- CK-0469 | Mui idu agong = I am here | confirmed
-- CK-0470 | Tumi idu ago = You all are here | confirmed
-- CK-0471 | hubot = where | confirmed
-- CK-0472 | hudu = where | confirmed
-- CK-0473 | Jei gada = Let us go to bathe | confirmed
-- CK-0474 | Hoi tenga? = How much money? | confirmed
-- CK-0475 | balok durot = very far | confirmed
-- CK-0476 | balok durot age = it is very far | confirmed
-- CK-0477 | Tara gorand balok durot age = Their house is very far | confirmed
-- CK-0478 | hanjaba = near | confirmed
-- CK-0479 | KFC hanjaba gure age nahi? = Is KFC near here? | confirmed
-- CK-0480 | Balok durot noi, hanjaba gure age = Not very far, it is near here | confirmed
-- CK-0481 | Mui tore marim = I will beat you | confirmed
-- CK-0482 | Mui no marim tore = I will not beat you | confirmed
-- CK-0483 | Tuoi more maribe na no maribe = Will you beat me or not? | confirmed
-- CK-0484 | Tui more maribe nahi? = Will you beat me? | confirmed
-- CK-0485 | Ami mundirot siyong dibar jebong = We will go to the temple to give food | confirmed
-- CK-0486 | Ami mundirottund ecchedey = We came from the temple | confirmed
-- CK-0487 | Mui mundirottund ecchongay = I came from the temple | confirmed
-- CK-0488 | Tumi mundirottund ecchodey = You all came from the temple | confirmed
-- CK-0489 | Tarai mundirottund ecchondey = They came from the temple | confirmed
-- CK-0490 | mama = mummy/mom | confirmed
-- CK-0491 | Mama hoyede tore nejebar = Mom said to take you | confirmed
-- CK-0492 | Mama hoi tenga loi hinilo? = For how much money did mom buy? | confirmed
-- CK-0493 | Mama gada jebattey hoyede = Mom said let us go to bathe | confirmed
-- CK-0494 | Mui no arim = I will not | confirmed
-- CK-0495 | Mui no parim = I will not be able | confirmed
-- CK-0496 | Tumi no ariba no ariba? = Will you all or will you all not? | confirmed
-- CK-0497 | Jemboi, no ole mer hemboi mamattund = I will go, if not I will get beaten by mom | confirmed
-- CK-0498 | Guro boa jebogoi, no ole mer hebo mamattund = The small kid will go, if not he will get beaten by mom | confirmed
-- CK-0499 | Mui Chakma hoda sigonggor = I am learning Chakma | confirmed
-- CK-0500 | Tui more sige dosh = You teach me | confirmed
-- CK-0501 | judo = different, other | confirmed
-- CK-0502 | tolloi = with you | confirmed
-- CK-0503 | molloi = with me | confirmed
-- CK-0504 | mile = girl | confirmed
-- CK-0505 | morod = boy | confirmed
-- CK-0506 | laja = shy | confirmed
-- CK-0507 | Ami hobor no pey = We do not know | confirmed
-- CK-0508 | Tumi hobor poa = You all know | confirmed
-- CK-0509 | Mui tore hakke hom = I will tell you later | confirmed
-- CK-0510 | verb + nahi? = GRAMMAR: verb + nahi? = simple question. Example Tui more maribe nahi? = Will you beat me? nahi is Chakma question particle, not Hindi not. | confirmed
-- CK-0511 | verb na no verb = GRAMMAR: verb na no verb = or-not question. Example Tuoi more maribe na no maribe = Will you beat me or not? Do not add nahi for or-not. | confirmed
-- CK-0512 | Mui / Tui / Tae / Ami / Tumi / Tarai = GRAMMAR persons: Mui=I, Tui=you, Tae=he/she, Ami=we, Tumi=you all, Tarai=they. Check person form before speaking; Ami form with Tui is wrong (Tui hudu jebe?, not jebongoi). | confirmed
-- CK-0513 | baat hangor / hor / har / her / hotte / hadon = GRAMMAR eat present: Mui baat hangor, Tui baat hor, Tae baat har, Ami baat her, Tumi baat hotte, Tarai baat hadon. | confirmed
-- CK-0514 | baat heyong / heyocche / heye / heye / heyo / heyond = GRAMMAR eat past: Mui baat heyong, Tui baat heyocche, Tae baat heye, Ami baat heye, Tumi baat heyo, Tarai baat heyond. | confirmed
-- CK-0515 | baat hem / hebe / hebo / hebong / heba / hebak = GRAMMAR eat future: Mui baat hem, Tui baat hebe, Tae baat hebo, Ami baat hebong, Tumi baat heba, Tarai baat hebak. | confirmed
-- CK-0516 | hoyong / hoyocche / hoye / hoye / hoyo / hoyond = GRAMMAR tell past: Mui hoyong, Tui hoyocche, Tae hoye, Ami hoye, Tumi hoyo, Tarai hoyond. | confirmed
-- CK-0517 | hoda hongor / hor / har / hor-hotte / hotte / hadon = GRAMMAR tell present: Mui hoda hongor, Tui hoda hor, Tae hoda har, Ami hoda hor / Ami hoda hotte, Tumi hoda hotte, Tarai hoda hadon. | confirmed
-- CK-0518 | hom / hobe / hobo / hobong / hoba / hobak = GRAMMAR tell future: Mui hom, Tui hobe, Tae hobo, Ami hobong, Tumi hoba, Tarai hobak. | confirmed
-- CK-0519 | lajang / lajor / lajar / lajittee / lajotte / lajand = GRAMMAR laja shy present: Mui lajang, Tui lajor, Tae lajar, Ami lajittee, Tumi lajotte, Tarai lajand. | confirmed
-- CK-0520 | lajilong / lajile / lajilo / lajilongoi / lajila / lajilak = GRAMMAR laja shy past: Mui lajilong, Tui lajile, Tae lajilo, Ami lajilongoi, Tumi lajila, Tarai lajilak. | confirmed
-- CK-0521 | lajem / lajibe / lajibo / lajibong / lajiba / lajibak = GRAMMAR laja shy future: Mui lajem, Tui lajibe, Tae lajibo, Ami lajibong, Tumi lajiba, Tarai lajibak. | confirmed
-- CK-0522 | hinim / hinibe / hinibo / hinibong / hiniba / hinibak = GRAMMAR hin- buy future: Mui hinim, Tui hinibe, Tae hinibo, Ami hinibong, Tumi hiniba, Tarai hinibak. Past Mui/Ami hinilong(oi), present Mui hinongor, Ami hinitte (not hinotte). | confirmed
-- CK-0523 | bari bes gorongor / goror / gorer / goritte / gorotte / gorodond = GRAMMAR gor- do present: Mui bari bes gorongor, Tui bari bes goror, Tae bari bes gorer, Ami bari bes goritte, Tumi bari bes gorotte, Tarai bari bes gorodond. Past gorilong/gorile/gorilo/gorilongoi/gorila/gorilak. Future gorim/goribe/goribo/goribong/goriba/goribak. | confirmed
-- CK-0524 | gor- endings = GRAMMAR DOUBT: gor- endings vary by verb (goror/gorer/goritte/gorodond vs ham gurir/gorodon). Pattern not sure, it comes — Makson. If doubt ask Makson, do not guess. | confirmed
-- CK-0525 | Mui idu agong / Ami idu agi / Tumi idu ago = GRAMMAR ag- be here: Mui idu agong=I am here, Ami idu agi=we are here (not agong), Tumi idu ago=you all are here, Tae age, Tarai agond. | confirmed
-- CK-0526 | Mui tore marim / Mui no marim tore = GRAMMAR marim: Mui tore marim=I will beat you, Mui no marim tore=I will not beat you. Future marim/maribe/maribo/maribong/mariba/maribak. | confirmed
-- CK-0527 | boa = GRAMMAR boa: helping particle like doa; boa particular par lagta hai, tui/tarai/tumi par nahi. Examples mile so boa loi, guro boa bera jeye. | confirmed
-- CK-0528 | gure = GRAMMAR gure: like in but not completely, helps complete in indirectly, helping-verb-like. Exact meaning DOUBT. Example hanjaba gure age = it is near here. | confirmed
-- CK-0529 | -batte / -bar = GRAMMAR purpose: -batte/-bar = to do. hebatte=to eat, hinibatte=to buy, dibar=to give, jebattey in Mama gada jebattey hoyede. | confirmed
-- CK-0530 | -t / -ttund = GRAMMAR place: -t = at/in (mundirot=at temple, gorot=at home), -ttund = from (mundirottund=from temple, mamattund=from mom). | confirmed
-- CK-0531 | -boi / -goi = GRAMMAR emphasis: -boi/-goi emphasis forms jemboi, jebogoi, hemboi. Example Jemboi, no ole mer hemboi mamattund. | confirmed
-- CK-0532 | hitte / hiya = GRAMMAR why: hiya=why, hitte=why in Tui hitte lajor? = Why are you shy? Use hitte there, not hiya. | confirmed
-- CK-0533 | hobor = GRAMMAR hobor = news/info/knowledge, only hobor, not honor. Hobor pang=I know, Tui hobor no pash=you do not know, Ami hobor no pey=we do not know, Tumi hobor poa=you all know. | confirmed
-- CK-0534 | sijibo = GRAMMAR sijibo correct, sibjibo wrong. Sijibo=child/my baby, sibo only for a girl. | confirmed
-- CK-0535 | heyocche / hoyocche = GRAMMAR heyocche=you ate (he-=eat), hoyocche=you told (ho-=say/tell). Do not mix. | confirmed
-- CK-0536 | hakke / idu / ikku = GRAMMAR hakke=later (double k), idu=here, ikku/ikke=now. Mui hakke idu em=I will come here later. | confirmed
-- CK-0537 | tolloi / molloi = GRAMMAR tolloi=with you, molloi=with me. Mui ikke tolloi hoda hongor=I am talking with you now. | confirmed
-- CK-0538 | sigonggor / sige dosh = GRAMMAR Mui Chakma hoda sigonggor=I am learning Chakma (not sikkor). Tui more sige dosh=You teach me. | confirmed
-- CK-0539 | jadond / gorand / noi = GRAMMAR corrections: Tarai ... jadond (not jand), Tara gorand (their house), Balok durot noi (noi here, not no). | confirmed
+## Database (id | Chakma = English | type/category/person/tense/polarity/gender/grammar_way)
+
+- CK-0001 | Tik age sale ai = It's okay then | sentence/sentence/unknown/present/positive/unknown/unknown
+- CK-0002 | Sijibo = child, my baby | word/word/unknown/unknown/positive/female (mile/sibo taught; sijibo baby)/unknown
+- CK-0003 | Odey = ok | word/word/unknown/unknown/positive/unknown/unknown
+- CK-0004 | sibo = child; also what couples who love each other call each other | word/word/unknown/unknown/positive/female (mile/sibo taught; sijibo baby)/unknown
+- CK-0005 | Poran = heart, piece of my heart | word/word/unknown/unknown/positive/unknown/unknown
+- CK-0006 | Gum jangor doa sijibo = I am going to sleep, my baby | sentence/sentence/unknown/present/positive/female (mile/sibo taught; sijibo baby)/unknown
+- CK-0007 | Di jone gum jey = let us both go to sleep; jey = go | sentence/sentence/unknown/unknown/positive/unknown/unknown
+- CK-0008 | Bari ret uye = it has become very late at night | phrase/phrase/unknown/unknown/positive/unknown/unknown
+- CK-0009 | Heyong doa porani = I ate, porani | phrase/phrase/unknown/past/positive/unknown/unknown
+- CK-0010 | Mui no bujilung = I did not understand | sentence/sentence/first_singular/unknown/negative/unknown/unknown
+- CK-0011 | Mui location alert padeyongea = I sent location alert | sentence/sentence/first_singular/unknown/positive/unknown/unknown
+- CK-0012 | Tor safety try ai = for your safety | sentence/sentence/unknown/unknown/positive/unknown/unknown
+- CK-0013 | Tor safety tey ai = for your safety | sentence/sentence/unknown/unknown/positive/unknown/unknown
+- CK-0014 | Mui tor sidey tai = I have concern for your safety / I am by your side for safety | sentence/sentence/first_singular/unknown/positive/unknown/unknown
+- CK-0015 | tui gom tebede = you will stay well | sentence/sentence/second_singular/unknown/positive/unknown/unknown
+- CK-0016 | Ikku ami jelloi = we are now going | sentence/sentence/first_plural/unknown/positive/unknown/unknown
+- CK-0017 | Mui tor sidey tabao = I will be by your side | sentence/sentence/first_singular/unknown/positive/unknown/unknown
+- CK-0018 | Dos ta baji porendi = after 10 o clock | sentence/sentence/unknown/unknown/positive/unknown/unknown
+- CK-0019 | Mui tottund pijor gocchongey = I ask from you / I asked you | sentence/sentence/first_singular/present/positive/unknown/-ttund = from
+- CK-0020 | Mui tore hoyong = I told you / I said to you | sentence/sentence/first_singular/past/positive/unknown/unknown
+- CK-0021 | Tui more hoyocche = you told me | sentence/sentence/second_singular/past/positive/unknown/hoyocche = told
+- CK-0022 | Tui more hoyongay = you told me | sentence/sentence/second_singular/past/positive/unknown/unknown
+- CK-0024 | Ari pijor gorong/gurim = ask more, I ask / I will ask | sentence/sentence/unknown/present/positive/unknown/unknown
+- CK-0025 | Aro pijor gorong/gurim = ask more / I will ask more | sentence/sentence/unknown/present/positive/unknown/unknown
+- CK-0026 | He pijor gotte? = what question | question/question/unknown/present/question/unknown/unknown
+- CK-0027 | Mui helle embay = I will come by tomorrow | sentence/sentence/first_singular/future/positive/unknown/unknown
+- CK-0028 | Mui helle em = I will come tomorrow, like a promise | sentence/sentence/first_singular/future/positive/unknown/unknown
+- CK-0029 | Tui helle no eabey nahi? = will you not come tomorrow? Both correct, different contexts | question/question/second_singular/unknown/negative_question/unknown/verb + nahi? = simple question
+- CK-0030 | Bari gome sikkhos tui = you learn very well | sentence/sentence/second_singular/unknown/positive/unknown/unknown
+- CK-0031 | Ouh porani sedok nang no sune dis more = oh porani, do not praise me so much | sentence/sentence/unknown/unknown/negative/unknown/unknown
+- CK-0032 | Sedok nang no sunem = okay I will not praise that much more / will not say that much | sentence/sentence/unknown/future/negative/unknown/unknown
+- CK-0033 | Aye sedok bejal tui? = why are you so complicated | question/question/second_singular/unknown/question/unknown/unknown
+- CK-0034 | Mui hokke tore bejal gocchongey hode? = when did I make it complicated for you, tell me | question/question/first_singular/unknown/question/unknown/unknown
+- CK-0035 | Sibeni bejal noi doa = these are not complicated | sentence/sentence/unknown/unknown/positive/unknown/unknown
+- CK-0036 | Ecche hudu jeyoch nahi tui? = did you go anywhere today? | question/question/second_singular/past/question/unknown/unknown
+- CK-0037 | Ecche hudu hudu jeyong, hobor no pash nahi tui? = where all did I go today, did you not see? pash = see | question/question/second_singular/past/negative_question/unknown/hobor only, not honor
+- CK-0038 | hobor no pash nahi tui = did you not get/see the news/info | sentence/sentence/second_singular/present / future/negative/unknown/hobor only, not honor
+- CK-0039 | Hobor pang mui = I got the news/info | sentence/sentence/first_singular/present / future/positive/unknown/hobor only, not honor
+- CK-0040 | hobor pang = yes I do know | phrase/phrase/unknown/present / future/positive/unknown/hobor only, not honor
+- CK-0041 | Ekkore right hoyocche = now you said it right | phrase/phrase/unknown/past/positive/unknown/hoyocche = told
+- CK-0042 | Oboa ai day = it will be, then | phrase/phrase/unknown/unknown/positive/unknown/boa particular par, tui/tarai/tumi par nahi
+- CK-0043 | Hobor no pang = I do not know | phrase/phrase/unknown/present / future/negative/unknown/hobor only, not honor
+- CK-0044 | jadi gum jabeday = go to sleep early | phrase/phrase/unknown/unknown/positive/unknown/unknown
+- CK-0045 | jadi gum jeccchoi = go to sleep as soon as possible | phrase/phrase/unknown/unknown/positive/unknown/unknown
+- CK-0046 | jadi gum jesh = sleep early | phrase/phrase/unknown/unknown/positive/unknown/unknown
+- CK-0047 | jadi gummot puris = sleep early | phrase/phrase/unknown/unknown/positive/unknown/unknown
+- CK-0048 | jadi gumot jesh = sleep early | phrase/phrase/unknown/unknown/positive/unknown/unknown
+- CK-0049 | Helle jadi udi pebe = tomorrow have to wake up early | sentence/sentence/unknown/unknown/positive/unknown/unknown
+- CK-0050 | Hilloi heyocche? = with what did you eat? | question/question/unknown/past/question/unknown/heyocche = ate
+- CK-0051 | Baat boda ai = rice and eggs | phrase/phrase/unknown/unknown/positive/unknown/unknown
+- CK-0052 | Aro murichoi ai = and chillies also / more chillies also | phrase/phrase/unknown/unknown/positive/unknown/unknown
+- CK-0053 | Mui helle aro bera jem = tomorrow I will go out again | sentence/sentence/first_singular/future/positive/unknown/unknown
+- CK-0054 | Helle ami bbojjhanakondat jebogay = tomorrow we will go to Bojjannakonda | sentence/sentence/first_plural/future/positive/unknown/unknown
+- CK-0055 | Gum ejer doa, tolloi hoda hodey bari gom lager, esonotte ebosong gum no jangey = sleep is coming, talking with you feels very good, that is why I am still not sleeping | sentence/sentence/unknown/present/negative/unknown/tolloi = with you
+- CK-0056 | muyo tolloi hoda hodey bari gom lager = me too, talking with you feels very good | sentence/sentence/unknown/present/positive/unknown/tolloi = with you
+- CK-0057 | Hottoman gom lagey? Molloi hoda hodey? = how much good does it feel, talking with me? hottoman = how much | question/question/unknown/present/question/unknown/molloi = with me
+- CK-0058 | Hottoman hom hobor no pang = I do not know how much to say | sentence/sentence/unknown/present / future/negative/unknown/hobor only, not honor
+- CK-0059 | Mui no janong = I do not know | sentence/sentence/first_singular/unknown/negative/unknown/unknown
+- CK-0060 | Hikle guri hobor pash? = how did you know / get to know | question/question/unknown/present / future/question/unknown/hobor only, not honor
+- CK-0061 | Tor hoda suniney hobor pang = after hearing your words I got to know | sentence/sentence/unknown/present / future/positive/unknown/hobor only, not honor
+- CK-0062 | Monot rages, no oleh mer hebe mottund tui = remember it, otherwise you will get a beating from me | sentence/sentence/second_singular/present / future/negative/unknown/-ttund = from
+- CK-0063 | no maris more = do not beat me | phrase/phrase/unknown/unknown/negative/unknown/unknown
+- CK-0064 | Mui jadi sigim = I will learn quickly | sentence/sentence/first_singular/unknown/positive/unknown/unknown
+- CK-0065 | Hodok din lagibo sigodey tor? = how many days will it take you to learn | question/question/unknown/present/question/unknown/unknown
+- CK-0066 | Tui he ho sash? = what do you want to say | question/question/second_singular/unknown/question/unknown/unknown
+- CK-0067 | Mui mari mari sigangey = I will teach by beating | sentence/sentence/first_singular/unknown/positive/unknown/unknown
+- CK-0068 | Mui honodi no jem = I will not go anywhere | sentence/sentence/first_singular/future/negative/unknown/unknown
+- CK-0069 | Moa hoda gani no suniley marim se tore = if you do not listen to my words I will beat you | sentence/sentence/unknown/future/negative/unknown/unknown
+- CK-0070 | Toa idu agong = I am with you | phrase/phrase/unknown/present/positive/unknown/unknown
+- CK-0071 | Gome gum jesh, more sobone digis = sleep well, see me in your dream | sentence/sentence/unknown/unknown/positive/unknown/unknown
+- CK-0072 | Sobonot flirting gurile more maris = if I flirt in the dream with you, beat me | sentence/sentence/unknown/unknown/positive/unknown/unknown
+- CK-0073 | Mui tore lombodey = I will take you, in context of marriage | sentence/sentence/first_singular/unknown/positive/unknown/unknown
+- CK-0074 | Locchoi ai more = take me | phrase/phrase/unknown/unknown/positive/unknown/unknown
+- CK-0075 | Locchoi ai more agendi gele = take me when that time comes | sentence/sentence/unknown/present/positive/unknown/unknown
+- CK-0076 | Lomboi ai tore, tae bere bongoi = I will take you, then we will wander | sentence/sentence/third_singular/unknown/positive/unknown/-boi/-goi emphasis
+- CK-0077 | Helle sesh, gome gum ja = tomorrow is over/finished, sleep well | sentence/sentence/unknown/unknown/positive/unknown/unknown
+- CK-0078 | Jadi uttong, bhante jage dedey = I woke up early, Bhante woke me up | sentence/sentence/unknown/present/positive/unknown/unknown
+- CK-0079 | Tar he hono = then what to say | phrase/phrase/unknown/unknown/positive/unknown/unknown
+- CK-0080 | Tae he hono = then what to say | sentence/sentence/third_singular/unknown/positive/unknown/unknown
+- CK-0081 | Tore pele jemboi mui ecche = I will leave you and go today | sentence/sentence/first_singular/future/positive/unknown/-boi/-goi emphasis
+- CK-0082 | More pele no jesh = do not leave me and go | sentence/sentence/unknown/unknown/negative/unknown/unknown
+- CK-0083 | No jangor doa, aro emboi ai. Bes sidey no guris = I am not going, I will come again | sentence/sentence/unknown/present/negative/unknown/-boi/-goi emphasis
+- CK-0084 | More injam lagotte = blaming me is happening / you are pointing at me | phrase/phrase/unknown/present/positive/unknown/unknown
+- CK-0085 | Mui tore injam no lagangor = I am not blaming you | sentence/sentence/first_singular/unknown/negative/unknown/unknown
+- CK-0086 | Tui tannebi sinukkoi lagocche = you do look like Tannebi | sentence/sentence/second_singular/present/positive/unknown/unknown
+- CK-0087 | Age bhante dagei hebakke boa, tae mui hembey = first Bhante will call to eat, then I will eat | sentence/sentence/third_singular/present / future/positive/unknown/boa particular par, tui/tarai/tumi par nahi
+- CK-0088 | Bhante dagie age hebak = Bhante will call first to eat | sentence/sentence/unknown/present / future/positive/unknown/unknown
+- CK-0089 | Uffs siben more exclamation se de = Uffs is my exclamation | sentence/sentence/unknown/unknown/positive/unknown/unknown
+- CK-0090 | Tore noi doa idu = it is not "tore" here | sentence/sentence/unknown/unknown/positive/unknown/unknown
+- CK-0091 | Gome banesh no ole mer hebe = make it well, otherwise you will get a beating | sentence/sentence/unknown/future/negative/unknown/unknown
+- CK-0092 | Mui age yo hoyong = I said it earlier also | sentence/sentence/first_singular/past / present/positive/unknown/unknown
+- CK-0093 | Marimbe se hottoman sige dong je tui gome hoa no parrotae ai = I will beat you, how many times I taught you, still you cannot speak well | sentence/sentence/second_singular/future/negative/unknown/unknown
+- CK-0094 | Tae ligilo na mui doa no hong no ligis bilenei = Then write, I did not say not to write | sentence/sentence/third_singular/unknown/negative/unknown/unknown
+- CK-0095 | Hokkani sikkhos ebosong? = How much did you learn till now? | question/question/unknown/unknown/question/unknown/unknown
+- CK-0096 | Bana ibeni nahi = only this much | phrase/phrase/unknown/unknown/positive/unknown/unknown
+- CK-0097 | Tui more hitte copy goros, moa emojigung noreyo copy goros = Why do you copy me, you copy my emojis also | sentence/sentence/second_singular/future/positive/unknown/unknown
+- CK-0098 | Mui toa loge agong idu = I am here with you | sentence/sentence/first_singular/present/positive/unknown/unknown
+- CK-0099 | Mui doa tore rag tulong ai sere sere = I get mad at you seldom | sentence/sentence/first_singular/unknown/positive/unknown/unknown
+- CK-0100 | Ecche sein sigim, ecche seben sigim = today I will learn that | sentence/sentence/unknown/unknown/positive/unknown/unknown
+- CK-0101 | Gome hobor no pang mui iben = I do not know this well | sentence/sentence/first_singular/present / future/negative/unknown/hobor only, not honor
+- CK-0102 | dusra parapang = other, maybe | phrase/phrase/unknown/present/positive/unknown/unknown
+- CK-0103 | Aro video boa ready ole padem settae = and when video is ready, I will send then | sentence/sentence/unknown/future/positive/unknown/boa particular par, tui/tarai/tumi par nahi
+- CK-0104 | Thanda mane chakma indi he = what is cold in Chakma | sentence/sentence/unknown/unknown/positive/unknown/unknown
+- CK-0105 | Mui sigonggor, you settae galti oi = I am learning, that is why mistakes happen | sentence/sentence/first_singular/present/positive/unknown/unknown
+- CK-0106 | Ekke no hosh more = do not say like this to me | sentence/sentence/unknown/unknown/negative/unknown/unknown
+- CK-0107 | Mui gorot jangor doa = I am going home | sentence/sentence/first_singular/present/positive/unknown/-t = at/in
+- CK-0108 | Nade ebosong no lunggoigoi = not arrived yet | sentence/sentence/unknown/unknown/negative/unknown/-boi/-goi emphasis
+- CK-0109 | Ode hom ai tore jekke lunggimboi = okay, I will tell you when I arrive | sentence/sentence/unknown/future/positive/unknown/-boi/-goi emphasis
+- CK-0110 | Baat hemme ikku = I will eat food now | phrase/phrase/unknown/future/positive/unknown/unknown
+- CK-0111 | Tuiyo hebe nahi? = will you eat too? | question/question/unknown/future/question/unknown/verb + nahi? = simple question
+- CK-0112 | Ouh, era agede boa ai na, hagei = oh, there is meat there, come and eat it | sentence/sentence/unknown/present/positive/unknown/boa particular par, tui/tarai/tumi par nahi
+- CK-0113 | Sep pele dibe = you will spit it out | phrase/phrase/unknown/unknown/positive/unknown/unknown
+- CK-0114 | Por oi gelo = morning has come | phrase/phrase/unknown/unknown/positive/unknown/unknown
+- CK-0115 | Tui ikke hi goror = what are you doing now | sentence/sentence/second_singular/present/positive/unknown/unknown
+- CK-0116 | Mui baat no hang = I have not eaten food | sentence/sentence/first_singular/unknown/negative/unknown/unknown
+- CK-0117 | baat heyocche nahi = did you eat food? | phrase/phrase/unknown/past/positive/unknown/heyocche = ate
+- CK-0118 | Ikku hedong? = Shall we eat now | question/question/unknown/unknown/question/unknown/unknown
+- CK-0119 | Muiyo no hang ebosong = I also have not eaten till now | sentence/sentence/unknown/unknown/negative/unknown/unknown
+- CK-0120 | Tui bekkani hobor pass. Bana manibar no taccche. = You know everything | sentence/sentence/second_singular/future/negative/unknown/hobor only, not honor
+- CK-0121 | Chakma indi hoa = say it in Chakma | phrase/phrase/unknown/unknown/positive/unknown/unknown
+- CK-0122 | Tui sigedey more = you teach me | sentence/sentence/second_singular/unknown/positive/unknown/unknown
+- CK-0123 | Sige dim, tui pijoor gor = I will teach, you ask | sentence/sentence/second_singular/unknown/positive/unknown/unknown
+- CK-0124 | Manile male he oi jebogodey, bana satyagyan bare ebodey = If you admit it, what will happen, just the truth will come out | sentence/sentence/unknown/future/positive/unknown/unknown
+- CK-0125 | Odey pijor goolle te na sigedong = Okay, only if you ask do I teach | sentence/sentence/unknown/present/positive/unknown/unknown
+- CK-0126 | Tui jealous uyocche oa. Mui hobor pang. = You have become jealous. I know. | sentence/sentence/second_singular/present / future/positive/unknown/hobor only, not honor
+- CK-0127 | Mui honodi no jangor going doa, toa loge agong mui = I am not going anywhere, I am with you | sentence/sentence/first_singular/present/negative/unknown/-boi/-goi emphasis
+- CK-0128 | Mor gum ejer Anira = I am feeling sleepy, Anira | sentence/sentence/unknown/unknown/positive/unknown/unknown
+- CK-0129 | Ekka gum ja = sleep a little | phrase/phrase/unknown/unknown/positive/unknown/unknown
+- CK-0130 | Odey gum jem = okay, I will go sleep | phrase/phrase/unknown/future/positive/unknown/unknown
+- CK-0131 | Mui hokke gum jem? = when will I go to sleep | question/question/first_singular/future/question/unknown/unknown
+- CK-0132 | Tae hokke gum jebo = when will he/she go to sleep | sentence/sentence/third_singular/future/positive/unknown/unknown
+- CK-0133 | Ami hokke/hokkenay gum jebong = when will we go to sleep | sentence/sentence/first_plural/future/positive/unknown/unknown
+- CK-0134 | Tumi hokke/hokkenay gum jeba? = when will you all go to sleep | question/question/second_plural/future/question/unknown/unknown
+- CK-0135 | Tarai hokke/hokkenay gum jebak = when will they go to sleep | sentence/sentence/third_plural/future/positive/unknown/unknown
+- CK-0136 | Mui ikku/ikkunu gum jangor = I am going to sleep now | sentence/sentence/first_singular/present/positive/unknown/unknown
+- CK-0137 | Tui gum jor = you are going to sleep | sentence/sentence/second_singular/present/positive/unknown/unknown
+- CK-0138 | Tae ikku gum jar = he/she is going to sleep now | sentence/sentence/third_singular/present/positive/unknown/unknown
+- CK-0139 | Ami ikku gum jer = we are going to sleep now | sentence/sentence/first_plural/present/positive/unknown/unknown
+- CK-0140 | Tumi ikku/ikkunu gum jotte = you all are going to sleep now | sentence/sentence/second_plural/present/positive/unknown/unknown
+- CK-0141 | Tarai ikku gum jadon = they are going to sleep now | sentence/sentence/third_plural/present/positive/unknown/unknown
+- CK-0142 | Mui gum jeyong = I went to sleep / I slept | sentence/sentence/first_singular/past/positive/unknown/unknown
+- CK-0143 | Tae gum jeye/jeyegoi = he/she went to sleep | sentence/sentence/third_singular/past/positive/unknown/-boi/-goi emphasis
+- CK-0144 | Ami gum jeye = we went to sleep | sentence/sentence/first_plural/past/positive/unknown/unknown
+- CK-0145 | Tumi gum jeyogoi = you all went to sleep | sentence/sentence/second_plural/past/positive/unknown/-boi/-goi emphasis
+- CK-0146 | Tarai gum jeyongoi = they went to sleep | sentence/sentence/third_plural/past/positive/unknown/-boi/-goi emphasis
+- CK-0147 | Mui gum no jem = I will not go to sleep | sentence/sentence/first_singular/future/negative/unknown/unknown
+- CK-0148 | Tui gum no jebedey = you will not go to sleep | sentence/sentence/second_singular/future/negative/unknown/unknown
+- CK-0149 | Tae gum no jebo/jebodey = he/she will not go to sleep | sentence/sentence/third_singular/future/negative/unknown/unknown
+- CK-0150 | Ami gum no jebong = we will not go to sleep | sentence/sentence/first_plural/future/negative/unknown/unknown
+- CK-0151 | Tumi gum no jebadey = you all will not go to sleep | sentence/sentence/second_plural/future/negative/unknown/unknown
+- CK-0152 | Tarai gum no jebak = they will not go to sleep | sentence/sentence/third_plural/future/negative/unknown/unknown
+- CK-0153 | Mui gum jedung nahi? = shall I go to sleep? | question/question/first_singular/unknown/question/unknown/verb + nahi? = simple question
+- CK-0154 | Tui gum jede nahi? = will you go to sleep? | question/question/second_singular/unknown/question/unknown/verb + nahi? = simple question
+- CK-0155 | Tae gum jebodey nahi? = will he/she go to sleep? | question/question/third_singular/future/question/unknown/verb + nahi? = simple question
+- CK-0156 | Gum jedong nahi ami? = shall we go to sleep? | question/question/first_plural/unknown/question/unknown/unknown
+- CK-0157 | Tae tumi gum jeda nahi? = so, will you all go to sleep? | question/question/third_singular/unknown/question/unknown/verb + nahi? = simple question
+- CK-0158 | Tae tarai gum jebak? = so, will they go to sleep? | question/question/third_singular/future/question/unknown/unknown
+- CK-0159 | Gum ja = go to sleep | phrase/phrase/unknown/unknown/positive/unknown/unknown
+- CK-0160 | Tumi gum joa = you all go to sleep | sentence/sentence/second_plural/unknown/positive/unknown/unknown
+- CK-0161 | Gum no jesh = do not go to sleep | phrase/phrase/unknown/unknown/negative/unknown/unknown
+- CK-0162 | Gum no jebadey = do not go to sleep | phrase/phrase/unknown/future/negative/unknown/unknown
+- CK-0163 | Tor gum ejer na no ejer = are you feeling sleepy or not | sentence/sentence/unknown/unknown/negative/unknown/verb na no verb = or-not question
+- CK-0164 | Tar gum ejer = he/she is feeling sleepy | phrase/phrase/unknown/unknown/positive/unknown/unknown
+- CK-0165 | Amar gum ejer = we are feeling sleepy | phrase/phrase/unknown/unknown/positive/unknown/unknown
+- CK-0166 | Tomar gum ejer = you all are feeling sleepy | phrase/phrase/unknown/unknown/positive/unknown/unknown
+- CK-0167 | Tarar bekkunor gum ejer = they all are feeling sleepy | sentence/sentence/unknown/unknown/positive/unknown/unknown
+- CK-0168 | Mui baat hangor = I am eating food | sentence/sentence/first_singular/present/positive/unknown/unknown
+- CK-0169 | Tui baat hor = you are eating food | sentence/sentence/second_singular/present/positive/unknown/unknown
+- CK-0170 | Tae baat har = he/she is eating food | sentence/sentence/third_singular/present/positive/unknown/unknown
+- CK-0171 | Ami baat her = we are eating food | sentence/sentence/first_plural/present/positive/unknown/unknown
+- CK-0172 | Tumi baat hotte = you all are eating food | sentence/sentence/second_plural/present/positive/unknown/unknown
+- CK-0173 | Tarai baat hadon = they are eating food | sentence/sentence/third_plural/present/positive/unknown/unknown
+- CK-0174 | Mui baat he poreyong = I have eaten food / I finished eating | sentence/sentence/first_singular/unknown/positive/unknown/unknown
+- CK-0175 | Tui baat he poreyocch = you have eaten food | sentence/sentence/second_singular/unknown/positive/unknown/unknown
+- CK-0176 | Tae baat he poreye = he/she has eaten food | sentence/sentence/third_singular/unknown/positive/unknown/unknown
+- CK-0177 | Ami baat he poreye = we have eaten food | sentence/sentence/first_plural/unknown/positive/unknown/unknown
+- CK-0178 | Tumi baat he poreye = you all have eaten food | sentence/sentence/second_plural/unknown/positive/unknown/unknown
+- CK-0179 | Tarai baat he poreyond = they have eaten food | sentence/sentence/third_plural/unknown/positive/unknown/unknown
+- CK-0180 | Mui baat hem = I will eat rice | sentence/sentence/first_singular/future/positive/unknown/unknown
+- CK-0181 | Tui baat hebe = you will eat rice | sentence/sentence/second_singular/future/positive/unknown/unknown
+- CK-0182 | Tae baat hebo = he/she will eat rice | sentence/sentence/third_singular/future/positive/unknown/unknown
+- CK-0183 | Ami baat hebong = we will eat rice | sentence/sentence/first_plural/future/positive/unknown/unknown
+- CK-0184 | Tumi baat heba = you all will eat rice | sentence/sentence/second_plural/future/positive/unknown/unknown
+- CK-0185 | Tarai baat hebak = they will eat rice | sentence/sentence/third_plural/future/positive/unknown/unknown
+- CK-0186 | Mui baat no hem = I will not eat rice | sentence/sentence/first_singular/future/negative/unknown/unknown
+- CK-0187 | Tui baat no hebedey = you will not eat rice | sentence/sentence/second_singular/future/negative/unknown/unknown
+- CK-0188 | Tae baat no hebodey = he/she will not eat rice | sentence/sentence/third_singular/future/negative/unknown/unknown
+- CK-0189 | Ami baat no hebong = we will not eat rice | sentence/sentence/first_plural/future/negative/unknown/unknown
+- CK-0190 | Tumi baat no hebadey = you all, do not eat rice | sentence/sentence/second_plural/future/negative/unknown/unknown
+- CK-0191 | Tarai baat no hebak = they will not eat rice | sentence/sentence/third_plural/future/negative/unknown/unknown
+- CK-0192 | Mui baat hedung nahi? = shall I eat rice? | question/question/first_singular/unknown/question/unknown/verb + nahi? = simple question
+- CK-0193 | Baat hede? = will you eat food? | question/question/unknown/unknown/question/unknown/unknown
+- CK-0194 | Tae baat hedo? = will he/she eat food? | question/question/third_singular/unknown/question/unknown/unknown
+- CK-0195 | Bol poccegoi = strength is finished, I am tired out | phrase/phrase/unknown/unknown/positive/unknown/-boi/-goi emphasis
+- CK-0196 | hos = you say | word/word/unknown/unknown/positive/unknown/unknown
+- CK-0197 | iridong = I leave it | word/word/unknown/past/positive/unknown/unknown
+- CK-0198 | He = what | word/word/unknown/unknown/positive/unknown/unknown
+- CK-0199 | Doa bana = only just | phrase/phrase/unknown/unknown/positive/unknown/unknown
+- CK-0200 | Rag uyoch = became angry / anger happened | phrase/phrase/unknown/unknown/positive/unknown/unknown
+- CK-0201 | mogodhamo = dead guy | word/word/unknown/unknown/positive/unknown/unknown
+- CK-0202 | mogodhamui = you dead girl | word/word/unknown/unknown/positive/unknown/unknown
+- CK-0203 | Ikku noi = not now | phrase/phrase/unknown/unknown/positive/unknown/unknown
+- CK-0204 | Olor guri tak = stay quiet | phrase/phrase/unknown/unknown/positive/unknown/unknown
+- CK-0205 | Olor = silent, keep quiet | word/word/unknown/unknown/positive/unknown/unknown
+- CK-0206 | Guri tak = maintain, stay | phrase/phrase/unknown/unknown/positive/unknown/unknown
+- CK-0207 | Hakkon taak = please wait, also wait for sometime | phrase/phrase/unknown/unknown/positive/unknown/unknown
+- CK-0208 | Lare lare = slowly | phrase/phrase/unknown/unknown/positive/unknown/unknown
+- CK-0209 | Mui tore kiss gurim = I will kiss you | sentence/sentence/first_singular/unknown/positive/unknown/unknown
+- CK-0210 | Mui tore idu udu durim = I will touch you here and there | sentence/sentence/first_singular/unknown/positive/unknown/unknown
+- CK-0211 | Hindu = but | word/word/unknown/unknown/positive/unknown/unknown
+- CK-0212 | Ole male hos = if done, tell me | phrase/phrase/unknown/unknown/positive/unknown/unknown
+- CK-0213 | Ikku hoisa = just said now | phrase/phrase/unknown/unknown/positive/unknown/unknown
+- CK-0214 | Gum jaogoi olor guri = go to sleep quietly | sentence/sentence/unknown/unknown/positive/unknown/-boi/-goi emphasis
+- CK-0215 | Pijor gor aro = ask more | phrase/phrase/unknown/present/positive/unknown/unknown
+- CK-0216 | Rag no tulish = do not get angry | phrase/phrase/unknown/unknown/negative/unknown/unknown
+- CK-0217 | Ikku mui ham gorongotte = I am working now | sentence/sentence/first_singular/unknown/positive/unknown/unknown
+- CK-0218 | Tui ikku ham goror = you are working now | sentence/sentence/second_singular/present/positive/unknown/unknown
+- CK-0219 | Tae ikku ham gorer = he/she is working now | sentence/sentence/third_singular/present/positive/unknown/unknown
+- CK-0220 | Ami ikku ham gurir = we are working now | sentence/sentence/first_plural/unknown/positive/unknown/unknown
+- CK-0221 | Tumi ikku ham gorotte = you all are working now | sentence/sentence/second_plural/present/positive/unknown/unknown
+- CK-0222 | Tarai ikku ham gorodon = they are working now | sentence/sentence/third_plural/unknown/positive/unknown/unknown
+- CK-0223 | Mui ham gocchongey = I worked | sentence/sentence/first_singular/unknown/positive/unknown/unknown
+- CK-0224 | Tui ham gocchocche = you worked | sentence/sentence/second_singular/unknown/positive/unknown/unknown
+- CK-0225 | Tae ham gocche = he/she worked | sentence/sentence/third_singular/unknown/positive/unknown/unknown
+- CK-0226 | Ami ham gocche = we worked | sentence/sentence/first_plural/unknown/positive/unknown/unknown
+- CK-0227 | Tumi ham goccho = you all worked | sentence/sentence/second_plural/unknown/positive/unknown/unknown
+- CK-0228 | Tarai ham gocchond = they worked | sentence/sentence/third_plural/unknown/positive/unknown/unknown
+- CK-0229 | Mui ham gurim = I will work | sentence/sentence/first_singular/unknown/positive/unknown/unknown
+- CK-0230 | Tui ham guribe = you will work | sentence/sentence/second_singular/unknown/positive/unknown/unknown
+- CK-0231 | Tae ham guribo = he/she will work | sentence/sentence/third_singular/unknown/positive/unknown/unknown
+- CK-0232 | Ami ham guribong = we will work | sentence/sentence/first_plural/unknown/positive/unknown/unknown
+- CK-0233 | Tumi ham guriba = you all will work | sentence/sentence/second_plural/unknown/positive/unknown/unknown
+- CK-0234 | Tarai ham guribak = they will work | sentence/sentence/third_plural/unknown/positive/unknown/unknown
+- CK-0235 | Mui ham no gurim = I will not work | sentence/sentence/first_singular/unknown/negative/unknown/unknown
+- CK-0236 | Tui ham no guribedey = you will not work | sentence/sentence/second_singular/unknown/negative/unknown/unknown
+- CK-0237 | Tae ham no guribodey = he/she will not work | sentence/sentence/third_singular/unknown/negative/unknown/unknown
+- CK-0238 | Ami ham no guribong = we will not work | sentence/sentence/first_plural/unknown/negative/unknown/unknown
+- CK-0239 | Tumi ham no guribadey = you all, do not work | sentence/sentence/second_plural/unknown/negative/unknown/unknown
+- CK-0240 | Tarai ham no guribak = they will not work | sentence/sentence/third_plural/unknown/negative/unknown/unknown
+- CK-0241 | Mui ham guridung nahi? = shall I work? | question/question/first_singular/unknown/question/unknown/verb + nahi? = simple question
+- CK-0242 | Tui ham guride nahi? = will you work? | question/question/second_singular/unknown/question/unknown/verb + nahi? = simple question
+- CK-0243 | Tae ham gurido nahi? = will he/she work? | question/question/third_singular/unknown/question/unknown/verb + nahi? = simple question
+- CK-0244 | Ami ham guridong nahi? = shall we work? | question/question/first_plural/unknown/question/unknown/verb + nahi? = simple question
+- CK-0245 | Tumi ham gurida nahi? = will you all work? | question/question/second_plural/unknown/question/unknown/verb + nahi? = simple question
+- CK-0246 | Tarai ham guribak nahi? = will they work? | question/question/third_plural/unknown/question/unknown/verb + nahi? = simple question
+- CK-0247 | Ham gor = work / do the work | phrase/phrase/unknown/unknown/positive/unknown/unknown
+- CK-0248 | Tumi ham goroa = you all, work | sentence/sentence/second_plural/unknown/positive/unknown/unknown
+- CK-0249 | Ham no guris = do not work | phrase/phrase/unknown/unknown/negative/unknown/unknown
+- CK-0250 | Mui ikku video bananggor = I am making a video now | sentence/sentence/first_singular/unknown/positive/unknown/unknown
+- CK-0251 | Tui ikku video banor = you are making a video now | sentence/sentence/second_singular/unknown/positive/unknown/unknown
+- CK-0252 | Tae ikku video banar = he/she is making a video now | sentence/sentence/third_singular/unknown/positive/unknown/unknown
+- CK-0253 | Ami ikku video baner = we are making a video now | sentence/sentence/first_plural/unknown/positive/unknown/unknown
+- CK-0254 | Tumi ikku video banotte = you all are making a video now | sentence/sentence/second_plural/unknown/positive/unknown/unknown
+- CK-0255 | Tarai ikku video banodon = they are making a video now | sentence/sentence/third_plural/unknown/positive/unknown/unknown
+- CK-0256 | Mui video baneyong = I made a video | sentence/sentence/first_singular/unknown/positive/unknown/unknown
+- CK-0257 | Tui video baneyocche = you made a video | sentence/sentence/second_singular/unknown/positive/unknown/unknown
+- CK-0258 | Tae video baneye = he/she made a video | sentence/sentence/third_singular/unknown/positive/unknown/unknown
+- CK-0259 | Ami video baneye = we made a video | sentence/sentence/first_plural/unknown/positive/unknown/unknown
+- CK-0260 | Tumi video baneyo = you all made a video | sentence/sentence/second_plural/unknown/positive/unknown/unknown
+- CK-0261 | Tarai video baneyond = they made a video | sentence/sentence/third_plural/unknown/positive/unknown/unknown
+- CK-0262 | Mui video banem = I will make a video | sentence/sentence/first_singular/future/positive/unknown/unknown
+- CK-0263 | Tui video banebe = you will make a video | sentence/sentence/second_singular/unknown/positive/unknown/unknown
+- CK-0264 | Tae video banebo = he/she will make a video | sentence/sentence/third_singular/unknown/positive/unknown/unknown
+- CK-0265 | Ami video banebong = we will make a video | sentence/sentence/first_plural/unknown/positive/unknown/unknown
+- CK-0266 | Tumi video baneda = you all will make a video | sentence/sentence/second_plural/unknown/positive/unknown/unknown
+- CK-0267 | Tarai video banebak = they will make a video | sentence/sentence/third_plural/unknown/positive/unknown/unknown
+- CK-0268 | Mui video no banem = I will not make a video | sentence/sentence/first_singular/future/negative/unknown/unknown
+- CK-0269 | Tui video no banebedey = you will not make a video | sentence/sentence/second_singular/unknown/negative/unknown/unknown
+- CK-0270 | Tae video no banebodey = he/she will not make a video | sentence/sentence/third_singular/unknown/negative/unknown/unknown
+- CK-0271 | Ami video no banebong = we will not make a video | sentence/sentence/first_plural/unknown/negative/unknown/unknown
+- CK-0272 | Tumi video no banebadey = you all, do not make a video | sentence/sentence/second_plural/unknown/negative/unknown/unknown
+- CK-0273 | Tarai video no banebak = they will not make a video | sentence/sentence/third_plural/unknown/negative/unknown/unknown
+- CK-0274 | Mui video banedung nahi? = shall I make a video? | question/question/first_singular/unknown/question/unknown/verb + nahi? = simple question
+- CK-0275 | Tui video banede nahi? = will you make a video? | question/question/second_singular/unknown/question/unknown/verb + nahi? = simple question
+- CK-0276 | Tae video banedo nahi? = will he/she make a video? | question/question/third_singular/unknown/question/unknown/verb + nahi? = simple question
+- CK-0277 | Ami video banedong nahi? = shall we make a video? | question/question/first_plural/unknown/question/unknown/verb + nahi? = simple question
+- CK-0278 | Tumi video baneda nahi? = will you all make a video? | question/question/second_plural/unknown/question/unknown/verb + nahi? = simple question
+- CK-0279 | Tarai video banebak nahi? = will they make a video? | question/question/third_plural/unknown/question/unknown/verb + nahi? = simple question
+- CK-0280 | Video bana = make a video | phrase/phrase/unknown/unknown/positive/unknown/unknown
+- CK-0281 | Tumi video banoa = you all, make a video | sentence/sentence/second_plural/unknown/positive/unknown/unknown
+- CK-0282 | Video no banesh = do not make a video | phrase/phrase/unknown/unknown/negative/unknown/unknown
+- CK-0283 | Mui ikku jangor = I am going now | sentence/sentence/first_singular/present/positive/unknown/unknown
+- CK-0284 | Tui ikku jor = you are going now | sentence/sentence/second_singular/present/positive/unknown/unknown
+- CK-0285 | Tae ikku jar = he/she is going now | sentence/sentence/third_singular/present/positive/unknown/unknown
+- CK-0286 | Ami ikku jer = we are going now | sentence/sentence/first_plural/present/positive/unknown/unknown
+- CK-0287 | Tumi ikku jotte = you all are going now | sentence/sentence/second_plural/present/positive/unknown/unknown
+- CK-0288 | Tarai ikku jadon = they are going now | sentence/sentence/third_plural/present/positive/unknown/unknown
+- CK-0289 | Mui jeyong = I went | sentence/sentence/first_singular/past/positive/unknown/unknown
+- CK-0290 | Tui jeyoch = you went | sentence/sentence/second_singular/past/positive/unknown/unknown
+- CK-0291 | Tae jeye = he/she went | sentence/sentence/third_singular/past/positive/unknown/unknown
+- CK-0292 | Ami jeye = we went | sentence/sentence/first_plural/past/positive/unknown/unknown
+- CK-0293 | Tumi jeyogoi = you all went | sentence/sentence/second_plural/past/positive/unknown/-boi/-goi emphasis
+- CK-0294 | Tarai jeyondoi = they went | sentence/sentence/third_plural/past/positive/unknown/unknown
+- CK-0295 | Mui jem = I will go | sentence/sentence/first_singular/future/positive/unknown/unknown
+- CK-0296 | Tui jebe = you will go | sentence/sentence/second_singular/future/positive/unknown/unknown
+- CK-0297 | Tae jebo = he/she will go | sentence/sentence/third_singular/future/positive/unknown/unknown
+- CK-0298 | Ami jebong = we will go | sentence/sentence/first_plural/future/positive/unknown/unknown
+- CK-0299 | Tumi jeba = you all will go | sentence/sentence/second_plural/future/positive/unknown/unknown
+- CK-0300 | Tarai jebak = they will go | sentence/sentence/third_plural/future/positive/unknown/unknown
+- CK-0301 | Mui no jem = I will not go | sentence/sentence/first_singular/future/negative/unknown/unknown
+- CK-0302 | Tui no jebedey = you will not go | sentence/sentence/second_singular/future/negative/unknown/unknown
+- CK-0303 | Tae no jebodey = he/she will not go | sentence/sentence/third_singular/future/negative/unknown/unknown
+- CK-0304 | Ami no jebong = we will not go | sentence/sentence/first_plural/future/negative/unknown/unknown
+- CK-0305 | Tumi no jebadey = you all, do not go | sentence/sentence/second_plural/future/negative/unknown/unknown
+- CK-0306 | Tarai no jebak = they will not go | sentence/sentence/third_plural/future/negative/unknown/unknown
+- CK-0307 | Mui jedung nahi? = shall I go? | question/question/first_singular/unknown/question/unknown/verb + nahi? = simple question
+- CK-0308 | Tui jede nahi? = will you go? | question/question/second_singular/unknown/question/unknown/verb + nahi? = simple question
+- CK-0309 | Tae jedo nahi? = will he/she go? | question/question/third_singular/unknown/question/unknown/verb + nahi? = simple question
+- CK-0310 | Ami jedong nahi? = shall we go? | question/question/first_plural/unknown/question/unknown/verb + nahi? = simple question
+- CK-0311 | Tumi jeda nahi? = will you all go? | question/question/second_plural/unknown/question/unknown/verb + nahi? = simple question
+- CK-0312 | Tarai jebak nahi? = will they go? | question/question/third_plural/future/question/unknown/verb + nahi? = simple question
+- CK-0313 | Tumi joa = you all, go | sentence/sentence/second_plural/unknown/positive/unknown/unknown
+- CK-0314 | No jesh = do not go | phrase/phrase/unknown/unknown/negative/unknown/unknown
+- CK-0315 | Mui ikku ejongor = I am coming now | sentence/sentence/first_singular/unknown/positive/unknown/unknown
+- CK-0316 | Tui ikku ejor = you are coming now | sentence/sentence/second_singular/present/positive/unknown/unknown
+- CK-0317 | Tae ikku ejer = he/she is coming now | sentence/sentence/third_singular/unknown/positive/unknown/unknown
+- CK-0318 | Ami ikku ejir = we are coming now | sentence/sentence/first_plural/unknown/positive/unknown/unknown
+- CK-0319 | Tumi ikku ejotte = you all are coming now | sentence/sentence/second_plural/present/positive/unknown/unknown
+- CK-0320 | Tarai ikku ejodon = they are coming now | sentence/sentence/third_plural/unknown/positive/unknown/unknown
+- CK-0321 | Mui ecchong = I came | sentence/sentence/first_singular/unknown/positive/unknown/unknown
+- CK-0322 | Tui ecchocche = you came | sentence/sentence/second_singular/unknown/positive/unknown/unknown
+- CK-0323 | Tae ecche = he/she came | sentence/sentence/third_singular/unknown/positive/unknown/unknown
+- CK-0324 | Ami ecche = we came | sentence/sentence/first_plural/unknown/positive/unknown/unknown
+- CK-0325 | Tumi eccho = you all came | sentence/sentence/second_plural/unknown/positive/unknown/unknown
+- CK-0326 | Tarai ecchond = they came | sentence/sentence/third_plural/unknown/positive/unknown/unknown
+- CK-0327 | Mui em = I will come | sentence/sentence/first_singular/future/positive/unknown/unknown
+- CK-0328 | Tui ebe = you will come | sentence/sentence/second_singular/unknown/positive/unknown/unknown
+- CK-0329 | Tae ebo = he/she will come | sentence/sentence/third_singular/unknown/positive/unknown/unknown
+- CK-0330 | Ami ebong = we will come | sentence/sentence/first_plural/unknown/positive/unknown/unknown
+- CK-0331 | Tumi eba = you all will come | sentence/sentence/second_plural/unknown/positive/unknown/unknown
+- CK-0332 | Tarai ebak = they will come | sentence/sentence/third_plural/unknown/positive/unknown/unknown
+- CK-0333 | Mui no em = I will not come | sentence/sentence/first_singular/future/negative/unknown/unknown
+- CK-0334 | Tui no ebedey = you will not come | sentence/sentence/second_singular/unknown/negative/unknown/unknown
+- CK-0335 | Tae no ebodey = he/she will not come | sentence/sentence/third_singular/unknown/negative/unknown/unknown
+- CK-0336 | Ami no ebong = we will not come | sentence/sentence/first_plural/unknown/negative/unknown/unknown
+- CK-0337 | Tumi no ebadey = you all, do not come | sentence/sentence/second_plural/unknown/negative/unknown/unknown
+- CK-0338 | Tarai no ebak = they will not come | sentence/sentence/third_plural/unknown/negative/unknown/unknown
+- CK-0339 | Mui edung nahi? = shall I come? | question/question/first_singular/unknown/question/unknown/verb + nahi? = simple question
+- CK-0340 | Tui ede nahi? = will you come? | question/question/second_singular/unknown/question/unknown/verb + nahi? = simple question
+- CK-0341 | Tae edo nahi? = will he/she come? | question/question/third_singular/unknown/question/unknown/verb + nahi? = simple question
+- CK-0342 | Ami edong nahi? = shall we come? | question/question/first_plural/unknown/question/unknown/verb + nahi? = simple question
+- CK-0343 | Tumi eda nahi? = will you all come? | question/question/second_plural/unknown/question/unknown/verb + nahi? = simple question
+- CK-0344 | Tarai ebak nahi? = will they come? | question/question/third_plural/unknown/question/unknown/verb + nahi? = simple question
+- CK-0345 | Ej = come | word/word/unknown/unknown/positive/unknown/unknown
+- CK-0346 | Tumi ejoa = you all, come | sentence/sentence/second_plural/unknown/positive/unknown/unknown
+- CK-0347 | No ech = do not come | phrase/phrase/unknown/unknown/negative/unknown/unknown
+- CK-0348 | Idu ai = come here | phrase/phrase/unknown/unknown/positive/unknown/unknown
+- CK-0349 | Mui ikku baat hangor = I am eating rice now | sentence/sentence/first_singular/present/positive/unknown/unknown
+- CK-0350 | Tui ikku baat hor = you are eating rice now | sentence/sentence/second_singular/present/positive/unknown/unknown
+- CK-0351 | Tae ikku baat har = he/she is eating rice now | sentence/sentence/third_singular/present/positive/unknown/unknown
+- CK-0352 | Ami ikku baat her = we are eating rice now | sentence/sentence/first_plural/present/positive/unknown/unknown
+- CK-0353 | Tumi ikku baat hotte = you all are eating rice now | sentence/sentence/second_plural/present/positive/unknown/unknown
+- CK-0354 | Tarai ikku baat hadon = they are eating rice now | sentence/sentence/third_plural/present/positive/unknown/unknown
+- CK-0355 | Mui baat heyong = I ate rice | sentence/sentence/first_singular/past/positive/unknown/unknown
+- CK-0356 | Tui baat heyocche = you ate rice | sentence/sentence/second_singular/past/positive/unknown/heyocche = ate
+- CK-0357 | Tae baat heye = he/she ate rice | sentence/sentence/third_singular/past/positive/unknown/unknown
+- CK-0358 | Ami baat heye = we ate rice | sentence/sentence/first_plural/past/positive/unknown/unknown
+- CK-0359 | Tumi baat heyo = you all ate rice | sentence/sentence/second_plural/past/positive/unknown/unknown
+- CK-0360 | Tarai baat heyond = they ate rice | sentence/sentence/third_plural/past/positive/unknown/unknown
+- CK-0361 | Tui baat hede nahi? = will you eat rice? | question/question/second_singular/unknown/question/unknown/verb + nahi? = simple question
+- CK-0362 | Tae baat hedo nahi? = will he/she eat rice? | question/question/third_singular/unknown/question/unknown/verb + nahi? = simple question
+- CK-0363 | Ami baat hedong nahi? = shall we eat rice? | question/question/first_plural/unknown/question/unknown/verb + nahi? = simple question
+- CK-0364 | Tumi baat heda nahi? = will you all eat rice? | question/question/second_plural/unknown/question/unknown/verb + nahi? = simple question
+- CK-0365 | Tarai baat hebak nahi? = will they eat rice? | question/question/third_plural/future/question/unknown/verb + nahi? = simple question
+- CK-0366 | Baat ha = eat rice | phrase/phrase/unknown/unknown/positive/unknown/unknown
+- CK-0367 | Tumi baat hoa = you all, eat rice | sentence/sentence/second_plural/unknown/positive/unknown/unknown
+- CK-0368 | Baat no hesh = do not eat rice | phrase/phrase/unknown/unknown/negative/unknown/unknown
+- CK-0369 | hakke = later / afterwards | word/word/unknown/unknown/positive/unknown/hakke = later
+- CK-0370 | Hakke tae sigembey = later, then will teach | sentence/sentence/third_singular/future/positive/unknown/hakke = later
+- CK-0371 | iridey = leave it | word/word/unknown/unknown/positive/unknown/unknown
+- CK-0372 | jembai = something | word/word/unknown/future/positive/unknown/unknown
+- CK-0373 | Iridey are jembai pijor gor = leave it, and ask something | sentence/sentence/unknown/present / future/positive/unknown/unknown
+- CK-0374 | Mui hobor no pang = I do not know | sentence/sentence/first_singular/present / future/negative/unknown/hobor only, not honor
+- CK-0375 | Tui hobor no pash = you do not know | sentence/sentence/second_singular/present / future/negative/unknown/hobor only, not honor
+- CK-0376 | Mui gom agong = I am fine | sentence/sentence/first_singular/present/positive/unknown/unknown
+- CK-0377 | mui hiccho no gorongor = I am doing nothing | sentence/sentence/first_singular/present/negative/unknown/unknown
+- CK-0378 | hobor = news | word/word/unknown/future/positive/unknown/hobor only, not honor
+- CK-0379 | Tui baat heyocche nahi? = Did you eat rice? | sentence/sentence/second_singular/present/positive/unknown/verb + nahi? = simple question; heyocche = ate
+- CK-0380 | Tui more hoyocche, mui hobor pang = You told me, I know | sentence/sentence/mixed/past/positive/unknown/hobor only, not honor; hoyocche = told
+- CK-0381 | Mui tore hom, tui hobor no pash = I will tell you, you do not know | sentence/sentence/mixed/future/positive/unknown/hobor only, not honor
+- CK-0382 | Ami hoda hor, tumi hoda hotte = We are talking, you all are talking | sentence/sentence/mixed/present/positive/unknown/unknown
+- CK-0383 | Iben judo, iben gom = This is different, this is good | sentence/sentence/unknown/present/positive/unknown/unknown
+- CK-0384 | Mui gum jangor doa sijibo = I am going to sleep, my baby | sentence/sentence/first_singular/present/positive/female (mile/sibo taught; sijibo baby)/unknown
+- CK-0385 | Tui ikke hi goror? = What are you doing now? | sentence/sentence/second_singular/present/positive/unknown/unknown
+- CK-0386 | Mui baat hem, tae baat hebo = I will eat rice, he/she will eat rice | sentence/sentence/mixed/future/positive/unknown/unknown
+- CK-0387 | Tarai hoda hadon, ami hoda hor = They are talking, we are talking | sentence/sentence/mixed/present/positive/unknown/unknown
+- CK-0388 | Mui hoda hongor, tui hobor pash = I am talking, you know | sentence/sentence/mixed/present/positive/unknown/hobor only, not honor
+- CK-0389 | Tae hoda har, ami hobor no pey = He/she is talking, we do not know | sentence/sentence/mixed/present/positive/unknown/hobor only, not honor
+- CK-0390 | Mui baat heyong, tui baat no heyocche = I ate rice, you did not eat rice | sentence/sentence/mixed/past/positive/unknown/heyocche = ate
+- CK-0391 | Tumi hoda hotte nahi? = Are you all talking? | sentence/sentence/second_plural/present/positive/unknown/verb + nahi? = simple question
+- CK-0392 | Mui tore hakke hom, ikku no hom = I will tell you later, I will not tell now | sentence/sentence/first_singular/future/positive/unknown/hakke = later
+- CK-0393 | Iben gom, iben judo gom = This is good, this is differently good | sentence/sentence/unknown/present/positive/unknown/unknown
+- CK-0394 | Tarai baat hadon, mui baat hangor = They are eating rice, I am eating rice | sentence/sentence/mixed/present/positive/unknown/unknown
+- CK-0395 | Tui more hobe, mui hobor pang = You will tell me, I know | sentence/sentence/mixed/future/positive/unknown/hobor only, not honor
+- CK-0396 | Ami gum jebong, tumi gum jeba = We will go to sleep, you all will go to sleep | sentence/sentence/mixed/future/positive/unknown/unknown
+- CK-0397 | Mui sijibo, tui poran = I am sijibo, you are poran | sentence/sentence/mixed/present/positive/female (mile/sibo taught; sijibo baby)/unknown
+- CK-0398 | Mui hakke baat hem = I will eat rice later | sentence/sentence/first_singular/future/positive/unknown/hakke = later
+- CK-0399 | Tui hakke more hobe nahi? = Will you tell me later? | sentence/sentence/second_singular/future/positive/unknown/verb + nahi? = simple question; hakke = later
+- CK-0400 | Ami hobor no pey, tumi hobor poa = We do not know, you all know | sentence/sentence/mixed/present/positive/unknown/hobor only, not honor
+- CK-0401 | Tae judo, mui judo = He/she is different, I am different | sentence/sentence/mixed/present/positive/unknown/unknown
+- CK-0402 | Mui ikku gum jangor, hakke hoda hom = I am going to sleep now, I will talk later | sentence/sentence/first_singular/present / future/positive/unknown/hakke = later
+- CK-0403 | Tarai hoyond, ami hoye = They told, we told | sentence/sentence/mixed/past/positive/unknown/unknown
+- CK-0404 | Tui baat hebe, mui baat heyong = You will eat rice, I ate rice | sentence/sentence/mixed/future / past/positive/unknown/unknown
+- CK-0405 | Mui tore hoyong, tui hobor no pash = I told you, you do not know | sentence/sentence/mixed/past/positive/unknown/hobor only, not honor
+- CK-0406 | Iben sijibo gom, iben poran gom = This sijibo is good, this poran is good | sentence/sentence/unknown/present/positive/female (mile/sibo taught; sijibo baby)/unknown
+- CK-0407 | Ami hakke jebong, ikku hoda hor = We will go later, we are talking now | sentence/sentence/first_plural/future / present/positive/unknown/hakke = later
+- CK-0408 | Mui ecche baat heyong = I ate rice today | sentence/sentence/first_singular/past/positive/unknown/unknown
+- CK-0409 | Tui ikku hoda hor = You are talking now | sentence/sentence/second_singular/present/positive/unknown/unknown
+- CK-0410 | Ami hakke hoda hobong = We will talk later | sentence/sentence/first_plural/future/positive/unknown/hakke = later
+- CK-0411 | Tae more hoye = He/she told me | sentence/sentence/third_singular/past/positive/unknown/unknown
+- CK-0412 | Mui hakke gum jem = I will go to sleep later | sentence/sentence/first_singular/future/positive/unknown/hakke = later
+- CK-0413 | Tumi hobor poa, ami hobor no pey = You all know, we do not know | sentence/sentence/mixed/present/positive/unknown/hobor only, not honor
+- CK-0414 | Tui ecche more hoyocche = You told me today | sentence/sentence/second_singular/past/positive/unknown/hoyocche = told
+- CK-0415 | Mui ikku judo hoda hongor = I am talking differently now | sentence/sentence/first_singular/present/positive/unknown/unknown
+- CK-0416 | Tae hakke baat hebo, mui hakke baat hem = He/she will eat rice later, I will eat rice later | sentence/sentence/mixed/future/positive/unknown/hakke = later
+- CK-0417 | Mui ecche gum jeyong = I went to sleep today | sentence/sentence/first_singular/past/positive/unknown/unknown
+- CK-0418 | Tui ikku baat hor nahi? = Are you eating rice now? | sentence/sentence/second_singular/present/positive/unknown/verb + nahi? = simple question
+- CK-0419 | Tarai hakke hoda hobak = They will talk later | sentence/sentence/third_plural/future/positive/unknown/hakke = later
+- CK-0420 | Ami ecche baat heye = We ate rice today | sentence/sentence/first_plural/past/positive/unknown/unknown
+- CK-0421 | Mui ikku hobor pang, tui hobor no pash = I know now, you do not know | sentence/sentence/mixed/present/positive/unknown/hobor only, not honor
+- CK-0422 | Tumi hakke gum jeba = You all will go to sleep later | sentence/sentence/second_plural/future/positive/unknown/hakke = later
+- CK-0423 | Tae ecche more hoye, mui hobor pang = He/she told me today, I know | sentence/sentence/mixed/past/positive/unknown/hobor only, not honor
+- CK-0424 | Mui ikku sijibo loi hoda hongor = I am talking with sijibo now | sentence/sentence/first_singular/present/positive/female (mile/sibo taught; sijibo baby)/unknown
+- CK-0425 | Mui hakke tore judo hoda hom = I will tell you a different talk later | sentence/sentence/first_singular/future/positive/unknown/hakke = later
+- CK-0426 | Ami ikku gom agong, tumi gom aga = We are well now, you all are well | sentence/sentence/mixed/present/positive/unknown/unknown
+- CK-0427 | Mui ecche tore hoyong = I told you today | sentence/sentence/first_singular/past/positive/unknown/unknown
+- CK-0428 | Tui ikku gum jor nahi? = Are you going to sleep now? | sentence/sentence/second_singular/present/positive/unknown/verb + nahi? = simple question
+- CK-0429 | Ami hakke baat hebong = We will eat rice later | sentence/sentence/first_plural/future/positive/unknown/hakke = later
+- CK-0430 | Tarai ecche baat heyond = They ate rice today | sentence/sentence/third_plural/past/positive/unknown/unknown
+- CK-0431 | Mui ikku poran loi hoda hongor = I am talking with poran now | sentence/sentence/first_singular/present/positive/unknown/unknown
+- CK-0432 | Tae hakke more hobo = He/she will tell me later | sentence/sentence/third_singular/future/positive/unknown/hakke = later
+- CK-0433 | Tumi ecche hoda hoyo = You all talked today | sentence/sentence/second_plural/past/positive/unknown/unknown
+- CK-0434 | Mui ikku judo agong = I am different now | sentence/sentence/first_singular/present/positive/unknown/unknown
+- CK-0435 | Mui hakke idu em = I will come here later | sentence/sentence/first_singular/future/positive/unknown/hakke = later
+- CK-0436 | Ami ikku hoda hor, tarai hoda hadon = We are talking now, they are talking | sentence/sentence/mixed/present/positive/unknown/unknown
+- CK-0437 | Mui ikke tolloi hoda hongor = I am talking with you now | sentence/sentence/first_singular/present/positive/unknown/tolloi = with you
+- CK-0438 | Tui hiya lajor? = Why are you shy? | sentence/sentence/second_singular/present/positive/unknown/unknown
+- CK-0439 | Mile lajar, morod lajar = The girl is shy, the boy is shy | sentence/sentence/unknown/present/positive/female (mile/sibo taught; sijibo baby)/unknown
+- CK-0440 | Ami hakke KFC hinibong = We will buy KFC later | sentence/sentence/first_plural/future/positive/unknown/hakke = later
+- CK-0441 | Mui ecche baat heyong, ikke lajang = I ate rice today, now I am shy | sentence/sentence/first_singular/past / present/positive/unknown/unknown
+- CK-0442 | Tae more hoye, mui hobor pang = He/she told me, I know | sentence/sentence/mixed/past/positive/unknown/hobor only, not honor
+- CK-0443 | Mui hakke idu em, tolloi hoda hom = I will come here later, I will talk with you | sentence/sentence/first_singular/future/positive/unknown/tolloi = with you; hakke = later
+- CK-0444 | Tarai lajand, ami lajittee = They are shy, we are shy | sentence/sentence/mixed/present/positive/unknown/unknown
+- CK-0445 | Ami KFC hinibatte jebongoi = We will go to buy KFC | sentence/sentence/first_plural/future/positive/unknown/-batte/-bar purpose; -boi/-goi emphasis
+- CK-0446 | Mui lajang = I am shy | sentence/sentence/first_singular/present/positive/unknown/unknown
+- CK-0447 | Ami iridegoi = We left it | sentence/sentence/first_plural/past/positive/unknown/-boi/-goi emphasis
+- CK-0448 | Tae he uyede? = So what up? | sentence/sentence/third_singular/present/positive/unknown/unknown
+- CK-0449 | Mui murim = I will die | sentence/sentence/first_singular/future/positive/unknown/unknown
+- CK-0450 | Tore loi bera nejem = I will take you around with me | sentence/sentence/unknown/future/positive/unknown/unknown
+- CK-0451 | Bari bes goros tui = You are doing too much | sentence/sentence/second_singular/present/positive/unknown/unknown
+- CK-0452 | Mui bari bes gorongor = I am doing too much | sentence/sentence/first_singular/present/positive/unknown/unknown
+- CK-0453 | Tui bari bes goror = You are doing too much | sentence/sentence/second_singular/present/positive/unknown/unknown
+- CK-0454 | Tae bari bes gorer = He/She is doing too much | sentence/sentence/third_singular/present/positive/unknown/unknown
+- CK-0455 | Ami bari bes goritte = We are doing too much | sentence/sentence/first_plural/present/positive/unknown/unknown
+- CK-0456 | Tumi bari bes gorotte = You all are doing too much | sentence/sentence/second_plural/present/positive/unknown/unknown
+- CK-0457 | Tarai bari bes gorodond = They are doing too much | sentence/sentence/third_plural/present/positive/unknown/unknown
+- CK-0458 | Ami baat hebatte jette tara gorot = We are going to their house to eat | sentence/sentence/first_plural/present/positive/unknown/-batte/-bar purpose; -t = at/in
+- CK-0459 | Tarai baat hebatte jadond tara gorot = They are going to their house to eat | sentence/sentence/third_plural/present/positive/unknown/-batte/-bar purpose; -t = at/in
+- CK-0460 | Tui hitte lajor? = Why are you shy? | sentence/sentence/second_singular/present/positive/unknown/unknown
+- CK-0461 | guro = small kid | word/word/unknown/present/positive/unknown/unknown
+- CK-0462 | mile so = girl child | sentence/sentence/unknown/present/positive/female (mile/sibo taught; sijibo baby)/unknown
+- CK-0463 | mile saw = look girls | sentence/sentence/unknown/present/positive/female (mile/sibo taught; sijibo baby)/unknown
+- CK-0464 | Tui mile so boa loi baat hebe nahi? = Will you eat rice with the girl child? | sentence/sentence/second_singular/future/positive/female (mile/sibo taught; sijibo baby)/verb + nahi? = simple question; boa particular par, tui/tarai/tumi par nahi
+- CK-0465 | Guro boa bera jeye = The small kid went roaming | sentence/sentence/unknown/past/positive/unknown/boa particular par, tui/tarai/tumi par nahi
+- CK-0466 | Mile so boa bera jebo = The girl child will go roaming | sentence/sentence/unknown/future/positive/female (mile/sibo taught; sijibo baby)/boa particular par, tui/tarai/tumi par nahi
+- CK-0467 | Idu ai, tore mui bera nejem = Come here, I will take you roaming | sentence/sentence/first_singular/future/positive/unknown/unknown
+- CK-0468 | Ami idu agi = We are here | sentence/sentence/first_plural/present/positive/unknown/unknown
+- CK-0469 | Mui idu agong = I am here | sentence/sentence/first_singular/present/positive/unknown/unknown
+- CK-0470 | Tumi idu ago = You all are here | sentence/sentence/second_plural/present/positive/unknown/unknown
+- CK-0471 | hubot = where | word/word/unknown/present/positive/unknown/unknown
+- CK-0472 | hudu = where | word/word/unknown/present/positive/unknown/unknown
+- CK-0473 | Jei gada = Let us go to bathe | sentence/sentence/unknown/future/positive/unknown/unknown
+- CK-0474 | Hoi tenga? = How much money? | sentence/sentence/unknown/present/positive/unknown/unknown
+- CK-0475 | balok durot = very far | sentence/sentence/unknown/present/positive/unknown/unknown
+- CK-0476 | balok durot age = it is very far | sentence/sentence/unknown/present/positive/unknown/unknown
+- CK-0477 | Tara gorand balok durot age = Their house is very far | sentence/sentence/unknown/present/positive/unknown/unknown
+- CK-0478 | hanjaba = near | word/word/unknown/present/positive/unknown/unknown
+- CK-0479 | KFC hanjaba gure age nahi? = Is KFC near here? | sentence/sentence/unknown/present/positive/unknown/verb + nahi? = simple question; gure like in indirectly (doubt)
+- CK-0480 | Balok durot noi, hanjaba gure age = Not very far, it is near here | sentence/sentence/unknown/present/positive/unknown/gure like in indirectly (doubt)
+- CK-0481 | Mui tore marim = I will beat you | sentence/sentence/first_singular/future/positive/unknown/unknown
+- CK-0482 | Mui no marim tore = I will not beat you | sentence/sentence/first_singular/future/positive/unknown/unknown
+- CK-0483 | Tuoi more maribe na no maribe = Will you beat me or not? | sentence/sentence/unknown/future/positive/unknown/verb na no verb = or-not question
+- CK-0484 | Tui more maribe nahi? = Will you beat me? | sentence/sentence/second_singular/future/positive/unknown/verb + nahi? = simple question
+- CK-0485 | Ami mundirot siyong dibar jebong = We will go to the temple to give food | sentence/sentence/first_plural/future/positive/unknown/-batte/-bar purpose; -t = at/in
+- CK-0486 | Ami mundirottund ecchedey = We came from the temple | sentence/sentence/first_plural/past/positive/unknown/-ttund = from
+- CK-0487 | Mui mundirottund ecchongay = I came from the temple | sentence/sentence/first_singular/past/positive/unknown/-ttund = from
+- CK-0488 | Tumi mundirottund ecchodey = You all came from the temple | sentence/sentence/second_plural/past/positive/unknown/-ttund = from
+- CK-0489 | Tarai mundirottund ecchondey = They came from the temple | sentence/sentence/third_plural/past/positive/unknown/-ttund = from
+- CK-0490 | mama = mummy/mom | word/word/unknown/present/positive/female (mama=mom taught)/unknown
+- CK-0491 | Mama hoyede tore nejebar = Mom said to take you | sentence/sentence/unknown/past/positive/female (mama=mom taught)/unknown
+- CK-0492 | Mama hoi tenga loi hinilo? = For how much money did mom buy? | sentence/sentence/unknown/past/positive/female (mama=mom taught)/unknown
+- CK-0493 | Mama gada jebattey hoyede = Mom said let us go to bathe | sentence/sentence/unknown/past/positive/female (mama=mom taught)/-batte/-bar purpose
+- CK-0494 | Mui no arim = I will not | sentence/sentence/first_singular/future/positive/unknown/unknown
+- CK-0495 | Mui no parim = I will not be able | sentence/sentence/first_singular/future/positive/unknown/unknown
+- CK-0496 | Tumi no ariba no ariba? = Will you all or will you all not? | sentence/sentence/second_plural/future/positive/unknown/unknown
+- CK-0497 | Jemboi, no ole mer hemboi mamattund = I will go, if not I will get beaten by mom | sentence/sentence/unknown/future/positive/female (mama=mom taught)/-ttund = from; -boi/-goi emphasis
+- CK-0498 | Guro boa jebogoi, no ole mer hebo mamattund = The small kid will go, if not he will get beaten by mom | sentence/sentence/unknown/future/positive/female (mama=mom taught)/boa particular par, tui/tarai/tumi par nahi; -ttund = from; -boi/-goi emphasis
+- CK-0499 | Mui Chakma hoda sigonggor = I am learning Chakma | sentence/sentence/first_singular/present/positive/unknown/unknown
+- CK-0500 | Tui more sige dosh = You teach me | sentence/sentence/second_singular/present/positive/unknown/unknown
+- CK-0501 | judo = different, other | word/word/unknown/present/positive/unknown/unknown
+- CK-0502 | tolloi = with you | word/word/unknown/present/positive/unknown/tolloi = with you
+- CK-0503 | molloi = with me | word/word/unknown/present/positive/unknown/molloi = with me
+- CK-0504 | mile = girl | word/word/unknown/present/positive/female (mile/sibo taught; sijibo baby)/unknown
+- CK-0505 | morod = boy | word/word/unknown/present/positive/male (morod boy taught)/unknown
+- CK-0506 | laja = shy | word/word/unknown/present/positive/unknown/unknown
+- CK-0507 | Ami hobor no pey = We do not know | sentence/sentence/first_plural/present/positive/unknown/hobor only, not honor
+- CK-0508 | Tumi hobor poa = You all know | sentence/sentence/second_plural/present/positive/unknown/hobor only, not honor
+- CK-0509 | Mui tore hakke hom = I will tell you later | sentence/sentence/first_singular/future/positive/unknown/hakke = later
+- CK-0510 | verb + nahi? = GRAMMAR: verb + nahi? = simple question. Example Tui more maribe nahi? = Will you beat me? nahi is Chakma question particle, not Hindi not. | grammar/grammar/unknown/unknown/positive/unknown/verb + nahi? = simple question; grammar rule entry
+- CK-0511 | verb na no verb = GRAMMAR: verb na no verb = or-not question. Example Tuoi more maribe na no maribe = Will you beat me or not? Do not add nahi for or-not. | grammar/grammar/unknown/unknown/positive/unknown/verb na no verb = or-not question; grammar rule entry
+- CK-0512 | Mui / Tui / Tae / Ami / Tumi / Tarai = GRAMMAR persons: Mui=I, Tui=you, Tae=he/she, Ami=we, Tumi=you all, Tarai=they. Check person form before speaking; Ami form with Tui is wrong (Tui hudu jebe?, not jebongoi). | grammar/grammar/mixed/unknown/positive/unknown/grammar rule entry
+- CK-0513 | baat hangor / hor / har / her / hotte / hadon = GRAMMAR eat present: Mui baat hangor, Tui baat hor, Tae baat har, Ami baat her, Tumi baat hotte, Tarai baat hadon. | grammar/grammar/unknown/present/positive/unknown/grammar rule entry
+- CK-0514 | baat heyong / heyocche / heye / heye / heyo / heyond = GRAMMAR eat past: Mui baat heyong, Tui baat heyocche, Tae baat heye, Ami baat heye, Tumi baat heyo, Tarai baat heyond. | grammar/grammar/unknown/past/positive/unknown/heyocche = ate; grammar rule entry
+- CK-0515 | baat hem / hebe / hebo / hebong / heba / hebak = GRAMMAR eat future: Mui baat hem, Tui baat hebe, Tae baat hebo, Ami baat hebong, Tumi baat heba, Tarai baat hebak. | grammar/grammar/unknown/future/positive/unknown/grammar rule entry
+- CK-0516 | hoyong / hoyocche / hoye / hoye / hoyo / hoyond = GRAMMAR tell past: Mui hoyong, Tui hoyocche, Tae hoye, Ami hoye, Tumi hoyo, Tarai hoyond. | grammar/grammar/unknown/past/positive/unknown/hoyocche = told; grammar rule entry
+- CK-0517 | hoda hongor / hor / har / hor-hotte / hotte / hadon = GRAMMAR tell present: Mui hoda hongor, Tui hoda hor, Tae hoda har, Ami hoda hor / Ami hoda hotte, Tumi hoda hotte, Tarai hoda hadon. | grammar/grammar/unknown/present/positive/unknown/grammar rule entry
+- CK-0518 | hom / hobe / hobo / hobong / hoba / hobak = GRAMMAR tell future: Mui hom, Tui hobe, Tae hobo, Ami hobong, Tumi hoba, Tarai hobak. | grammar/grammar/unknown/future/positive/unknown/grammar rule entry
+- CK-0519 | lajang / lajor / lajar / lajittee / lajotte / lajand = GRAMMAR laja shy present: Mui lajang, Tui lajor, Tae lajar, Ami lajittee, Tumi lajotte, Tarai lajand. | grammar/grammar/unknown/present/positive/unknown/grammar rule entry
+- CK-0520 | lajilong / lajile / lajilo / lajilongoi / lajila / lajilak = GRAMMAR laja shy past: Mui lajilong, Tui lajile, Tae lajilo, Ami lajilongoi, Tumi lajila, Tarai lajilak. | grammar/grammar/unknown/past/positive/unknown/-boi/-goi emphasis; grammar rule entry
+- CK-0521 | lajem / lajibe / lajibo / lajibong / lajiba / lajibak = GRAMMAR laja shy future: Mui lajem, Tui lajibe, Tae lajibo, Ami lajibong, Tumi lajiba, Tarai lajibak. | grammar/grammar/unknown/future/positive/unknown/grammar rule entry
+- CK-0522 | hinim / hinibe / hinibo / hinibong / hiniba / hinibak = GRAMMAR hin- buy future: Mui hinim, Tui hinibe, Tae hinibo, Ami hinibong, Tumi hiniba, Tarai hinibak. Past Mui/Ami hinilong(oi), present Mui hinongor, Ami hinitte (not hinotte). | grammar/grammar/unknown/future/positive/unknown/grammar rule entry
+- CK-0523 | bari bes gorongor / goror / gorer / goritte / gorotte / gorodond = GRAMMAR gor- do present: Mui bari bes gorongor, Tui bari bes goror, Tae bari bes gorer, Ami bari bes goritte, Tumi bari bes gorotte, Tarai bari bes gorodond. Past gorilong/gorile/gorilo/gorilongoi/gorila/gorilak. Future gorim/goribe/goribo/goribong/goriba/goribak. | grammar/grammar/unknown/present/positive/unknown/grammar rule entry
+- CK-0524 | gor- endings = GRAMMAR DOUBT: gor- endings vary by verb (goror/gorer/goritte/gorodond vs ham gurir/gorodon). Pattern not sure, it comes — Makson. If doubt ask Makson, do not guess. | grammar/grammar/unknown/unknown/positive/unknown/grammar rule entry
+- CK-0525 | Mui idu agong / Ami idu agi / Tumi idu ago = GRAMMAR ag- be here: Mui idu agong=I am here, Ami idu agi=we are here (not agong), Tumi idu ago=you all are here, Tae age, Tarai agond. | grammar/grammar/mixed/present/positive/unknown/grammar rule entry
+- CK-0526 | Mui tore marim / Mui no marim tore = GRAMMAR marim: Mui tore marim=I will beat you, Mui no marim tore=I will not beat you. Future marim/maribe/maribo/maribong/mariba/maribak. | grammar/grammar/first_singular/future/positive/unknown/grammar rule entry
+- CK-0527 | boa = GRAMMAR boa: helping particle like doa; boa particular par lagta hai, tui/tarai/tumi par nahi. Examples mile so boa loi, guro boa bera jeye. | grammar/grammar/unknown/unknown/positive/unknown/boa particular par, tui/tarai/tumi par nahi; grammar rule entry
+- CK-0528 | gure = GRAMMAR gure: like in but not completely, helps complete in indirectly, helping-verb-like. Exact meaning DOUBT. Example hanjaba gure age = it is near here. | grammar/grammar/unknown/unknown/positive/unknown/gure like in indirectly (doubt); grammar rule entry
+- CK-0529 | -batte / -bar = GRAMMAR purpose: -batte/-bar = to do. hebatte=to eat, hinibatte=to buy, dibar=to give, jebattey in Mama gada jebattey hoyede. | grammar/grammar/unknown/unknown/positive/unknown/-batte/-bar purpose; grammar rule entry
+- CK-0530 | -t / -ttund = GRAMMAR place: -t = at/in (mundirot=at temple, gorot=at home), -ttund = from (mundirottund=from temple, mamattund=from mom). | grammar/grammar/unknown/unknown/positive/unknown/-ttund = from; grammar rule entry
+- CK-0531 | -boi / -goi = GRAMMAR emphasis: -boi/-goi emphasis forms jemboi, jebogoi, hemboi. Example Jemboi, no ole mer hemboi mamattund. | grammar/grammar/unknown/unknown/positive/unknown/-boi/-goi emphasis; grammar rule entry
+- CK-0532 | hitte / hiya = GRAMMAR why: hiya=why, hitte=why in Tui hitte lajor? = Why are you shy? Use hitte there, not hiya. | grammar/grammar/unknown/unknown/positive/unknown/grammar rule entry
+- CK-0533 | hobor = GRAMMAR hobor = news/info/knowledge, only hobor, not honor. Hobor pang=I know, Tui hobor no pash=you do not know, Ami hobor no pey=we do not know, Tumi hobor poa=you all know. | grammar/grammar/unknown/future/positive/unknown/hobor only, not honor; grammar rule entry
+- CK-0534 | sijibo = GRAMMAR sijibo correct, sibjibo wrong. Sijibo=child/my baby, sibo only for a girl. | grammar/grammar/unknown/unknown/positive/female (mile/sibo taught; sijibo baby)/grammar rule entry
+- CK-0535 | heyocche / hoyocche = GRAMMAR heyocche=you ate (he-=eat), hoyocche=you told (ho-=say/tell). Do not mix. | grammar/grammar/unknown/past/positive/unknown/heyocche = ate; hoyocche = told; grammar rule entry
+- CK-0536 | hakke / idu / ikku = GRAMMAR hakke=later (double k), idu=here, ikku/ikke=now. Mui hakke idu em=I will come here later. | grammar/grammar/unknown/unknown/positive/unknown/hakke = later; grammar rule entry
+- CK-0537 | tolloi / molloi = GRAMMAR tolloi=with you, molloi=with me. Mui ikke tolloi hoda hongor=I am talking with you now. | grammar/grammar/unknown/unknown/positive/unknown/tolloi = with you; molloi = with me; grammar rule entry
+- CK-0538 | sigonggor / sige dosh = GRAMMAR Mui Chakma hoda sigonggor=I am learning Chakma (not sikkor). Tui more sige dosh=You teach me. | grammar/grammar/unknown/present/positive/unknown/grammar rule entry
+- CK-0539 | jadond / gorand / noi = GRAMMAR corrections: Tarai ... jadond (not jand), Tara gorand (their house), Balok durot noi (noi here, not no). | grammar/grammar/unknown/present/positive/unknown/grammar rule entry
