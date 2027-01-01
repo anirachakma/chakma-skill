@@ -1,12 +1,12 @@
 // Sync simple data/chakma.json -> Firebase (exact docs) and Supabase notes.
-// Firebase: entries 538, grammar 30, lessons 384 (existing membership), words 27.
+// Firebase: entries 617, grammar 30, lessons 384 (existing membership), words 27.
 import fs from "fs";
 const config = JSON.parse(fs.readFileSync("config.json", "utf8"));
 const raw = JSON.parse(fs.readFileSync("data/chakma.json", "utf8"));
 const entries = Array.isArray(raw) ? raw : raw.entries;
 const byId = new Map(entries.map((e) => [e.id, e]));
-if (entries.length !== 538 || byId.size !== 538) throw new Error(`entries ${entries.length}/${byId.size}`);
-if (!entries.every((e) => e.version === "1.3.0")) throw new Error("not all version 1.3.0");
+if (entries.length !== 617 || byId.size !== 617) throw new Error(`entries ${entries.length}/${byId.size}`);
+if (!entries.every((e) => e.version === "1.4.0")) throw new Error("not all version 1.4.0");
 const types = {}; for (const e of entries) types[e.type] = (types[e.type] || 0) + 1;
 console.log("entries", entries.length, "types", types);
 const project = config.firebase.projectId;
@@ -55,10 +55,10 @@ async function replaceCollection(col, wantIds, wantCount) {
   if (after.length !== wantCount || !want.every((id) => after.includes(id))) throw new Error(`${col} verify failed`);
   const sample = await req(`${base}/${col}/${want[0]}`);
   console.log(col, "sample", want[0], "keys", Object.keys(sample.fields || {}).sort().join(","), "version", sample.fields?.version?.stringValue);
-  if (sample.fields?.version?.stringValue !== "1.3.0") throw new Error(`${col} sample version wrong`);
+  if (sample.fields?.version?.stringValue !== "1.4.0") throw new Error(`${col} sample version wrong`);
 }
 const lessonIds = await listIds("chakma_lessons");
-await replaceCollection("chakma_entries", entries.map((e) => e.id), 538);
+await replaceCollection("chakma_entries", entries.map((e) => e.id), 617);
 await replaceCollection("chakma_grammar", entries.filter((e) => e.type === "grammar").map((e) => e.id), 30);
 await replaceCollection("chakma_lessons", lessonIds, 384);
 await replaceCollection("chakma_words", entries.filter((e) => e.type === "word").map((e) => e.id), 27);
@@ -74,4 +74,4 @@ if (process.env.SUPABASE_SERVICE_KEY) {
   const r = await fetch(`${sb.url}/rest/v1/${sb.table}?select=id&limit=1`, { headers: { apikey: sb.publishableKey, Prefer: "count=exact" } });
   console.log("Supabase read", r.status, "content-range", r.headers.get("content-range"));
 }
-console.log("SYNC OK v1.3.0");
+console.log("SYNC OK v1.4.0");
