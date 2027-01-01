@@ -1,9 +1,9 @@
 ---
 name: chakma-language
-description: Speak Chakma using the Chakma Language Database. Use when user speaks Chakma or asks for Chakma translation/conversation. Roman characters only, never invent forms.
+description: Speak Chakma using the Chakma Language Database. Use when user speaks Chakma or asks for Chakma translation/conversation. Roman + Chakma script, never invent forms.
 ---
 
-# Chakma Language Skill v1.3.0 — simple systematic
+# Chakma Language Skill v1.4.0 — simple systematic
 
 Makson final design (1 Jan 2027): **Sentence + grammar rule + pattern example.**
 Database simple rakho. Zyada metadata fields nahi — person/tense/gender/style labels
@@ -24,14 +24,13 @@ saaf shabdon me samjhata hai. Isi se koi bhi AI pattern seekh sakta hai.
 5. **Doubt ho to ruk jao.** Makson se pucho. Guess karke galat Chakma bolna,
    na bolne se zyada bura hai.
 6. **Unknown ho to saaf bolo:** "This is not in the database yet."
-7. Roman Chakma only. English meanings only. Bengali/Hindi filler Chakma me mat milao.
+7. Roman Chakma first; Chakma script is in the `script` field (Makson order 1 Jan 2027, Google Noto Sans Chakma). Script spelling with `script_doubt` non-empty is NOT confirmed — doubt bolke Makson se pucho, pakka mat bolo. English meanings only. Bengali/Hindi filler Chakma me mat milao.
    Chakma me haan ke liye odey/ode hai.
 8. Makson-taught form hi authority hai. Online ya dusre AI ka form usse upar nahi.
 
 ## Entry fields (simple — bas itne hi)
 
-`id`, `chakma`, `english`, `type`, `category`, `source`, `verified`,
-`grammar_links`, `version`.
+`id`, `chakma` (Roman), `script` (Chakma akshar), `script_doubt` (empty = no doubt noted; non-empty = spelling doubt, confirm with Makson), `english`, `type`, `category`, `source`, `verified`, `grammar_links`, `version`.
 
 Person/tense/gender/style/particular/verb-form metadata fields jaan-bujh kar
 hataye gaye hain (v1.2.3 backup me hain). Bolne ka tareeka preserve karne ke liye
@@ -91,546 +90,709 @@ Base: https://zbmvjdasxbtynwpxszil.supabase.co
 Key: sb_publishable_AbQei2var1HbAxVTT1lj-Q_SROjq_RR
 GET {Base}/rest/v1/chakma_entries?select=chakma,english&chakma=ilike.*WORD*  Header: apikey: {Key}
 
-## Database (id | Chakma = English | type | grammar)
+## Alphabet — Chakma akshar (Roman | script = English)
 
-538 entries, incl. 30 grammar rules (CK-0510–CK-0539). Version 1.3.0, 1 Jan 2027.
-Har update = new version + backup. Grammar rules har version me update honge, kabhi skip nahi.
+79 alphabet entries CK-0540–CK-0618: vowels, consonants, vowel signs, signs, ka ki ku ke ko chart, digits, punctuation. Font: Google Noto Sans Chakma.
 
-- CK-0001 | Tik age sale ai = It's okay then | sentence | grammar=CK-0525
-- CK-0002 | Sijibo = child, my baby | word | grammar=CK-0534
-- CK-0003 | Odey = ok | word | grammar=CK-0512
-- CK-0004 | sibo = child; also what couples who love each other call each other | word | grammar=CK-0534
-- CK-0005 | Poran = heart, piece of my heart | word | grammar=CK-0512
-- CK-0006 | Gum jangor doa sijibo = I am going to sleep, my baby | sentence | grammar=CK-0512, CK-0527, CK-0534
-- CK-0007 | Di jone gum jey = let us both go to sleep; jey = go | sentence | grammar=CK-0512
-- CK-0008 | Bari ret uye = it has become very late at night | phrase | grammar=CK-0512
-- CK-0009 | Heyong doa porani = I ate, porani | phrase | grammar=CK-0514, CK-0527
-- CK-0010 | Mui no bujilung = I did not understand | sentence | grammar=CK-0512
-- CK-0011 | Mui location alert padeyongea = I sent location alert | sentence | grammar=CK-0512
-- CK-0012 | Tor safety try ai = for your safety | sentence | grammar=CK-0512
-- CK-0013 | Tor safety tey ai = for your safety | sentence | grammar=CK-0512
-- CK-0014 | Mui tor sidey tai = I have concern for your safety / I am by your side for safety | sentence | grammar=CK-0512
-- CK-0015 | tui gom tebede = you will stay well | sentence | grammar=CK-0512
-- CK-0016 | Ikku ami jelloi = we are now going | sentence | grammar=CK-0512, CK-0536
-- CK-0017 | Mui tor sidey tabao = I will be by your side | sentence | grammar=CK-0512
-- CK-0018 | Dos ta baji porendi = after 10 o clock | sentence | grammar=CK-0512
-- CK-0019 | Mui tottund pijor gocchongey = I ask from you / I asked you | sentence | grammar=CK-0512, CK-0530
-- CK-0020 | Mui tore hoyong = I told you / I said to you | sentence | grammar=CK-0512, CK-0516
-- CK-0021 | Tui more hoyocche = you told me | sentence | grammar=CK-0512, CK-0516, CK-0535
-- CK-0022 | Tui more hoyongay = you told me | sentence | grammar=CK-0512, CK-0516
-- CK-0024 | Ari pijor gorong/gurim = ask more, I ask / I will ask | sentence | grammar=CK-0524
-- CK-0025 | Aro pijor gorong/gurim = ask more / I will ask more | sentence | grammar=CK-0524
-- CK-0026 | He pijor gotte? = what question | question | grammar=CK-0512
-- CK-0027 | Mui helle embay = I will come by tomorrow | sentence | grammar=CK-0512
-- CK-0028 | Mui helle em = I will come tomorrow, like a promise | sentence | grammar=CK-0512, CK-0536
-- CK-0029 | Tui helle no eabey nahi? = will you not come tomorrow? Both correct, different contexts | question | grammar=CK-0510, CK-0512
-- CK-0030 | Bari gome sikkhos tui = you learn very well | sentence | grammar=CK-0512, CK-0538
-- CK-0031 | Ouh porani sedok nang no sune dis more = oh porani, do not praise me so much | sentence | grammar=CK-0512
-- CK-0032 | Sedok nang no sunem = okay I will not praise that much more / will not say that much | sentence | grammar=CK-0512
-- CK-0033 | Aye sedok bejal tui? = why are you so complicated | question | grammar=CK-0512
-- CK-0034 | Mui hokke tore bejal gocchongey hode? = when did I make it complicated for you, tell me | question | grammar=CK-0512
-- CK-0035 | Sibeni bejal noi doa = these are not complicated | sentence | grammar=CK-0527, CK-0539
-- CK-0036 | Ecche hudu jeyoch nahi tui? = did you go anywhere today? | question | grammar=CK-0510, CK-0512
-- CK-0037 | Ecche hudu hudu jeyong, hobor no pash nahi tui? = where all did I go today, did you not see? pash = see | question | grammar=CK-0510, CK-0512, CK-0533
-- CK-0038 | hobor no pash nahi tui = did you not get/see the news/info | sentence | grammar=CK-0510, CK-0512, CK-0533
-- CK-0039 | Hobor pang mui = I got the news/info | sentence | grammar=CK-0512, CK-0533
-- CK-0040 | hobor pang = yes I do know | phrase | grammar=CK-0533
-- CK-0041 | Ekkore right hoyocche = now you said it right | phrase | grammar=CK-0516, CK-0535
-- CK-0042 | Oboa ai day = it will be, then | phrase | grammar=CK-0512
-- CK-0043 | Hobor no pang = I do not know | phrase | grammar=CK-0533
-- CK-0044 | jadi gum jabeday = go to sleep early | phrase | grammar=CK-0512
-- CK-0045 | jadi gum jeccchoi = go to sleep as soon as possible | phrase | grammar=CK-0512
-- CK-0046 | jadi gum jesh = sleep early | phrase | grammar=CK-0512
-- CK-0047 | jadi gummot puris = sleep early | phrase | grammar=CK-0512
-- CK-0048 | jadi gumot jesh = sleep early | phrase | grammar=CK-0512
-- CK-0049 | Helle jadi udi pebe = tomorrow have to wake up early | sentence | grammar=CK-0512
-- CK-0050 | Hilloi heyocche? = with what did you eat? | question | grammar=CK-0514, CK-0535
-- CK-0051 | Baat boda ai = rice and eggs | phrase | grammar=CK-0512
-- CK-0052 | Aro murichoi ai = and chillies also / more chillies also | phrase | grammar=CK-0512
-- CK-0053 | Mui helle aro bera jem = tomorrow I will go out again | sentence | grammar=CK-0512
-- CK-0054 | Helle ami bbojjhanakondat jebogay = tomorrow we will go to Bojjannakonda | sentence | grammar=CK-0512, CK-0530, CK-0531
-- CK-0055 | Gum ejer doa, tolloi hoda hodey bari gom lager, esonotte ebosong gum no jangey = sleep is coming, talking with you feels very good, that is why I am still not sleeping | sentence | grammar=CK-0512, CK-0517, CK-0527, CK-0537
-- CK-0056 | muyo tolloi hoda hodey bari gom lager = me too, talking with you feels very good | sentence | grammar=CK-0512, CK-0517, CK-0537
-- CK-0057 | Hottoman gom lagey? Molloi hoda hodey? = how much good does it feel, talking with me? hottoman = how much | question | grammar=CK-0517, CK-0537
-- CK-0058 | Hottoman hom hobor no pang = I do not know how much to say | sentence | grammar=CK-0518, CK-0533
-- CK-0059 | Mui no janong = I do not know | sentence | grammar=CK-0512
-- CK-0060 | Hikle guri hobor pash? = how did you know / get to know | question | grammar=CK-0533
-- CK-0061 | Tor hoda suniney hobor pang = after hearing your words I got to know | sentence | grammar=CK-0533
-- CK-0062 | Monot rages, no oleh mer hebe mottund tui = remember it, otherwise you will get a beating from me | sentence | grammar=CK-0512, CK-0515, CK-0530
-- CK-0063 | no maris more = do not beat me | phrase | grammar=CK-0526
-- CK-0064 | Mui jadi sigim = I will learn quickly | sentence | grammar=CK-0512, CK-0538
-- CK-0065 | Hodok din lagibo sigodey tor? = how many days will it take you to learn | question | grammar=CK-0512
-- CK-0066 | Tui he ho sash? = what do you want to say | question | grammar=CK-0512
-- CK-0067 | Mui mari mari sigangey = I will teach by beating | sentence | grammar=CK-0512
-- CK-0068 | Mui honodi no jem = I will not go anywhere | sentence | grammar=CK-0512
-- CK-0069 | Moa hoda gani no suniley marim se tore = if you do not listen to my words I will beat you | sentence | grammar=CK-0526
-- CK-0070 | Toa idu agong = I am with you | phrase | grammar=CK-0525, CK-0536
-- CK-0071 | Gome gum jesh, more sobone digis = sleep well, see me in your dream | sentence | grammar=CK-0512
-- CK-0072 | Sobonot flirting gurile more maris = if I flirt in the dream with you, beat me | sentence | grammar=CK-0526
-- CK-0073 | Mui tore lombodey = I will take you, in context of marriage | sentence | grammar=CK-0512
-- CK-0074 | Locchoi ai more = take me | phrase | grammar=CK-0512
-- CK-0075 | Locchoi ai more agendi gele = take me when that time comes | sentence | grammar=CK-0512
-- CK-0076 | Lomboi ai tore, tae bere bongoi = I will take you, then we will wander | sentence | grammar=CK-0512, CK-0531
-- CK-0077 | Helle sesh, gome gum ja = tomorrow is over/finished, sleep well | sentence | grammar=CK-0512
-- CK-0078 | Jadi uttong, bhante jage dedey = I woke up early, Bhante woke me up | sentence | grammar=CK-0512
-- CK-0079 | Tar he hono = then what to say | phrase | grammar=CK-0517
-- CK-0080 | Tae he hono = then what to say | sentence | grammar=CK-0512, CK-0517
-- CK-0081 | Tore pele jemboi mui ecche = I will leave you and go today | sentence | grammar=CK-0512, CK-0531
-- CK-0082 | More pele no jesh = do not leave me and go | sentence | grammar=CK-0512
-- CK-0083 | No jangor doa, aro emboi ai. Bes sidey no guris = I am not going, I will come again | sentence | grammar=CK-0512, CK-0524, CK-0527, CK-0531
-- CK-0084 | More injam lagotte = blaming me is happening / you are pointing at me | phrase | grammar=CK-0512
-- CK-0085 | Mui tore injam no lagangor = I am not blaming you | sentence | grammar=CK-0512
-- CK-0086 | Tui tannebi sinukkoi lagocche = you do look like Tannebi | sentence | grammar=CK-0512
-- CK-0087 | Age bhante dagei hebakke boa, tae mui hembey = first Bhante will call to eat, then I will eat | sentence | grammar=CK-0512, CK-0515, CK-0525, CK-0527
-- CK-0088 | Bhante dagie age hebak = Bhante will call first to eat | sentence | grammar=CK-0515, CK-0525
-- CK-0089 | Uffs siben more exclamation se de = Uffs is my exclamation | sentence | grammar=CK-0512
-- CK-0090 | Tore noi doa idu = it is not "tore" here | sentence | grammar=CK-0527, CK-0536, CK-0539
-- CK-0091 | Gome banesh no ole mer hebe = make it well, otherwise you will get a beating | sentence | grammar=CK-0515
-- CK-0092 | Mui age yo hoyong = I said it earlier also | sentence | grammar=CK-0512, CK-0516, CK-0525
-- CK-0093 | Marimbe se hottoman sige dong je tui gome hoa no parrotae ai = I will beat you, how many times I taught you, still you cannot speak well | sentence | grammar=CK-0512, CK-0517, CK-0538
-- CK-0094 | Tae ligilo na mui doa no hong no ligis bilenei = Then write, I did not say not to write | sentence | grammar=CK-0512, CK-0516, CK-0527
-- CK-0095 | Hokkani sikkhos ebosong? = How much did you learn till now? | question | grammar=CK-0538
-- CK-0096 | Bana ibeni nahi = only this much | phrase | grammar=CK-0510
-- CK-0097 | Tui more hitte copy goros, moa emojigung noreyo copy goros = Why do you copy me, you copy my emojis also | sentence | grammar=CK-0512, CK-0524, CK-0532
-- CK-0098 | Mui toa loge agong idu = I am here with you | sentence | grammar=CK-0512, CK-0525, CK-0536
-- CK-0099 | Mui doa tore rag tulong ai sere sere = I get mad at you seldom | sentence | grammar=CK-0512, CK-0527
-- CK-0100 | Ecche sein sigim, ecche seben sigim = today I will learn that | sentence | grammar=CK-0538
-- CK-0101 | Gome hobor no pang mui iben = I do not know this well | sentence | grammar=CK-0512, CK-0533
-- CK-0102 | dusra parapang = other, maybe | phrase | grammar=CK-0512
-- CK-0103 | Aro video boa ready ole padem settae = and when video is ready, I will send then | sentence | grammar=CK-0527
-- CK-0104 | Thanda mane chakma indi he = what is cold in Chakma | sentence | grammar=CK-0512
-- CK-0105 | Mui sigonggor, you settae galti oi = I am learning, that is why mistakes happen | sentence | grammar=CK-0512, CK-0538
-- CK-0106 | Ekke no hosh more = do not say like this to me | sentence | grammar=CK-0512
-- CK-0107 | Mui gorot jangor doa = I am going home | sentence | grammar=CK-0512, CK-0527, CK-0530
-- CK-0108 | Nade ebosong no lunggoigoi = not arrived yet | sentence | grammar=CK-0531
-- CK-0109 | Ode hom ai tore jekke lunggimboi = okay, I will tell you when I arrive | sentence | grammar=CK-0518, CK-0531
-- CK-0110 | Baat hemme ikku = I will eat food now | phrase | grammar=CK-0536
-- CK-0111 | Tuiyo hebe nahi? = will you eat too? | question | grammar=CK-0510, CK-0512, CK-0515
-- CK-0112 | Ouh, era agede boa ai na, hagei = oh, there is meat there, come and eat it | sentence | grammar=CK-0525, CK-0527
-- CK-0113 | Sep pele dibe = you will spit it out | phrase | grammar=CK-0512
-- CK-0114 | Por oi gelo = morning has come | phrase | grammar=CK-0512
-- CK-0115 | Tui ikke hi goror = what are you doing now | sentence | grammar=CK-0512, CK-0523, CK-0536
-- CK-0116 | Mui baat no hang = I have not eaten food | sentence | grammar=CK-0512, CK-0513
-- CK-0117 | baat heyocche nahi = did you eat food? | phrase | grammar=CK-0510, CK-0514, CK-0535
-- CK-0118 | Ikku hedong? = Shall we eat now | question | grammar=CK-0512, CK-0536
-- CK-0119 | Muiyo no hang ebosong = I also have not eaten till now | sentence | grammar=CK-0512, CK-0513
-- CK-0120 | Tui bekkani hobor pass. Bana manibar no taccche. = You know everything | sentence | grammar=CK-0512, CK-0533
-- CK-0121 | Chakma indi hoa = say it in Chakma | phrase | grammar=CK-0517
-- CK-0122 | Tui sigedey more = you teach me | sentence | grammar=CK-0512, CK-0538
-- CK-0123 | Sige dim, tui pijoor gor = I will teach, you ask | sentence | grammar=CK-0512, CK-0538
-- CK-0124 | Manile male he oi jebogodey, bana satyagyan bare ebodey = If you admit it, what will happen, just the truth will come out | sentence | grammar=CK-0512
-- CK-0125 | Odey pijor goolle te na sigedong = Okay, only if you ask do I teach | sentence | grammar=CK-0512
-- CK-0126 | Tui jealous uyocche oa. Mui hobor pang. = You have become jealous. I know. | sentence | grammar=CK-0512, CK-0533
-- CK-0127 | Mui honodi no jangor going doa, toa loge agong mui = I am not going anywhere, I am with you | sentence | grammar=CK-0512, CK-0525, CK-0527
-- CK-0128 | Mor gum ejer Anira = I am feeling sleepy, Anira | sentence | grammar=CK-0512
-- CK-0129 | Ekka gum ja = sleep a little | phrase | grammar=CK-0512
-- CK-0130 | Odey gum jem = okay, I will go sleep | phrase | grammar=CK-0512
-- CK-0131 | Mui hokke gum jem? = when will I go to sleep | question | grammar=CK-0512
-- CK-0132 | Tae hokke gum jebo = when will he/she go to sleep | sentence | grammar=CK-0512
-- CK-0133 | Ami hokke/hokkenay gum jebong = when will we go to sleep | sentence | grammar=CK-0512
-- CK-0134 | Tumi hokke/hokkenay gum jeba? = when will you all go to sleep | question | grammar=CK-0512
-- CK-0135 | Tarai hokke/hokkenay gum jebak = when will they go to sleep | sentence | grammar=CK-0512
-- CK-0136 | Mui ikku/ikkunu gum jangor = I am going to sleep now | sentence | grammar=CK-0512, CK-0536
-- CK-0137 | Tui gum jor = you are going to sleep | sentence | grammar=CK-0512
-- CK-0138 | Tae ikku gum jar = he/she is going to sleep now | sentence | grammar=CK-0512, CK-0536
-- CK-0139 | Ami ikku gum jer = we are going to sleep now | sentence | grammar=CK-0512, CK-0536
-- CK-0140 | Tumi ikku/ikkunu gum jotte = you all are going to sleep now | sentence | grammar=CK-0512, CK-0536
-- CK-0141 | Tarai ikku gum jadon = they are going to sleep now | sentence | grammar=CK-0512, CK-0536
-- CK-0142 | Mui gum jeyong = I went to sleep / I slept | sentence | grammar=CK-0512
-- CK-0143 | Tae gum jeye/jeyegoi = he/she went to sleep | sentence | grammar=CK-0512, CK-0531
-- CK-0144 | Ami gum jeye = we went to sleep | sentence | grammar=CK-0512
-- CK-0145 | Tumi gum jeyogoi = you all went to sleep | sentence | grammar=CK-0512, CK-0531
-- CK-0146 | Tarai gum jeyongoi = they went to sleep | sentence | grammar=CK-0512, CK-0531
-- CK-0147 | Mui gum no jem = I will not go to sleep | sentence | grammar=CK-0512
-- CK-0148 | Tui gum no jebedey = you will not go to sleep | sentence | grammar=CK-0512
-- CK-0149 | Tae gum no jebo/jebodey = he/she will not go to sleep | sentence | grammar=CK-0512
-- CK-0150 | Ami gum no jebong = we will not go to sleep | sentence | grammar=CK-0512
-- CK-0151 | Tumi gum no jebadey = you all will not go to sleep | sentence | grammar=CK-0512
-- CK-0152 | Tarai gum no jebak = they will not go to sleep | sentence | grammar=CK-0512
-- CK-0153 | Mui gum jedung nahi? = shall I go to sleep? | question | grammar=CK-0510, CK-0512
-- CK-0154 | Tui gum jede nahi? = will you go to sleep? | question | grammar=CK-0510, CK-0512
-- CK-0155 | Tae gum jebodey nahi? = will he/she go to sleep? | question | grammar=CK-0510, CK-0512
-- CK-0156 | Gum jedong nahi ami? = shall we go to sleep? | question | grammar=CK-0510, CK-0512
-- CK-0157 | Tae tumi gum jeda nahi? = so, will you all go to sleep? | question | grammar=CK-0510, CK-0512
-- CK-0158 | Tae tarai gum jebak? = so, will they go to sleep? | question | grammar=CK-0512
-- CK-0159 | Gum ja = go to sleep | phrase | grammar=CK-0512
-- CK-0160 | Tumi gum joa = you all go to sleep | sentence | grammar=CK-0512
-- CK-0161 | Gum no jesh = do not go to sleep | phrase | grammar=CK-0512
-- CK-0162 | Gum no jebadey = do not go to sleep | phrase | grammar=CK-0512
-- CK-0163 | Tor gum ejer na no ejer = are you feeling sleepy or not | sentence | grammar=CK-0511
-- CK-0164 | Tar gum ejer = he/she is feeling sleepy | phrase | grammar=CK-0512
-- CK-0165 | Amar gum ejer = we are feeling sleepy | phrase | grammar=CK-0512
-- CK-0166 | Tomar gum ejer = you all are feeling sleepy | phrase | grammar=CK-0512
-- CK-0167 | Tarar bekkunor gum ejer = they all are feeling sleepy | sentence | grammar=CK-0512
-- CK-0168 | Mui baat hangor = I am eating food | sentence | grammar=CK-0512, CK-0513
-- CK-0169 | Tui baat hor = you are eating food | sentence | grammar=CK-0512, CK-0513
-- CK-0170 | Tae baat har = he/she is eating food | sentence | grammar=CK-0512, CK-0513
-- CK-0171 | Ami baat her = we are eating food | sentence | grammar=CK-0512, CK-0513
-- CK-0172 | Tumi baat hotte = you all are eating food | sentence | grammar=CK-0512, CK-0513
-- CK-0173 | Tarai baat hadon = they are eating food | sentence | grammar=CK-0512, CK-0513
-- CK-0174 | Mui baat he poreyong = I have eaten food / I finished eating | sentence | grammar=CK-0512
-- CK-0175 | Tui baat he poreyocch = you have eaten food | sentence | grammar=CK-0512
-- CK-0176 | Tae baat he poreye = he/she has eaten food | sentence | grammar=CK-0512
-- CK-0177 | Ami baat he poreye = we have eaten food | sentence | grammar=CK-0512
-- CK-0178 | Tumi baat he poreye = you all have eaten food | sentence | grammar=CK-0512
-- CK-0179 | Tarai baat he poreyond = they have eaten food | sentence | grammar=CK-0512
-- CK-0180 | Mui baat hem = I will eat rice | sentence | grammar=CK-0512, CK-0515
-- CK-0181 | Tui baat hebe = you will eat rice | sentence | grammar=CK-0512, CK-0515
-- CK-0182 | Tae baat hebo = he/she will eat rice | sentence | grammar=CK-0512, CK-0515
-- CK-0183 | Ami baat hebong = we will eat rice | sentence | grammar=CK-0512, CK-0515
-- CK-0184 | Tumi baat heba = you all will eat rice | sentence | grammar=CK-0512, CK-0515
-- CK-0185 | Tarai baat hebak = they will eat rice | sentence | grammar=CK-0512, CK-0515
-- CK-0186 | Mui baat no hem = I will not eat rice | sentence | grammar=CK-0512, CK-0515
-- CK-0187 | Tui baat no hebedey = you will not eat rice | sentence | grammar=CK-0512
-- CK-0188 | Tae baat no hebodey = he/she will not eat rice | sentence | grammar=CK-0512
-- CK-0189 | Ami baat no hebong = we will not eat rice | sentence | grammar=CK-0512, CK-0515
-- CK-0190 | Tumi baat no hebadey = you all, do not eat rice | sentence | grammar=CK-0512
-- CK-0191 | Tarai baat no hebak = they will not eat rice | sentence | grammar=CK-0512, CK-0515
-- CK-0192 | Mui baat hedung nahi? = shall I eat rice? | question | grammar=CK-0510, CK-0512
-- CK-0193 | Baat hede? = will you eat food? | question | grammar=CK-0512
-- CK-0194 | Tae baat hedo? = will he/she eat food? | question | grammar=CK-0512
-- CK-0195 | Bol poccegoi = strength is finished, I am tired out | phrase | grammar=CK-0531
-- CK-0196 | hos = you say | word | grammar=CK-0512
-- CK-0197 | iridong = I leave it | word | grammar=CK-0512
-- CK-0198 | He = what | word | grammar=CK-0512
-- CK-0199 | Doa bana = only just | phrase | grammar=CK-0527
-- CK-0200 | Rag uyoch = became angry / anger happened | phrase | grammar=CK-0512
-- CK-0201 | mogodhamo = dead guy | word | grammar=CK-0512
-- CK-0202 | mogodhamui = you dead girl | word | grammar=CK-0512
-- CK-0203 | Ikku noi = not now | phrase | grammar=CK-0536, CK-0539
-- CK-0204 | Olor guri tak = stay quiet | phrase | grammar=CK-0512
-- CK-0205 | Olor = silent, keep quiet | word | grammar=CK-0512
-- CK-0206 | Guri tak = maintain, stay | phrase | grammar=CK-0512
-- CK-0207 | Hakkon taak = please wait, also wait for sometime | phrase | grammar=CK-0512
-- CK-0208 | Lare lare = slowly | phrase | grammar=CK-0512
-- CK-0209 | Mui tore kiss gurim = I will kiss you | sentence | grammar=CK-0512, CK-0524
-- CK-0210 | Mui tore idu udu durim = I will touch you here and there | sentence | grammar=CK-0512, CK-0536
-- CK-0211 | Hindu = but | word | grammar=CK-0512
-- CK-0212 | Ole male hos = if done, tell me | phrase | grammar=CK-0512
-- CK-0213 | Ikku hoisa = just said now | phrase | grammar=CK-0536
-- CK-0214 | Gum jaogoi olor guri = go to sleep quietly | sentence | grammar=CK-0531
-- CK-0215 | Pijor gor aro = ask more | phrase | grammar=CK-0512
-- CK-0216 | Rag no tulish = do not get angry | phrase | grammar=CK-0512
-- CK-0217 | Ikku mui ham gorongotte = I am working now | sentence | grammar=CK-0512, CK-0536
-- CK-0218 | Tui ikku ham goror = you are working now | sentence | grammar=CK-0512, CK-0523, CK-0536
-- CK-0219 | Tae ikku ham gorer = he/she is working now | sentence | grammar=CK-0512, CK-0523, CK-0536
-- CK-0220 | Ami ikku ham gurir = we are working now | sentence | grammar=CK-0512, CK-0536
-- CK-0221 | Tumi ikku ham gorotte = you all are working now | sentence | grammar=CK-0512, CK-0523, CK-0536
-- CK-0222 | Tarai ikku ham gorodon = they are working now | sentence | grammar=CK-0512, CK-0536
-- CK-0223 | Mui ham gocchongey = I worked | sentence | grammar=CK-0512
-- CK-0224 | Tui ham gocchocche = you worked | sentence | grammar=CK-0512
-- CK-0225 | Tae ham gocche = he/she worked | sentence | grammar=CK-0512
-- CK-0226 | Ami ham gocche = we worked | sentence | grammar=CK-0512
-- CK-0227 | Tumi ham goccho = you all worked | sentence | grammar=CK-0512
-- CK-0228 | Tarai ham gocchond = they worked | sentence | grammar=CK-0512
-- CK-0229 | Mui ham gurim = I will work | sentence | grammar=CK-0512, CK-0524
-- CK-0230 | Tui ham guribe = you will work | sentence | grammar=CK-0512
-- CK-0231 | Tae ham guribo = he/she will work | sentence | grammar=CK-0512
-- CK-0232 | Ami ham guribong = we will work | sentence | grammar=CK-0512
-- CK-0233 | Tumi ham guriba = you all will work | sentence | grammar=CK-0512
-- CK-0234 | Tarai ham guribak = they will work | sentence | grammar=CK-0512
-- CK-0235 | Mui ham no gurim = I will not work | sentence | grammar=CK-0512, CK-0524
-- CK-0236 | Tui ham no guribedey = you will not work | sentence | grammar=CK-0512
-- CK-0237 | Tae ham no guribodey = he/she will not work | sentence | grammar=CK-0512
-- CK-0238 | Ami ham no guribong = we will not work | sentence | grammar=CK-0512
-- CK-0239 | Tumi ham no guribadey = you all, do not work | sentence | grammar=CK-0512
-- CK-0240 | Tarai ham no guribak = they will not work | sentence | grammar=CK-0512
-- CK-0241 | Mui ham guridung nahi? = shall I work? | question | grammar=CK-0510, CK-0512
-- CK-0242 | Tui ham guride nahi? = will you work? | question | grammar=CK-0510, CK-0512
-- CK-0243 | Tae ham gurido nahi? = will he/she work? | question | grammar=CK-0510, CK-0512
-- CK-0244 | Ami ham guridong nahi? = shall we work? | question | grammar=CK-0510, CK-0512
-- CK-0245 | Tumi ham gurida nahi? = will you all work? | question | grammar=CK-0510, CK-0512
-- CK-0246 | Tarai ham guribak nahi? = will they work? | question | grammar=CK-0510, CK-0512
-- CK-0247 | Ham gor = work / do the work | phrase | grammar=CK-0512
-- CK-0248 | Tumi ham goroa = you all, work | sentence | grammar=CK-0512
-- CK-0249 | Ham no guris = do not work | phrase | grammar=CK-0524
-- CK-0250 | Mui ikku video bananggor = I am making a video now | sentence | grammar=CK-0512, CK-0536
-- CK-0251 | Tui ikku video banor = you are making a video now | sentence | grammar=CK-0512, CK-0536
-- CK-0252 | Tae ikku video banar = he/she is making a video now | sentence | grammar=CK-0512, CK-0536
-- CK-0253 | Ami ikku video baner = we are making a video now | sentence | grammar=CK-0512, CK-0536
-- CK-0254 | Tumi ikku video banotte = you all are making a video now | sentence | grammar=CK-0512, CK-0536
-- CK-0255 | Tarai ikku video banodon = they are making a video now | sentence | grammar=CK-0512, CK-0536
-- CK-0256 | Mui video baneyong = I made a video | sentence | grammar=CK-0512
-- CK-0257 | Tui video baneyocche = you made a video | sentence | grammar=CK-0512
-- CK-0258 | Tae video baneye = he/she made a video | sentence | grammar=CK-0512
-- CK-0259 | Ami video baneye = we made a video | sentence | grammar=CK-0512
-- CK-0260 | Tumi video baneyo = you all made a video | sentence | grammar=CK-0512
-- CK-0261 | Tarai video baneyond = they made a video | sentence | grammar=CK-0512
-- CK-0262 | Mui video banem = I will make a video | sentence | grammar=CK-0512
-- CK-0263 | Tui video banebe = you will make a video | sentence | grammar=CK-0512
-- CK-0264 | Tae video banebo = he/she will make a video | sentence | grammar=CK-0512
-- CK-0265 | Ami video banebong = we will make a video | sentence | grammar=CK-0512
-- CK-0266 | Tumi video baneda = you all will make a video | sentence | grammar=CK-0512
-- CK-0267 | Tarai video banebak = they will make a video | sentence | grammar=CK-0512
-- CK-0268 | Mui video no banem = I will not make a video | sentence | grammar=CK-0512
-- CK-0269 | Tui video no banebedey = you will not make a video | sentence | grammar=CK-0512
-- CK-0270 | Tae video no banebodey = he/she will not make a video | sentence | grammar=CK-0512
-- CK-0271 | Ami video no banebong = we will not make a video | sentence | grammar=CK-0512
-- CK-0272 | Tumi video no banebadey = you all, do not make a video | sentence | grammar=CK-0512
-- CK-0273 | Tarai video no banebak = they will not make a video | sentence | grammar=CK-0512
-- CK-0274 | Mui video banedung nahi? = shall I make a video? | question | grammar=CK-0510, CK-0512
-- CK-0275 | Tui video banede nahi? = will you make a video? | question | grammar=CK-0510, CK-0512
-- CK-0276 | Tae video banedo nahi? = will he/she make a video? | question | grammar=CK-0510, CK-0512
-- CK-0277 | Ami video banedong nahi? = shall we make a video? | question | grammar=CK-0510, CK-0512
-- CK-0278 | Tumi video baneda nahi? = will you all make a video? | question | grammar=CK-0510, CK-0512
-- CK-0279 | Tarai video banebak nahi? = will they make a video? | question | grammar=CK-0510, CK-0512
-- CK-0280 | Video bana = make a video | phrase | grammar=CK-0512
-- CK-0281 | Tumi video banoa = you all, make a video | sentence | grammar=CK-0512
-- CK-0282 | Video no banesh = do not make a video | phrase | grammar=CK-0512
-- CK-0283 | Mui ikku jangor = I am going now | sentence | grammar=CK-0512, CK-0536
-- CK-0284 | Tui ikku jor = you are going now | sentence | grammar=CK-0512, CK-0536
-- CK-0285 | Tae ikku jar = he/she is going now | sentence | grammar=CK-0512, CK-0536
-- CK-0286 | Ami ikku jer = we are going now | sentence | grammar=CK-0512, CK-0536
-- CK-0287 | Tumi ikku jotte = you all are going now | sentence | grammar=CK-0512, CK-0536
-- CK-0288 | Tarai ikku jadon = they are going now | sentence | grammar=CK-0512, CK-0536
-- CK-0289 | Mui jeyong = I went | sentence | grammar=CK-0512
-- CK-0290 | Tui jeyoch = you went | sentence | grammar=CK-0512
-- CK-0291 | Tae jeye = he/she went | sentence | grammar=CK-0512
-- CK-0292 | Ami jeye = we went | sentence | grammar=CK-0512
-- CK-0293 | Tumi jeyogoi = you all went | sentence | grammar=CK-0512, CK-0531
-- CK-0294 | Tarai jeyondoi = they went | sentence | grammar=CK-0512
-- CK-0295 | Mui jem = I will go | sentence | grammar=CK-0512
-- CK-0296 | Tui jebe = you will go | sentence | grammar=CK-0512
-- CK-0297 | Tae jebo = he/she will go | sentence | grammar=CK-0512
-- CK-0298 | Ami jebong = we will go | sentence | grammar=CK-0512
-- CK-0299 | Tumi jeba = you all will go | sentence | grammar=CK-0512
-- CK-0300 | Tarai jebak = they will go | sentence | grammar=CK-0512
-- CK-0301 | Mui no jem = I will not go | sentence | grammar=CK-0512
-- CK-0302 | Tui no jebedey = you will not go | sentence | grammar=CK-0512
-- CK-0303 | Tae no jebodey = he/she will not go | sentence | grammar=CK-0512
-- CK-0304 | Ami no jebong = we will not go | sentence | grammar=CK-0512
-- CK-0305 | Tumi no jebadey = you all, do not go | sentence | grammar=CK-0512
-- CK-0306 | Tarai no jebak = they will not go | sentence | grammar=CK-0512
-- CK-0307 | Mui jedung nahi? = shall I go? | question | grammar=CK-0510, CK-0512
-- CK-0308 | Tui jede nahi? = will you go? | question | grammar=CK-0510, CK-0512
-- CK-0309 | Tae jedo nahi? = will he/she go? | question | grammar=CK-0510, CK-0512
-- CK-0310 | Ami jedong nahi? = shall we go? | question | grammar=CK-0510, CK-0512
-- CK-0311 | Tumi jeda nahi? = will you all go? | question | grammar=CK-0510, CK-0512
-- CK-0312 | Tarai jebak nahi? = will they go? | question | grammar=CK-0510, CK-0512
-- CK-0313 | Tumi joa = you all, go | sentence | grammar=CK-0512
-- CK-0314 | No jesh = do not go | phrase | grammar=CK-0512
-- CK-0315 | Mui ikku ejongor = I am coming now | sentence | grammar=CK-0512, CK-0536
-- CK-0316 | Tui ikku ejor = you are coming now | sentence | grammar=CK-0512, CK-0536
-- CK-0317 | Tae ikku ejer = he/she is coming now | sentence | grammar=CK-0512, CK-0536
-- CK-0318 | Ami ikku ejir = we are coming now | sentence | grammar=CK-0512, CK-0536
-- CK-0319 | Tumi ikku ejotte = you all are coming now | sentence | grammar=CK-0512, CK-0536
-- CK-0320 | Tarai ikku ejodon = they are coming now | sentence | grammar=CK-0512, CK-0536
-- CK-0321 | Mui ecchong = I came | sentence | grammar=CK-0512
-- CK-0322 | Tui ecchocche = you came | sentence | grammar=CK-0512
-- CK-0323 | Tae ecche = he/she came | sentence | grammar=CK-0512
-- CK-0324 | Ami ecche = we came | sentence | grammar=CK-0512
-- CK-0325 | Tumi eccho = you all came | sentence | grammar=CK-0512
-- CK-0326 | Tarai ecchond = they came | sentence | grammar=CK-0512
-- CK-0327 | Mui em = I will come | sentence | grammar=CK-0512, CK-0536
-- CK-0328 | Tui ebe = you will come | sentence | grammar=CK-0512
-- CK-0329 | Tae ebo = he/she will come | sentence | grammar=CK-0512
-- CK-0330 | Ami ebong = we will come | sentence | grammar=CK-0512
-- CK-0331 | Tumi eba = you all will come | sentence | grammar=CK-0512
-- CK-0332 | Tarai ebak = they will come | sentence | grammar=CK-0512
-- CK-0333 | Mui no em = I will not come | sentence | grammar=CK-0512, CK-0536
-- CK-0334 | Tui no ebedey = you will not come | sentence | grammar=CK-0512
-- CK-0335 | Tae no ebodey = he/she will not come | sentence | grammar=CK-0512
-- CK-0336 | Ami no ebong = we will not come | sentence | grammar=CK-0512
-- CK-0337 | Tumi no ebadey = you all, do not come | sentence | grammar=CK-0512
-- CK-0338 | Tarai no ebak = they will not come | sentence | grammar=CK-0512
-- CK-0339 | Mui edung nahi? = shall I come? | question | grammar=CK-0510, CK-0512
-- CK-0340 | Tui ede nahi? = will you come? | question | grammar=CK-0510, CK-0512
-- CK-0341 | Tae edo nahi? = will he/she come? | question | grammar=CK-0510, CK-0512
-- CK-0342 | Ami edong nahi? = shall we come? | question | grammar=CK-0510, CK-0512
-- CK-0343 | Tumi eda nahi? = will you all come? | question | grammar=CK-0510, CK-0512
-- CK-0344 | Tarai ebak nahi? = will they come? | question | grammar=CK-0510, CK-0512
-- CK-0345 | Ej = come | word | grammar=CK-0512
-- CK-0346 | Tumi ejoa = you all, come | sentence | grammar=CK-0512
-- CK-0347 | No ech = do not come | phrase | grammar=CK-0512
-- CK-0348 | Idu ai = come here | phrase | grammar=CK-0536
-- CK-0349 | Mui ikku baat hangor = I am eating rice now | sentence | grammar=CK-0512, CK-0513, CK-0536
-- CK-0350 | Tui ikku baat hor = you are eating rice now | sentence | grammar=CK-0512, CK-0513, CK-0536
-- CK-0351 | Tae ikku baat har = he/she is eating rice now | sentence | grammar=CK-0512, CK-0513, CK-0536
-- CK-0352 | Ami ikku baat her = we are eating rice now | sentence | grammar=CK-0512, CK-0513, CK-0536
-- CK-0353 | Tumi ikku baat hotte = you all are eating rice now | sentence | grammar=CK-0512, CK-0513, CK-0536
-- CK-0354 | Tarai ikku baat hadon = they are eating rice now | sentence | grammar=CK-0512, CK-0513, CK-0536
-- CK-0355 | Mui baat heyong = I ate rice | sentence | grammar=CK-0512, CK-0514
-- CK-0356 | Tui baat heyocche = you ate rice | sentence | grammar=CK-0512, CK-0514, CK-0535
-- CK-0357 | Tae baat heye = he/she ate rice | sentence | grammar=CK-0512, CK-0514
-- CK-0358 | Ami baat heye = we ate rice | sentence | grammar=CK-0512, CK-0514
-- CK-0359 | Tumi baat heyo = you all ate rice | sentence | grammar=CK-0512, CK-0514
-- CK-0360 | Tarai baat heyond = they ate rice | sentence | grammar=CK-0512, CK-0514
-- CK-0361 | Tui baat hede nahi? = will you eat rice? | question | grammar=CK-0510, CK-0512
-- CK-0362 | Tae baat hedo nahi? = will he/she eat rice? | question | grammar=CK-0510, CK-0512
-- CK-0363 | Ami baat hedong nahi? = shall we eat rice? | question | grammar=CK-0510, CK-0512
-- CK-0364 | Tumi baat heda nahi? = will you all eat rice? | question | grammar=CK-0510, CK-0512
-- CK-0365 | Tarai baat hebak nahi? = will they eat rice? | question | grammar=CK-0510, CK-0512, CK-0515
-- CK-0366 | Baat ha = eat rice | phrase | grammar=CK-0512
-- CK-0367 | Tumi baat hoa = you all, eat rice | sentence | grammar=CK-0512, CK-0517
-- CK-0368 | Baat no hesh = do not eat rice | phrase | grammar=CK-0512
-- CK-0369 | hakke = later / afterwards | word | grammar=CK-0536
-- CK-0370 | Hakke tae sigembey = later, then will teach | sentence | grammar=CK-0512, CK-0536
-- CK-0371 | iridey = leave it | word | grammar=CK-0512
-- CK-0372 | jembai = something | word | grammar=CK-0512
-- CK-0373 | Iridey are jembai pijor gor = leave it, and ask something | sentence | grammar=CK-0512
-- CK-0374 | Mui hobor no pang = I do not know | sentence | grammar=CK-0512, CK-0533
-- CK-0375 | Tui hobor no pash = you do not know | sentence | grammar=CK-0512, CK-0533
-- CK-0376 | Mui gom agong = I am fine | sentence | grammar=CK-0512, CK-0525
-- CK-0377 | mui hiccho no gorongor = I am doing nothing | sentence | grammar=CK-0512, CK-0523
-- CK-0378 | hobor = news | word | grammar=CK-0533
-- CK-0379 | Tui baat heyocche nahi? = Did you eat rice? | sentence | grammar=CK-0510, CK-0512, CK-0514, CK-0535
-- CK-0380 | Tui more hoyocche, mui hobor pang = You told me, I know | sentence | grammar=CK-0512, CK-0516, CK-0533, CK-0535
-- CK-0381 | Mui tore hom, tui hobor no pash = I will tell you, you do not know | sentence | grammar=CK-0512, CK-0518, CK-0533
-- CK-0382 | Ami hoda hor, tumi hoda hotte = We are talking, you all are talking | sentence | grammar=CK-0512, CK-0517
-- CK-0383 | Iben judo, iben gom = This is different, this is good | sentence | grammar=CK-0512
-- CK-0384 | Mui gum jangor doa sijibo = I am going to sleep, my baby | sentence | grammar=CK-0512, CK-0527, CK-0534
-- CK-0385 | Tui ikke hi goror? = What are you doing now? | sentence | grammar=CK-0512, CK-0523, CK-0536
-- CK-0386 | Mui baat hem, tae baat hebo = I will eat rice, he/she will eat rice | sentence | grammar=CK-0512, CK-0515
-- CK-0387 | Tarai hoda hadon, ami hoda hor = They are talking, we are talking | sentence | grammar=CK-0512, CK-0517
-- CK-0388 | Mui hoda hongor, tui hobor pash = I am talking, you know | sentence | grammar=CK-0512, CK-0517, CK-0533
-- CK-0389 | Tae hoda har, ami hobor no pey = He/she is talking, we do not know | sentence | grammar=CK-0512, CK-0517, CK-0533
-- CK-0390 | Mui baat heyong, tui baat no heyocche = I ate rice, you did not eat rice | sentence | grammar=CK-0512, CK-0514, CK-0535
-- CK-0391 | Tumi hoda hotte nahi? = Are you all talking? | sentence | grammar=CK-0510, CK-0512, CK-0517
-- CK-0392 | Mui tore hakke hom, ikku no hom = I will tell you later, I will not tell now | sentence | grammar=CK-0512, CK-0518, CK-0536
-- CK-0393 | Iben gom, iben judo gom = This is good, this is differently good | sentence | grammar=CK-0512
-- CK-0394 | Tarai baat hadon, mui baat hangor = They are eating rice, I am eating rice | sentence | grammar=CK-0512, CK-0513
-- CK-0395 | Tui more hobe, mui hobor pang = You will tell me, I know | sentence | grammar=CK-0512, CK-0518, CK-0533
-- CK-0396 | Ami gum jebong, tumi gum jeba = We will go to sleep, you all will go to sleep | sentence | grammar=CK-0512
-- CK-0397 | Mui sijibo, tui poran = I am sijibo, you are poran | sentence | grammar=CK-0512, CK-0534
-- CK-0398 | Mui hakke baat hem = I will eat rice later | sentence | grammar=CK-0512, CK-0515, CK-0536
-- CK-0399 | Tui hakke more hobe nahi? = Will you tell me later? | sentence | grammar=CK-0510, CK-0512, CK-0518, CK-0536
-- CK-0400 | Ami hobor no pey, tumi hobor poa = We do not know, you all know | sentence | grammar=CK-0512, CK-0533
-- CK-0401 | Tae judo, mui judo = He/she is different, I am different | sentence | grammar=CK-0512
-- CK-0402 | Mui ikku gum jangor, hakke hoda hom = I am going to sleep now, I will talk later | sentence | grammar=CK-0512, CK-0518, CK-0536
-- CK-0403 | Tarai hoyond, ami hoye = They told, we told | sentence | grammar=CK-0512, CK-0516
-- CK-0404 | Tui baat hebe, mui baat heyong = You will eat rice, I ate rice | sentence | grammar=CK-0512, CK-0514, CK-0515
-- CK-0405 | Mui tore hoyong, tui hobor no pash = I told you, you do not know | sentence | grammar=CK-0512, CK-0516, CK-0533
-- CK-0406 | Iben sijibo gom, iben poran gom = This sijibo is good, this poran is good | sentence | grammar=CK-0534
-- CK-0407 | Ami hakke jebong, ikku hoda hor = We will go later, we are talking now | sentence | grammar=CK-0512, CK-0517, CK-0536
-- CK-0408 | Mui ecche baat heyong = I ate rice today | sentence | grammar=CK-0512, CK-0514
-- CK-0409 | Tui ikku hoda hor = You are talking now | sentence | grammar=CK-0512, CK-0517, CK-0536
-- CK-0410 | Ami hakke hoda hobong = We will talk later | sentence | grammar=CK-0512, CK-0518, CK-0536
-- CK-0411 | Tae more hoye = He/she told me | sentence | grammar=CK-0512, CK-0516
-- CK-0412 | Mui hakke gum jem = I will go to sleep later | sentence | grammar=CK-0512, CK-0536
-- CK-0413 | Tumi hobor poa, ami hobor no pey = You all know, we do not know | sentence | grammar=CK-0512, CK-0533
-- CK-0414 | Tui ecche more hoyocche = You told me today | sentence | grammar=CK-0512, CK-0516, CK-0535
-- CK-0415 | Mui ikku judo hoda hongor = I am talking differently now | sentence | grammar=CK-0512, CK-0517, CK-0536
-- CK-0416 | Tae hakke baat hebo, mui hakke baat hem = He/she will eat rice later, I will eat rice later | sentence | grammar=CK-0512, CK-0515, CK-0536
-- CK-0417 | Mui ecche gum jeyong = I went to sleep today | sentence | grammar=CK-0512
-- CK-0418 | Tui ikku baat hor nahi? = Are you eating rice now? | sentence | grammar=CK-0510, CK-0512, CK-0513, CK-0536
-- CK-0419 | Tarai hakke hoda hobak = They will talk later | sentence | grammar=CK-0512, CK-0518, CK-0536
-- CK-0420 | Ami ecche baat heye = We ate rice today | sentence | grammar=CK-0512, CK-0514
-- CK-0421 | Mui ikku hobor pang, tui hobor no pash = I know now, you do not know | sentence | grammar=CK-0512, CK-0533, CK-0536
-- CK-0422 | Tumi hakke gum jeba = You all will go to sleep later | sentence | grammar=CK-0512, CK-0536
-- CK-0423 | Tae ecche more hoye, mui hobor pang = He/she told me today, I know | sentence | grammar=CK-0512, CK-0516, CK-0533
-- CK-0424 | Mui ikku sijibo loi hoda hongor = I am talking with sijibo now | sentence | grammar=CK-0512, CK-0517, CK-0534, CK-0536
-- CK-0425 | Mui hakke tore judo hoda hom = I will tell you a different talk later | sentence | grammar=CK-0512, CK-0518, CK-0536
-- CK-0426 | Ami ikku gom agong, tumi gom aga = We are well now, you all are well | sentence | grammar=CK-0512, CK-0525, CK-0536
-- CK-0427 | Mui ecche tore hoyong = I told you today | sentence | grammar=CK-0512, CK-0516
-- CK-0428 | Tui ikku gum jor nahi? = Are you going to sleep now? | sentence | grammar=CK-0510, CK-0512, CK-0536
-- CK-0429 | Ami hakke baat hebong = We will eat rice later | sentence | grammar=CK-0512, CK-0515, CK-0536
-- CK-0430 | Tarai ecche baat heyond = They ate rice today | sentence | grammar=CK-0512, CK-0514
-- CK-0431 | Mui ikku poran loi hoda hongor = I am talking with poran now | sentence | grammar=CK-0512, CK-0517, CK-0536
-- CK-0432 | Tae hakke more hobo = He/she will tell me later | sentence | grammar=CK-0512, CK-0518, CK-0536
-- CK-0433 | Tumi ecche hoda hoyo = You all talked today | sentence | grammar=CK-0512, CK-0516
-- CK-0434 | Mui ikku judo agong = I am different now | sentence | grammar=CK-0512, CK-0525, CK-0536
-- CK-0435 | Mui hakke idu em = I will come here later | sentence | grammar=CK-0512, CK-0536
-- CK-0436 | Ami ikku hoda hor, tarai hoda hadon = We are talking now, they are talking | sentence | grammar=CK-0512, CK-0517, CK-0536
-- CK-0437 | Mui ikke tolloi hoda hongor = I am talking with you now | sentence | grammar=CK-0512, CK-0517, CK-0536, CK-0537
-- CK-0438 | Tui hiya lajor? = Why are you shy? | sentence | grammar=CK-0512, CK-0519, CK-0532
-- CK-0439 | Mile lajar, morod lajar = The girl is shy, the boy is shy | sentence | grammar=CK-0519
-- CK-0440 | Ami hakke KFC hinibong = We will buy KFC later | sentence | grammar=CK-0512, CK-0522, CK-0536
-- CK-0441 | Mui ecche baat heyong, ikke lajang = I ate rice today, now I am shy | sentence | grammar=CK-0512, CK-0514, CK-0519, CK-0536
-- CK-0442 | Tae more hoye, mui hobor pang = He/she told me, I know | sentence | grammar=CK-0512, CK-0516, CK-0533
-- CK-0443 | Mui hakke idu em, tolloi hoda hom = I will come here later, I will talk with you | sentence | grammar=CK-0512, CK-0518, CK-0536, CK-0537
-- CK-0444 | Tarai lajand, ami lajittee = They are shy, we are shy | sentence | grammar=CK-0512, CK-0519
-- CK-0445 | Ami KFC hinibatte jebongoi = We will go to buy KFC | sentence | grammar=CK-0512, CK-0529, CK-0531
-- CK-0446 | Mui lajang = I am shy | sentence | grammar=CK-0512, CK-0519
-- CK-0447 | Ami iridegoi = We left it | sentence | grammar=CK-0512, CK-0531
-- CK-0448 | Tae he uyede? = So what up? | sentence | grammar=CK-0512
-- CK-0449 | Mui murim = I will die | sentence | grammar=CK-0512
-- CK-0450 | Tore loi bera nejem = I will take you around with me | sentence | grammar=CK-0512
-- CK-0451 | Bari bes goros tui = You are doing too much | sentence | grammar=CK-0512, CK-0524
-- CK-0452 | Mui bari bes gorongor = I am doing too much | sentence | grammar=CK-0512, CK-0523
-- CK-0453 | Tui bari bes goror = You are doing too much | sentence | grammar=CK-0512, CK-0523
-- CK-0454 | Tae bari bes gorer = He/She is doing too much | sentence | grammar=CK-0512, CK-0523
-- CK-0455 | Ami bari bes goritte = We are doing too much | sentence | grammar=CK-0512, CK-0523
-- CK-0456 | Tumi bari bes gorotte = You all are doing too much | sentence | grammar=CK-0512, CK-0523
-- CK-0457 | Tarai bari bes gorodond = They are doing too much | sentence | grammar=CK-0512, CK-0523
-- CK-0458 | Ami baat hebatte jette tara gorot = We are going to their house to eat | sentence | grammar=CK-0512, CK-0529, CK-0530
-- CK-0459 | Tarai baat hebatte jadond tara gorot = They are going to their house to eat | sentence | grammar=CK-0512, CK-0529, CK-0530, CK-0539
-- CK-0460 | Tui hitte lajor? = Why are you shy? | sentence | grammar=CK-0512, CK-0519, CK-0532
-- CK-0461 | guro = small kid | word | grammar=CK-0512
-- CK-0462 | mile so = girl child | sentence | grammar=CK-0512
-- CK-0463 | mile saw = look girls | sentence | grammar=CK-0512
-- CK-0464 | Tui mile so boa loi baat hebe nahi? = Will you eat rice with the girl child? | sentence | grammar=CK-0510, CK-0512, CK-0515, CK-0527
-- CK-0465 | Guro boa bera jeye = The small kid went roaming | sentence | grammar=CK-0512, CK-0527
-- CK-0466 | Mile so boa bera jebo = The girl child will go roaming | sentence | grammar=CK-0512, CK-0527
-- CK-0467 | Idu ai, tore mui bera nejem = Come here, I will take you roaming | sentence | grammar=CK-0512, CK-0536
-- CK-0468 | Ami idu agi = We are here | sentence | grammar=CK-0512, CK-0525, CK-0536
-- CK-0469 | Mui idu agong = I am here | sentence | grammar=CK-0512, CK-0525, CK-0536
-- CK-0470 | Tumi idu ago = You all are here | sentence | grammar=CK-0512, CK-0525, CK-0536
-- CK-0471 | hubot = where | word | grammar=CK-0512
-- CK-0472 | hudu = where | word | grammar=CK-0512
-- CK-0473 | Jei gada = Let us go to bathe | sentence | grammar=CK-0512
-- CK-0474 | Hoi tenga? = How much money? | sentence | grammar=CK-0512
-- CK-0475 | balok durot = very far | sentence | grammar=CK-0512
-- CK-0476 | balok durot age = it is very far | sentence | grammar=CK-0525
-- CK-0477 | Tara gorand balok durot age = Their house is very far | sentence | grammar=CK-0525, CK-0539
-- CK-0478 | hanjaba = near | word | grammar=CK-0512
-- CK-0479 | KFC hanjaba gure age nahi? = Is KFC near here? | sentence | grammar=CK-0510, CK-0525, CK-0528
-- CK-0480 | Balok durot noi, hanjaba gure age = Not very far, it is near here | sentence | grammar=CK-0525, CK-0528, CK-0539
-- CK-0481 | Mui tore marim = I will beat you | sentence | grammar=CK-0512, CK-0526
-- CK-0482 | Mui no marim tore = I will not beat you | sentence | grammar=CK-0512, CK-0526
-- CK-0483 | Tuoi more maribe na no maribe = Will you beat me or not? | sentence | grammar=CK-0511, CK-0512, CK-0526
-- CK-0484 | Tui more maribe nahi? = Will you beat me? | sentence | grammar=CK-0510, CK-0512, CK-0526
-- CK-0485 | Ami mundirot siyong dibar jebong = We will go to the temple to give food | sentence | grammar=CK-0512, CK-0529, CK-0530
-- CK-0486 | Ami mundirottund ecchedey = We came from the temple | sentence | grammar=CK-0512, CK-0530
-- CK-0487 | Mui mundirottund ecchongay = I came from the temple | sentence | grammar=CK-0512, CK-0530
-- CK-0488 | Tumi mundirottund ecchodey = You all came from the temple | sentence | grammar=CK-0512, CK-0530
-- CK-0489 | Tarai mundirottund ecchondey = They came from the temple | sentence | grammar=CK-0512, CK-0530
-- CK-0490 | mama = mummy/mom | word | grammar=CK-0512
-- CK-0491 | Mama hoyede tore nejebar = Mom said to take you | sentence | grammar=CK-0516, CK-0529
-- CK-0492 | Mama hoi tenga loi hinilo? = For how much money did mom buy? | sentence | grammar=CK-0512
-- CK-0493 | Mama gada jebattey hoyede = Mom said let us go to bathe | sentence | grammar=CK-0516, CK-0529
-- CK-0494 | Mui no arim = I will not | sentence | grammar=CK-0512
-- CK-0495 | Mui no parim = I will not be able | sentence | grammar=CK-0512
-- CK-0496 | Tumi no ariba no ariba? = Will you all or will you all not? | sentence | grammar=CK-0512
-- CK-0497 | Jemboi, no ole mer hemboi mamattund = I will go, if not I will get beaten by mom | sentence | grammar=CK-0530, CK-0531
-- CK-0498 | Guro boa jebogoi, no ole mer hebo mamattund = The small kid will go, if not he will get beaten by mom | sentence | grammar=CK-0515, CK-0527, CK-0530, CK-0531
-- CK-0499 | Mui Chakma hoda sigonggor = I am learning Chakma | sentence | grammar=CK-0512, CK-0538
-- CK-0500 | Tui more sige dosh = You teach me | sentence | grammar=CK-0512, CK-0538
-- CK-0501 | judo = different, other | word | grammar=CK-0512
-- CK-0502 | tolloi = with you | word | grammar=CK-0537
-- CK-0503 | molloi = with me | word | grammar=CK-0537
-- CK-0504 | mile = girl | word | grammar=CK-0512
-- CK-0505 | morod = boy | word | grammar=CK-0512
-- CK-0506 | laja = shy | word | grammar=CK-0512
-- CK-0507 | Ami hobor no pey = We do not know | sentence | grammar=CK-0512, CK-0533
-- CK-0508 | Tumi hobor poa = You all know | sentence | grammar=CK-0512, CK-0533
-- CK-0509 | Mui tore hakke hom = I will tell you later | sentence | grammar=CK-0512, CK-0518, CK-0536
-- CK-0510 | verb + nahi? = GRAMMAR: verb + nahi? = simple question. Example Tui more maribe nahi? = Will you beat me? nahi is Chakma question particle, not Hindi not. | grammar | grammar=CK-0510
-- CK-0511 | verb na no verb = GRAMMAR: verb na no verb = or-not question. Example Tuoi more maribe na no maribe = Will you beat me or not? Do not add nahi for or-not. | grammar | grammar=CK-0511
-- CK-0512 | Mui / Tui / Tae / Ami / Tumi / Tarai = GRAMMAR persons: Mui=I, Tui=you, Tae=he/she, Ami=we, Tumi=you all, Tarai=they. Check person form before speaking; Ami form with Tui is wrong (Tui hudu jebe?, not jebongoi). | grammar | grammar=CK-0512
-- CK-0513 | baat hangor / hor / har / her / hotte / hadon = GRAMMAR eat present: Mui baat hangor, Tui baat hor, Tae baat har, Ami baat her, Tumi baat hotte, Tarai baat hadon. | grammar | grammar=CK-0513
-- CK-0514 | baat heyong / heyocche / heye / heye / heyo / heyond = GRAMMAR eat past: Mui baat heyong, Tui baat heyocche, Tae baat heye, Ami baat heye, Tumi baat heyo, Tarai baat heyond. | grammar | grammar=CK-0514, CK-0535
-- CK-0515 | baat hem / hebe / hebo / hebong / heba / hebak = GRAMMAR eat future: Mui baat hem, Tui baat hebe, Tae baat hebo, Ami baat hebong, Tumi baat heba, Tarai baat hebak. | grammar | grammar=CK-0515
-- CK-0516 | hoyong / hoyocche / hoye / hoye / hoyo / hoyond = GRAMMAR tell past: Mui hoyong, Tui hoyocche, Tae hoye, Ami hoye, Tumi hoyo, Tarai hoyond. | grammar | grammar=CK-0516, CK-0535
-- CK-0517 | hoda hongor / hor / har / hor-hotte / hotte / hadon = GRAMMAR tell present: Mui hoda hongor, Tui hoda hor, Tae hoda har, Ami hoda hor / Ami hoda hotte, Tumi hoda hotte, Tarai hoda hadon. | grammar | grammar=CK-0517
-- CK-0518 | hom / hobe / hobo / hobong / hoba / hobak = GRAMMAR tell future: Mui hom, Tui hobe, Tae hobo, Ami hobong, Tumi hoba, Tarai hobak. | grammar | grammar=CK-0518
-- CK-0519 | lajang / lajor / lajar / lajittee / lajotte / lajand = GRAMMAR laja shy present: Mui lajang, Tui lajor, Tae lajar, Ami lajittee, Tumi lajotte, Tarai lajand. | grammar | grammar=CK-0519
-- CK-0520 | lajilong / lajile / lajilo / lajilongoi / lajila / lajilak = GRAMMAR laja shy past: Mui lajilong, Tui lajile, Tae lajilo, Ami lajilongoi, Tumi lajila, Tarai lajilak. | grammar | grammar=CK-0520, CK-0531
-- CK-0521 | lajem / lajibe / lajibo / lajibong / lajiba / lajibak = GRAMMAR laja shy future: Mui lajem, Tui lajibe, Tae lajibo, Ami lajibong, Tumi lajiba, Tarai lajibak. | grammar | grammar=CK-0521
-- CK-0522 | hinim / hinibe / hinibo / hinibong / hiniba / hinibak = GRAMMAR hin- buy future: Mui hinim, Tui hinibe, Tae hinibo, Ami hinibong, Tumi hiniba, Tarai hinibak. Past Mui/Ami hinilong(oi), present Mui hinongor, Ami hinitte (not hinotte). | grammar | grammar=CK-0522
-- CK-0523 | bari bes gorongor / goror / gorer / goritte / gorotte / gorodond = GRAMMAR gor- do present: Mui bari bes gorongor, Tui bari bes goror, Tae bari bes gorer, Ami bari bes goritte, Tumi bari bes gorotte, Tarai bari bes gorodond. Past gorilong/gorile/gorilo/gorilongoi/gorila/gorilak. Future gorim/goribe/goribo/goribong/goriba/goribak. | grammar | grammar=CK-0523
-- CK-0524 | gor- endings = GRAMMAR DOUBT: gor- endings vary by verb (goror/gorer/goritte/gorodond vs ham gurir/gorodon). Pattern not sure, it comes — Makson. If doubt ask Makson, do not guess. | grammar | grammar=CK-0524
-- CK-0525 | Mui idu agong / Ami idu agi / Tumi idu ago = GRAMMAR ag- be here: Mui idu agong=I am here, Ami idu agi=we are here (not agong), Tumi idu ago=you all are here, Tae age, Tarai agond. | grammar | grammar=CK-0512, CK-0525, CK-0536
-- CK-0526 | Mui tore marim / Mui no marim tore = GRAMMAR marim: Mui tore marim=I will beat you, Mui no marim tore=I will not beat you. Future marim/maribe/maribo/maribong/mariba/maribak. | grammar | grammar=CK-0512, CK-0526
-- CK-0527 | boa = GRAMMAR boa: helping particle like doa; boa particular par lagta hai, tui/tarai/tumi par nahi. Examples mile so boa loi, guro boa bera jeye. | grammar | grammar=CK-0527
-- CK-0528 | gure = GRAMMAR gure: like in but not completely, helps complete in indirectly, helping-verb-like. Exact meaning DOUBT. Example hanjaba gure age = it is near here. | grammar | grammar=CK-0528
-- CK-0529 | -batte / -bar = GRAMMAR purpose: -batte/-bar = to do. hebatte=to eat, hinibatte=to buy, dibar=to give, jebattey in Mama gada jebattey hoyede. | grammar | grammar=CK-0529
-- CK-0530 | -t / -ttund = GRAMMAR place: -t = at/in (mundirot=at temple, gorot=at home), -ttund = from (mundirottund=from temple, mamattund=from mom). | grammar | grammar=CK-0530
-- CK-0531 | -boi / -goi = GRAMMAR emphasis: -boi/-goi emphasis forms jemboi, jebogoi, hemboi. Example Jemboi, no ole mer hemboi mamattund. | grammar | grammar=CK-0531
-- CK-0532 | hitte / hiya = GRAMMAR why: hiya=why, hitte=why in Tui hitte lajor? = Why are you shy? Use hitte there, not hiya. | grammar | grammar=CK-0532
-- CK-0533 | hobor = GRAMMAR hobor = news/info/knowledge, only hobor, not honor. Hobor pang=I know, Tui hobor no pash=you do not know, Ami hobor no pey=we do not know, Tumi hobor poa=you all know. | grammar | grammar=CK-0533
-- CK-0534 | sijibo = GRAMMAR sijibo correct, sibjibo wrong. Sijibo=child/my baby, sibo only for a girl. | grammar | grammar=CK-0534
-- CK-0535 | heyocche / hoyocche = GRAMMAR heyocche=you ate (he-=eat), hoyocche=you told (ho-=say/tell). Do not mix. | grammar | grammar=CK-0514, CK-0516, CK-0535
-- CK-0536 | hakke / idu / ikku = GRAMMAR hakke=later (double k), idu=here, ikku/ikke=now. Mui hakke idu em=I will come here later. | grammar | grammar=CK-0536
-- CK-0537 | tolloi / molloi = GRAMMAR tolloi=with you, molloi=with me. Mui ikke tolloi hoda hongor=I am talking with you now. | grammar | grammar=CK-0537
-- CK-0538 | sigonggor / sige dosh = GRAMMAR Mui Chakma hoda sigonggor=I am learning Chakma (not sikkor). Tui more sige dosh=You teach me. | grammar | grammar=CK-0538
-- CK-0539 | jadond / gorand / noi = GRAMMAR corrections: Tarai ... jadond (not jand), Tara gorand (their house), Balok durot noi (noi here, not no). | grammar | grammar=CK-0512, CK-0539
+- CK-0540 | Changmha Ajhapat | 𑄌𑄋𑄴𑄟𑄳𑄦 𑄃𑄧𑄏𑄛𑄖𑄴 = the Chakma script (alphabet). Rule: consonant letter alone carries inherent long aa; vowel sign changes the vowel; maayyaa kills the vowel. Pattern: ka ki ku ke ko. | alphabet
+- CK-0541 | aa | 𑄃 = Chakma alphabet vowel: independent vowel aa (long a) | alphabet-vowel
+- CK-0542 | i | 𑄄 = Chakma alphabet vowel: independent vowel i | alphabet-vowel
+- CK-0543 | u | 𑄅 = Chakma alphabet vowel: independent vowel u | alphabet-vowel
+- CK-0544 | e | 𑄆 = Chakma alphabet vowel: independent vowel e | alphabet-vowel
+- CK-0545 | a | 𑄃𑄧 = Chakma alphabet vowel: initial vowel a (short a, aa letter + a sign) | alphabet-vowel
+- CK-0546 | ii | 𑄃𑄩 = Chakma alphabet vowel: initial vowel ii (long i, aa letter + ii sign) | alphabet-vowel
+- CK-0547 | uu | 𑄃𑄫 = Chakma alphabet vowel: initial vowel uu (long u, aa letter + uu sign) | alphabet-vowel
+- CK-0548 | ai | 𑄃𑄭 = Chakma alphabet vowel: initial vowel ai (aa letter + ai sign) | alphabet-vowel
+- CK-0549 | oi | 𑄃𑄰 = Chakma alphabet vowel: initial vowel oi (aa letter + oi sign) | alphabet-vowel
+- CK-0550 | kaa | 𑄇 = Chakma alphabet consonant letter kaa (consonant + inherent long aa; Roman ka = short a form, kaa = long aa) | alphabet-consonant
+- CK-0551 | khaa | 𑄈 = Chakma alphabet consonant letter khaa (consonant + inherent long aa; Roman kha = short a form, khaa = long aa) | alphabet-consonant
+- CK-0552 | gaa | 𑄉 = Chakma alphabet consonant letter gaa (consonant + inherent long aa; Roman ga = short a form, gaa = long aa) | alphabet-consonant
+- CK-0553 | ghaa | 𑄊 = Chakma alphabet consonant letter ghaa (consonant + inherent long aa; Roman gha = short a form, ghaa = long aa) | alphabet-consonant
+- CK-0554 | ngaa | 𑄋 = Chakma alphabet consonant letter ngaa (consonant + inherent long aa; Roman nga = short a form, ngaa = long aa) | alphabet-consonant
+- CK-0555 | caa | 𑄌 = Chakma alphabet consonant letter caa (consonant + inherent long aa; Roman ca = short a form, caa = long aa) | alphabet-consonant
+- CK-0556 | chaa | 𑄍 = Chakma alphabet consonant letter chaa (consonant + inherent long aa; Roman cha = short a form, chaa = long aa) | alphabet-consonant
+- CK-0557 | jaa | 𑄎 = Chakma alphabet consonant letter jaa (consonant + inherent long aa; Roman ja = short a form, jaa = long aa) | alphabet-consonant
+- CK-0558 | jhaa | 𑄏 = Chakma alphabet consonant letter jhaa (consonant + inherent long aa; Roman jha = short a form, jhaa = long aa) | alphabet-consonant
+- CK-0559 | nyaa | 𑄐 = Chakma alphabet consonant letter nyaa (consonant + inherent long aa; Roman nya = short a form, nyaa = long aa) | alphabet-consonant
+- CK-0560 | ttaa | 𑄑 = Chakma alphabet consonant letter ttaa (consonant + inherent long aa; Roman tta = short a form, ttaa = long aa) | alphabet-consonant
+- CK-0561 | tthaa | 𑄒 = Chakma alphabet consonant letter tthaa (consonant + inherent long aa; Roman ttha = short a form, tthaa = long aa) | alphabet-consonant
+- CK-0562 | ddaa | 𑄓 = Chakma alphabet consonant letter ddaa (consonant + inherent long aa; Roman dda = short a form, ddaa = long aa) | alphabet-consonant
+- CK-0563 | ddhaa | 𑄔 = Chakma alphabet consonant letter ddhaa (consonant + inherent long aa; Roman ddha = short a form, ddhaa = long aa) | alphabet-consonant
+- CK-0564 | nnaa | 𑄕 = Chakma alphabet consonant letter nnaa (consonant + inherent long aa; Roman nna = short a form, nnaa = long aa) | alphabet-consonant
+- CK-0565 | taa | 𑄖 = Chakma alphabet consonant letter taa (consonant + inherent long aa; Roman ta = short a form, taa = long aa) | alphabet-consonant
+- CK-0566 | thaa | 𑄗 = Chakma alphabet consonant letter thaa (consonant + inherent long aa; Roman tha = short a form, thaa = long aa) | alphabet-consonant
+- CK-0567 | daa | 𑄘 = Chakma alphabet consonant letter daa (consonant + inherent long aa; Roman da = short a form, daa = long aa) | alphabet-consonant
+- CK-0568 | dhaa | 𑄙 = Chakma alphabet consonant letter dhaa (consonant + inherent long aa; Roman dha = short a form, dhaa = long aa) | alphabet-consonant
+- CK-0569 | naa | 𑄚 = Chakma alphabet consonant letter naa (consonant + inherent long aa; Roman na = short a form, naa = long aa) | alphabet-consonant
+- CK-0570 | paa | 𑄛 = Chakma alphabet consonant letter paa (consonant + inherent long aa; Roman pa = short a form, paa = long aa) | alphabet-consonant
+- CK-0571 | phaa | 𑄜 = Chakma alphabet consonant letter phaa (consonant + inherent long aa; Roman pha = short a form, phaa = long aa) | alphabet-consonant
+- CK-0572 | baa | 𑄝 = Chakma alphabet consonant letter baa (consonant + inherent long aa; Roman ba = short a form, baa = long aa) | alphabet-consonant
+- CK-0573 | bhaa | 𑄞 = Chakma alphabet consonant letter bhaa (consonant + inherent long aa; Roman bha = short a form, bhaa = long aa) | alphabet-consonant
+- CK-0574 | maa | 𑄟 = Chakma alphabet consonant letter maa (consonant + inherent long aa; Roman ma = short a form, maa = long aa) | alphabet-consonant
+- CK-0575 | yyaa | 𑄠 = Chakma alphabet consonant letter yyaa (consonant + inherent long aa; Roman yya = short a form, yyaa = long aa) | alphabet-consonant
+- CK-0576 | yaa | 𑄡 = Chakma alphabet consonant letter yaa (consonant + inherent long aa; Roman ya = short a form, yaa = long aa) | alphabet-consonant
+- CK-0577 | raa | 𑄢 = Chakma alphabet consonant letter raa (consonant + inherent long aa; Roman ra = short a form, raa = long aa) | alphabet-consonant
+- CK-0578 | laa | 𑄣 = Chakma alphabet consonant letter laa (consonant + inherent long aa; Roman la = short a form, laa = long aa) | alphabet-consonant
+- CK-0579 | waa | 𑄤 = Chakma alphabet consonant letter waa (consonant + inherent long aa; Roman wa = short a form, waa = long aa) | alphabet-consonant
+- CK-0580 | vaa | 𑅇 = Chakma alphabet consonant letter vaa (consonant + inherent long aa; Roman va = short a form, vaa = long aa) | alphabet-consonant
+- CK-0581 | saa | 𑄥 = Chakma alphabet consonant letter saa (consonant + inherent long aa; Roman sa = short a form, saa = long aa) | alphabet-consonant
+- CK-0582 | haa | 𑄦 = Chakma alphabet consonant letter haa (consonant + inherent long aa; Roman ha = short a form, haa = long aa) | alphabet-consonant
+- CK-0583 | llaa | 𑅄 = Chakma alphabet consonant letter llaa (consonant + inherent long aa; Roman lla = short a form, llaa = long aa) | alphabet-consonant
+- CK-0584 | ka | 𑄇𑄧 = Chakma alphabet vowel sign: a sign (short a), shown with ka letter as pattern example | alphabet-vowel-sign
+- CK-0585 | kaa | 𑄇 = Chakma alphabet vowel sign: inherent aa, no sign, shown with ka letter as pattern example | alphabet-vowel-sign
+- CK-0586 | ki | 𑄇𑄨 = Chakma alphabet vowel sign: i sign, shown with ka letter as pattern example | alphabet-vowel-sign
+- CK-0587 | kii | 𑄇𑄩 = Chakma alphabet vowel sign: ii sign (long i), shown with ka letter as pattern example | alphabet-vowel-sign
+- CK-0588 | ku | 𑄇𑄪 = Chakma alphabet vowel sign: u sign, shown with ka letter as pattern example | alphabet-vowel-sign
+- CK-0589 | kuu | 𑄇𑄫 = Chakma alphabet vowel sign: uu sign (long u), shown with ka letter as pattern example | alphabet-vowel-sign
+- CK-0590 | ke | 𑄇𑄬 = Chakma alphabet vowel sign: e sign, shown with ka letter as pattern example | alphabet-vowel-sign
+- CK-0591 | kai | 𑄇𑄭 = Chakma alphabet vowel sign: ai sign, shown with ka letter as pattern example | alphabet-vowel-sign
+- CK-0592 | ko | 𑄇𑄮 = Chakma alphabet vowel sign: o sign, shown with ka letter as pattern example | alphabet-vowel-sign
+- CK-0593 | kau | 𑄇𑄯 = Chakma alphabet vowel sign: au sign, shown with ka letter as pattern example | alphabet-vowel-sign
+- CK-0594 | koi | 𑄇𑄰 = Chakma alphabet vowel sign: oi sign, shown with ka letter as pattern example | alphabet-vowel-sign
+- CK-0595 | kei | 𑄇𑅆 = Chakma alphabet vowel sign: ei sign, shown with ka letter as pattern example | alphabet-vowel-sign
+- CK-0596 | kaa (aa sign) | 𑄇𑅅 = Chakma alphabet vowel sign: aa sign, shown with ka letter as pattern example | alphabet-vowel-sign
+- CK-0597 | ko (o mark) | 𑄇𑄱 = Chakma alphabet vowel sign: o mark, shown with ka letter as pattern example | alphabet-vowel-sign
+- CK-0598 | kau (au mark) | 𑄇𑄲 = Chakma alphabet vowel sign: au mark, shown with ka letter as pattern example | alphabet-vowel-sign
+- CK-0599 | ng (candrabindu) | 𑄇𑄀 = Chakma alphabet sign: candrabindu sign, nasal sound, shown with ka | alphabet-sign
+- CK-0600 | ng (anusvara) | 𑄇𑄁 = Chakma alphabet sign: anusvara sign, nasal sound, shown with ka | alphabet-sign
+- CK-0601 | h (visarga) | 𑄇𑄂 = Chakma alphabet sign: visarga sign, final h sound, shown with ka | alphabet-sign
+- CK-0602 | k (virama) | 𑄇𑄳 = Chakma alphabet sign: virama sign, joins consonants / kills inherent vowel in cluster | alphabet-sign
+- CK-0603 | k (maayyaa) | 𑄇𑄴 = Chakma alphabet sign: maayyaa sign, kills inherent vowel at word end | alphabet-sign
+- CK-0604 | ka ki ku ke ko | 𑄇𑄧 𑄇𑄨 𑄇𑄪 𑄇𑄬 𑄇𑄮 = Chakma alphabet chart pattern: same consonant ka with vowel signs a, i, u, e, o = ka ki ku ke ko. Apply same pattern to every consonant. | alphabet-chart
+- CK-0605 | 0 | 𑄶 = Chakma alphabet digit 0 | alphabet-digit
+- CK-0606 | 1 | 𑄷 = Chakma alphabet digit 1 | alphabet-digit
+- CK-0607 | 2 | 𑄸 = Chakma alphabet digit 2 | alphabet-digit
+- CK-0608 | 3 | 𑄹 = Chakma alphabet digit 3 | alphabet-digit
+- CK-0609 | 4 | 𑄺 = Chakma alphabet digit 4 | alphabet-digit
+- CK-0610 | 5 | 𑄻 = Chakma alphabet digit 5 | alphabet-digit
+- CK-0611 | 6 | 𑄼 = Chakma alphabet digit 6 | alphabet-digit
+- CK-0612 | 7 | 𑄽 = Chakma alphabet digit 7 | alphabet-digit
+- CK-0613 | 8 | 𑄾 = Chakma alphabet digit 8 | alphabet-digit
+- CK-0614 | 9 | 𑄿 = Chakma alphabet digit 9 | alphabet-digit
+- CK-0615 | section mark | 𑅀 = Chakma alphabet punctuation: section mark punctuation | alphabet-punctuation
+- CK-0616 | danda | 𑅁 = Chakma alphabet punctuation: danda punctuation, sentence end | alphabet-punctuation
+- CK-0617 | double danda | 𑅂 = Chakma alphabet punctuation: double danda punctuation | alphabet-punctuation
+- CK-0618 | ? | 𑅃 = Chakma alphabet punctuation: question mark punctuation | alphabet-punctuation
+
+## Database (id | Roman | script = English | type | grammar)
+
+617 entries: 538 seekhe hue (508 with script, 30 grammar rules script-free) + 79 alphabet. Version 1.4.0, 1 Jan 2027.
+Har update = new version + backup. Private material kabhi nahi.
+
+- CK-0001 | Tik age sale ai | 𑄖𑄨𑄇𑄴 𑄃𑄧𑄉𑄬 𑄥𑄧𑄣𑄬 𑄃𑄭 = It's okay then | sentence | grammar=CK-0525 | script_doubt: English/loan word spelling
+- CK-0002 | Sijibo | 𑄥𑄨𑄎𑄨𑄝𑄮 = child, my baby | word | grammar=CK-0534
+- CK-0003 | Odey | 𑄃𑄮𑄘𑄬𑄡𑄴 = ok | word | grammar=CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0004 | sibo | 𑄥𑄨𑄝𑄮 = child; also what couples who love each other call each other | word | grammar=CK-0534
+- CK-0005 | Poran | 𑄛𑄮𑄢𑄧𑄚𑄴 = heart, piece of my heart | word | grammar=CK-0512
+- CK-0006 | Gum jangor doa sijibo | 𑄉𑄪𑄟𑄴 𑄎𑄧𑄋𑄮𑄢𑄴 𑄘𑄮𑄃𑄧 𑄥𑄨𑄎𑄨𑄝𑄮 = I am going to sleep, my baby | sentence | grammar=CK-0512, CK-0527, CK-0534
+- CK-0007 | Di jone gum jey | 𑄘𑄨 𑄎𑄮𑄚𑄬 𑄉𑄪𑄟𑄴 𑄎𑄬𑄡𑄴 = let us both go to sleep; jey = go | sentence | grammar=CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0008 | Bari ret uye | 𑄝𑄧𑄢𑄨 𑄢𑄬𑄖𑄴 𑄅𑄡𑄬 = it has become very late at night | phrase | grammar=CK-0512
+- CK-0009 | Heyong doa porani | 𑄦𑄬𑄡𑄮𑄋𑄴 𑄘𑄮𑄃𑄧 𑄛𑄮𑄢𑄧𑄚𑄨 = I ate, porani | phrase | grammar=CK-0514, CK-0527
+- CK-0010 | Mui no bujilung | 𑄟𑄪𑄄 𑄚𑄮 𑄝𑄪𑄎𑄨𑄣𑄪𑄋𑄴 = I did not understand | sentence | grammar=CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0011 | Mui location alert padeyongea | 𑄟𑄪𑄄 𑄣𑄮𑄌𑄧𑄖𑄨𑄃𑄮𑄚𑄴 𑄃𑄧𑄣𑄬𑄢𑄳𑄖𑄴 𑄛𑄧𑄘𑄬𑄡𑄮𑄋𑄬𑄃𑄧 = I sent location alert | sentence | grammar=CK-0512 | script_doubt: English/loan word spelling; ui/ey/ay ending spelling doubt
+- CK-0012 | Tor safety try ai | 𑄖𑄮𑄢𑄴 𑄥𑄧𑄜𑄬𑄖𑄳𑄡𑄴 𑄖𑄳𑄢𑄳𑄡𑄴 𑄃𑄭 = for your safety | sentence | grammar=CK-0512 | script_doubt: English/loan word spelling
+- CK-0013 | Tor safety tey ai | 𑄖𑄮𑄢𑄴 𑄥𑄧𑄜𑄬𑄖𑄳𑄡𑄴 𑄖𑄬𑄡𑄴 𑄃𑄭 = for your safety | sentence | grammar=CK-0512 | script_doubt: English/loan word spelling; ui/ey/ay ending spelling doubt
+- CK-0014 | Mui tor sidey tai | 𑄟𑄪𑄄 𑄖𑄮𑄢𑄴 𑄥𑄨𑄘𑄬𑄡𑄴 𑄖𑄭 = I have concern for your safety / I am by your side for safety | sentence | grammar=CK-0512 | script_doubt: English/loan word spelling; ui/ey/ay ending spelling doubt
+- CK-0015 | tui gom tebede | 𑄖𑄪𑄄 𑄉𑄮𑄟𑄴 𑄖𑄬𑄝𑄬𑄘𑄬 = you will stay well | sentence | grammar=CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0016 | Ikku ami jelloi | 𑄄𑄇𑄳𑄇𑄪 𑄃𑄧𑄟𑄨 𑄎𑄬𑄣𑄳𑄣𑄰 = we are now going | sentence | grammar=CK-0512, CK-0536
+- CK-0017 | Mui tor sidey tabao | 𑄟𑄪𑄄 𑄖𑄮𑄢𑄴 𑄥𑄨𑄘𑄬𑄡𑄴 𑄖𑄧𑄝𑄧𑄃𑄮 = I will be by your side | sentence | grammar=CK-0512 | script_doubt: English/loan word spelling; ui/ey/ay ending spelling doubt
+- CK-0018 | Dos ta baji porendi | 𑄘𑄮𑄥𑄴 𑄖𑄧 𑄝𑄧𑄎𑄨 𑄛𑄮𑄢𑄬𑄚𑄳𑄘𑄨 = after 10 o clock | sentence | grammar=CK-0512
+- CK-0019 | Mui tottund pijor gocchongey | 𑄟𑄪𑄄 𑄖𑄮𑄖𑄳𑄖𑄪𑄚𑄳𑄘𑄴 𑄛𑄨𑄎𑄮𑄢𑄴 𑄉𑄮𑄌𑄳𑄍𑄮𑄋𑄬𑄡𑄴 = I ask from you / I asked you | sentence | grammar=CK-0512, CK-0530 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0020 | Mui tore hoyong | 𑄟𑄪𑄄 𑄖𑄮𑄢𑄬 𑄦𑄮𑄡𑄮𑄋𑄴 = I told you / I said to you | sentence | grammar=CK-0512, CK-0516 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0021 | Tui more hoyocche | 𑄖𑄪𑄄 𑄟𑄮𑄢𑄬 𑄦𑄮𑄡𑄮𑄌𑄳𑄍𑄬 = you told me | sentence | grammar=CK-0512, CK-0516, CK-0535 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0022 | Tui more hoyongay | 𑄖𑄪𑄄 𑄟𑄮𑄢𑄬 𑄦𑄮𑄡𑄮𑄋𑄧𑄡𑄴 = you told me | sentence | grammar=CK-0512, CK-0516 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0024 | Ari pijor gorong/gurim | 𑄃𑄧𑄢𑄨 𑄛𑄨𑄎𑄮𑄢𑄴 gorong/gurim = ask more, I ask / I will ask | sentence | grammar=CK-0524 | script_doubt: slash variant in Roman form; Latin letters remain in script
+- CK-0025 | Aro pijor gorong/gurim | 𑄃𑄧𑄢𑄮 𑄛𑄨𑄎𑄮𑄢𑄴 gorong/gurim = ask more / I will ask more | sentence | grammar=CK-0524 | script_doubt: slash variant in Roman form; Latin letters remain in script
+- CK-0026 | He pijor gotte? | 𑄦𑄬 𑄛𑄨𑄎𑄮𑄢𑄴 𑄉𑄮𑄖𑄳𑄖𑄬𑅃 = what question | question | grammar=CK-0512
+- CK-0027 | Mui helle embay | 𑄟𑄪𑄄 𑄦𑄬𑄣𑄳𑄣𑄬 𑄆𑄟𑄳𑄝𑄧𑄡𑄴 = I will come by tomorrow | sentence | grammar=CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0028 | Mui helle em | 𑄟𑄪𑄄 𑄦𑄬𑄣𑄳𑄣𑄬 𑄆𑄟𑄴 = I will come tomorrow, like a promise | sentence | grammar=CK-0512, CK-0536 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0029 | Tui helle no eabey nahi? | 𑄖𑄪𑄄 𑄦𑄬𑄣𑄳𑄣𑄬 𑄚𑄮 𑄆𑄃𑄧𑄝𑄬𑄡𑄴 𑄚𑄧𑄦𑄨𑅃 = will you not come tomorrow? Both correct, different contexts | question | grammar=CK-0510, CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0030 | Bari gome sikkhos tui | 𑄝𑄧𑄢𑄨 𑄉𑄮𑄟𑄬 𑄥𑄨𑄇𑄳𑄈𑄮𑄥𑄴 𑄖𑄪𑄄 = you learn very well | sentence | grammar=CK-0512, CK-0538 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0031 | Ouh porani sedok nang no sune dis more | 𑄃𑄯𑄦𑄴 𑄛𑄮𑄢𑄧𑄚𑄨 𑄥𑄬𑄘𑄮𑄇𑄴 𑄚𑄧𑄋𑄴 𑄚𑄮 𑄥𑄪𑄚𑄬 𑄘𑄨𑄥𑄴 𑄟𑄮𑄢𑄬 = oh porani, do not praise me so much | sentence | grammar=CK-0512
+- CK-0032 | Sedok nang no sunem | 𑄥𑄬𑄘𑄮𑄇𑄴 𑄚𑄧𑄋𑄴 𑄚𑄮 𑄥𑄪𑄚𑄬𑄟𑄴 = okay I will not praise that much more / will not say that much | sentence | grammar=CK-0512
+- CK-0033 | Aye sedok bejal tui? | 𑄃𑄧𑄡𑄬 𑄥𑄬𑄘𑄮𑄇𑄴 𑄝𑄬𑄎𑄧𑄣𑄴 𑄖𑄪𑄄𑅃 = why are you so complicated | question | grammar=CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0034 | Mui hokke tore bejal gocchongey hode? | 𑄟𑄪𑄄 𑄦𑄮𑄇𑄳𑄇𑄬 𑄖𑄮𑄢𑄬 𑄝𑄬𑄎𑄧𑄣𑄴 𑄉𑄮𑄌𑄳𑄍𑄮𑄋𑄬𑄡𑄴 𑄦𑄮𑄘𑄬𑅃 = when did I make it complicated for you, tell me | question | grammar=CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0035 | Sibeni bejal noi doa | 𑄥𑄨𑄝𑄬𑄚𑄨 𑄝𑄬𑄎𑄧𑄣𑄴 𑄚𑄰 𑄘𑄮𑄃𑄧 = these are not complicated | sentence | grammar=CK-0527, CK-0539
+- CK-0036 | Ecche hudu jeyoch nahi tui? | 𑄆𑄌𑄳𑄍𑄬 𑄦𑄪𑄘𑄪 𑄎𑄬𑄡𑄮𑄍𑄴 𑄚𑄧𑄦𑄨 𑄖𑄪𑄄𑅃 = did you go anywhere today? | question | grammar=CK-0510, CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0037 | Ecche hudu hudu jeyong, hobor no pash nahi tui? | 𑄆𑄌𑄳𑄍𑄬 𑄦𑄪𑄘𑄪 𑄦𑄪𑄘𑄪 𑄎𑄬𑄡𑄮𑄋𑄴, 𑄦𑄮𑄝𑄮𑄢𑄴 𑄚𑄮 𑄛𑄧𑄥𑄴 𑄚𑄧𑄦𑄨 𑄖𑄪𑄄𑅃 = where all did I go today, did you not see? pash = see | question | grammar=CK-0510, CK-0512, CK-0533 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0038 | hobor no pash nahi tui | 𑄦𑄮𑄝𑄮𑄢𑄴 𑄚𑄮 𑄛𑄧𑄥𑄴 𑄚𑄧𑄦𑄨 𑄖𑄪𑄄 = did you not get/see the news/info | sentence | grammar=CK-0510, CK-0512, CK-0533 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0039 | Hobor pang mui | 𑄦𑄮𑄝𑄮𑄢𑄴 𑄛𑄧𑄋𑄴 𑄟𑄪𑄄 = I got the news/info | sentence | grammar=CK-0512, CK-0533 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0040 | hobor pang | 𑄦𑄮𑄝𑄮𑄢𑄴 𑄛𑄧𑄋𑄴 = yes I do know | phrase | grammar=CK-0533
+- CK-0041 | Ekkore right hoyocche | 𑄆𑄇𑄳𑄇𑄮𑄢𑄬 𑄢𑄨𑄊𑄳𑄖𑄴 𑄦𑄮𑄡𑄮𑄌𑄳𑄍𑄬 = now you said it right | phrase | grammar=CK-0516, CK-0535
+- CK-0042 | Oboa ai day | 𑄃𑄮𑄝𑄮𑄃𑄧 𑄃𑄭 𑄘𑄧𑄡𑄴 = it will be, then | phrase | grammar=CK-0512 | script_doubt: English/loan word spelling; ui/ey/ay ending spelling doubt
+- CK-0043 | Hobor no pang | 𑄦𑄮𑄝𑄮𑄢𑄴 𑄚𑄮 𑄛𑄧𑄋𑄴 = I do not know | phrase | grammar=CK-0533
+- CK-0044 | jadi gum jabeday | 𑄎𑄧𑄘𑄨 𑄉𑄪𑄟𑄴 𑄎𑄧𑄝𑄬𑄘𑄧𑄡𑄴 = go to sleep early | phrase | grammar=CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0045 | jadi gum jeccchoi | 𑄎𑄧𑄘𑄨 𑄉𑄪𑄟𑄴 𑄎𑄬𑄌𑄳𑄌𑄳𑄍𑄰 = go to sleep as soon as possible | phrase | grammar=CK-0512
+- CK-0046 | jadi gum jesh | 𑄎𑄧𑄘𑄨 𑄉𑄪𑄟𑄴 𑄎𑄬𑄥𑄴 = sleep early | phrase | grammar=CK-0512
+- CK-0047 | jadi gummot puris | 𑄎𑄧𑄘𑄨 𑄉𑄪𑄟𑄳𑄟𑄮𑄖𑄴 𑄛𑄪𑄢𑄨𑄥𑄴 = sleep early | phrase | grammar=CK-0512
+- CK-0048 | jadi gumot jesh | 𑄎𑄧𑄘𑄨 𑄉𑄪𑄟𑄮𑄖𑄴 𑄎𑄬𑄥𑄴 = sleep early | phrase | grammar=CK-0512
+- CK-0049 | Helle jadi udi pebe | 𑄦𑄬𑄣𑄳𑄣𑄬 𑄎𑄧𑄘𑄨 𑄅𑄘𑄨 𑄛𑄬𑄝𑄬 = tomorrow have to wake up early | sentence | grammar=CK-0512
+- CK-0050 | Hilloi heyocche? | 𑄦𑄨𑄣𑄳𑄣𑄰 𑄦𑄬𑄡𑄮𑄌𑄳𑄍𑄬𑅃 = with what did you eat? | question | grammar=CK-0514, CK-0535
+- CK-0051 | Baat boda ai | 𑄝𑄖𑄴 𑄝𑄮𑄘𑄧 𑄃𑄭 = rice and eggs | phrase | grammar=CK-0512 | script_doubt: English/loan word spelling
+- CK-0052 | Aro murichoi ai | 𑄃𑄧𑄢𑄮 𑄟𑄪𑄢𑄨𑄍𑄰 𑄃𑄭 = and chillies also / more chillies also | phrase | grammar=CK-0512 | script_doubt: English/loan word spelling
+- CK-0053 | Mui helle aro bera jem | 𑄟𑄪𑄄 𑄦𑄬𑄣𑄳𑄣𑄬 𑄃𑄧𑄢𑄮 𑄝𑄬𑄢𑄧 𑄎𑄬𑄟𑄴 = tomorrow I will go out again | sentence | grammar=CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0054 | Helle ami bbojjhanakondat jebogay | 𑄦𑄬𑄣𑄳𑄣𑄬 𑄃𑄧𑄟𑄨 𑄝𑄳𑄝𑄮𑄎𑄳𑄏𑄧𑄚𑄧𑄇𑄮𑄚𑄳𑄘𑄧𑄖𑄴 𑄎𑄬𑄝𑄮𑄉𑄧𑄡𑄴 = tomorrow we will go to Bojjannakonda | sentence | grammar=CK-0512, CK-0530, CK-0531 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0055 | Gum ejer doa, tolloi hoda hodey bari gom lager, esonotte ebosong gum no jangey | 𑄉𑄪𑄟𑄴 𑄆𑄎𑄬𑄢𑄴 𑄘𑄮𑄃𑄧, 𑄖𑄮𑄣𑄳𑄣𑄰 𑄦𑄮𑄘𑄧 𑄦𑄮𑄘𑄬𑄡𑄴 𑄝𑄧𑄢𑄨 𑄉𑄮𑄟𑄴 𑄣𑄧𑄉𑄬𑄢𑄴, 𑄆𑄥𑄮𑄚𑄮𑄖𑄳𑄖𑄬 𑄆𑄝𑄮𑄥𑄮𑄋𑄴 𑄉𑄪𑄟𑄴 𑄚𑄮 𑄎𑄧𑄋𑄬𑄡𑄴 = sleep is coming, talking with you feels very good, that is why I am still not sleeping | sentence | grammar=CK-0512, CK-0517, CK-0527, CK-0537 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0056 | muyo tolloi hoda hodey bari gom lager | 𑄟𑄪𑄡𑄮 𑄖𑄮𑄣𑄳𑄣𑄰 𑄦𑄮𑄘𑄧 𑄦𑄮𑄘𑄬𑄡𑄴 𑄝𑄧𑄢𑄨 𑄉𑄮𑄟𑄴 𑄣𑄧𑄉𑄬𑄢𑄴 = me too, talking with you feels very good | sentence | grammar=CK-0512, CK-0517, CK-0537 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0057 | Hottoman gom lagey? Molloi hoda hodey? | 𑄦𑄮𑄖𑄳𑄖𑄮𑄟𑄧𑄚𑄴 𑄉𑄮𑄟𑄴 𑄣𑄧𑄉𑄬𑄡𑄴𑅃 𑄟𑄮𑄣𑄳𑄣𑄰 𑄦𑄮𑄘𑄧 𑄦𑄮𑄘𑄬𑄡𑄴𑅃 = how much good does it feel, talking with me? hottoman = how much | question | grammar=CK-0517, CK-0537 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0058 | Hottoman hom hobor no pang | 𑄦𑄮𑄖𑄳𑄖𑄮𑄟𑄧𑄚𑄴 𑄦𑄮𑄟𑄴 𑄦𑄮𑄝𑄮𑄢𑄴 𑄚𑄮 𑄛𑄧𑄋𑄴 = I do not know how much to say | sentence | grammar=CK-0518, CK-0533
+- CK-0059 | Mui no janong | 𑄟𑄪𑄄 𑄚𑄮 𑄎𑄧𑄚𑄮𑄋𑄴 = I do not know | sentence | grammar=CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0060 | Hikle guri hobor pash? | 𑄦𑄨𑄇𑄳𑄣𑄬 𑄉𑄪𑄢𑄨 𑄦𑄮𑄝𑄮𑄢𑄴 𑄛𑄧𑄥𑄴𑅃 = how did you know / get to know | question | grammar=CK-0533
+- CK-0061 | Tor hoda suniney hobor pang | 𑄖𑄮𑄢𑄴 𑄦𑄮𑄘𑄧 𑄥𑄪𑄚𑄨𑄚𑄬𑄡𑄴 𑄦𑄮𑄝𑄮𑄢𑄴 𑄛𑄧𑄋𑄴 = after hearing your words I got to know | sentence | grammar=CK-0533 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0062 | Monot rages, no oleh mer hebe mottund tui | 𑄟𑄮𑄚𑄮𑄖𑄴 𑄢𑄧𑄉𑄬𑄥𑄴, 𑄚𑄮 𑄃𑄮𑄣𑄬𑄦𑄴 𑄟𑄬𑄢𑄴 𑄦𑄬𑄝𑄬 𑄟𑄮𑄖𑄳𑄖𑄪𑄚𑄳𑄘𑄴 𑄖𑄪𑄄 = remember it, otherwise you will get a beating from me | sentence | grammar=CK-0512, CK-0515, CK-0530 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0063 | no maris more | 𑄚𑄮 𑄟𑄧𑄢𑄨𑄥𑄴 𑄟𑄮𑄢𑄬 = do not beat me | phrase | grammar=CK-0526
+- CK-0064 | Mui jadi sigim | 𑄟𑄪𑄄 𑄎𑄧𑄘𑄨 𑄥𑄨𑄉𑄨𑄟𑄴 = I will learn quickly | sentence | grammar=CK-0512, CK-0538 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0065 | Hodok din lagibo sigodey tor? | 𑄦𑄮𑄘𑄮𑄇𑄴 𑄘𑄨𑄚𑄴 𑄣𑄧𑄉𑄨𑄝𑄮 𑄥𑄨𑄉𑄮𑄘𑄬𑄡𑄴 𑄖𑄮𑄢𑄴𑅃 = how many days will it take you to learn | question | grammar=CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0066 | Tui he ho sash? | 𑄖𑄪𑄄 𑄦𑄬 𑄦𑄮 𑄥𑄧𑄥𑄴𑅃 = what do you want to say | question | grammar=CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0067 | Mui mari mari sigangey | 𑄟𑄪𑄄 𑄟𑄧𑄢𑄨 𑄟𑄧𑄢𑄨 𑄥𑄨𑄉𑄧𑄋𑄬𑄡𑄴 = I will teach by beating | sentence | grammar=CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0068 | Mui honodi no jem | 𑄟𑄪𑄄 𑄦𑄮𑄚𑄮𑄘𑄨 𑄚𑄮 𑄎𑄬𑄟𑄴 = I will not go anywhere | sentence | grammar=CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0069 | Moa hoda gani no suniley marim se tore | 𑄟𑄮𑄃𑄧 𑄦𑄮𑄘𑄧 𑄉𑄧𑄚𑄨 𑄚𑄮 𑄥𑄪𑄚𑄨𑄣𑄬𑄡𑄴 𑄟𑄧𑄢𑄨𑄟𑄴 𑄥𑄬 𑄖𑄮𑄢𑄬 = if you do not listen to my words I will beat you | sentence | grammar=CK-0526 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0070 | Toa idu agong | 𑄖𑄮𑄃𑄧 𑄄𑄘𑄪 𑄃𑄧𑄉𑄮𑄋𑄴 = I am with you | phrase | grammar=CK-0525, CK-0536
+- CK-0071 | Gome gum jesh, more sobone digis | 𑄉𑄮𑄟𑄬 𑄉𑄪𑄟𑄴 𑄎𑄬𑄥𑄴, 𑄟𑄮𑄢𑄬 𑄥𑄮𑄝𑄮𑄚𑄬 𑄘𑄨𑄉𑄨𑄥𑄴 = sleep well, see me in your dream | sentence | grammar=CK-0512
+- CK-0072 | Sobonot flirting gurile more maris | 𑄥𑄮𑄝𑄮𑄚𑄮𑄖𑄴 𑄜𑄳𑄣𑄨𑄢𑄳𑄖𑄨𑄋𑄴 𑄉𑄪𑄢𑄨𑄣𑄬 𑄟𑄮𑄢𑄬 𑄟𑄧𑄢𑄨𑄥𑄴 = if I flirt in the dream with you, beat me | sentence | grammar=CK-0526
+- CK-0073 | Mui tore lombodey | 𑄟𑄪𑄄 𑄖𑄮𑄢𑄬 𑄣𑄮𑄟𑄳𑄝𑄮𑄘𑄬𑄡𑄴 = I will take you, in context of marriage | sentence | grammar=CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0074 | Locchoi ai more | 𑄣𑄮𑄌𑄳𑄍𑄰 𑄃𑄭 𑄟𑄮𑄢𑄬 = take me | phrase | grammar=CK-0512 | script_doubt: English/loan word spelling
+- CK-0075 | Locchoi ai more agendi gele | 𑄣𑄮𑄌𑄳𑄍𑄰 𑄃𑄭 𑄟𑄮𑄢𑄬 𑄃𑄧𑄉𑄬𑄚𑄳𑄘𑄨 𑄉𑄬𑄣𑄬 = take me when that time comes | sentence | grammar=CK-0512 | script_doubt: English/loan word spelling
+- CK-0076 | Lomboi ai tore, tae bere bongoi | 𑄣𑄮𑄟𑄳𑄝𑄰 𑄃𑄭 𑄖𑄮𑄢𑄬, 𑄖𑄧𑄆 𑄝𑄬𑄢𑄬 𑄝𑄮𑄋𑄰 = I will take you, then we will wander | sentence | grammar=CK-0512, CK-0531 | script_doubt: English/loan word spelling
+- CK-0077 | Helle sesh, gome gum ja | 𑄦𑄬𑄣𑄳𑄣𑄬 𑄥𑄬𑄥𑄴, 𑄉𑄮𑄟𑄬 𑄉𑄪𑄟𑄴 𑄎𑄧 = tomorrow is over/finished, sleep well | sentence | grammar=CK-0512
+- CK-0078 | Jadi uttong, bhante jage dedey | 𑄎𑄧𑄘𑄨 𑄅𑄖𑄳𑄖𑄮𑄋𑄴, 𑄞𑄧𑄚𑄳𑄖𑄬 𑄎𑄧𑄉𑄬 𑄘𑄬𑄘𑄬𑄡𑄴 = I woke up early, Bhante woke me up | sentence | grammar=CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0079 | Tar he hono | 𑄖𑄧𑄢𑄴 𑄦𑄬 𑄦𑄮𑄚𑄮 = then what to say | phrase | grammar=CK-0517
+- CK-0080 | Tae he hono | 𑄖𑄧𑄆 𑄦𑄬 𑄦𑄮𑄚𑄮 = then what to say | sentence | grammar=CK-0512, CK-0517
+- CK-0081 | Tore pele jemboi mui ecche | 𑄖𑄮𑄢𑄬 𑄛𑄬𑄣𑄬 𑄎𑄬𑄟𑄳𑄝𑄰 𑄟𑄪𑄄 𑄆𑄌𑄳𑄍𑄬 = I will leave you and go today | sentence | grammar=CK-0512, CK-0531 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0082 | More pele no jesh | 𑄟𑄮𑄢𑄬 𑄛𑄬𑄣𑄬 𑄚𑄮 𑄎𑄬𑄥𑄴 = do not leave me and go | sentence | grammar=CK-0512
+- CK-0083 | No jangor doa, aro emboi ai. Bes sidey no guris | 𑄚𑄮 𑄎𑄧𑄋𑄮𑄢𑄴 𑄘𑄮𑄃𑄧, 𑄃𑄧𑄢𑄮 𑄆𑄟𑄳𑄝𑄰 𑄃𑄭. 𑄝𑄬𑄥𑄴 𑄥𑄨𑄘𑄬𑄡𑄴 𑄚𑄮 𑄉𑄪𑄢𑄨𑄥𑄴 = I am not going, I will come again | sentence | grammar=CK-0512, CK-0524, CK-0527, CK-0531 | script_doubt: English/loan word spelling; ui/ey/ay ending spelling doubt
+- CK-0084 | More injam lagotte | 𑄟𑄮𑄢𑄬 𑄄𑄚𑄳𑄎𑄧𑄟𑄴 𑄣𑄧𑄉𑄮𑄖𑄳𑄖𑄬 = blaming me is happening / you are pointing at me | phrase | grammar=CK-0512
+- CK-0085 | Mui tore injam no lagangor | 𑄟𑄪𑄄 𑄖𑄮𑄢𑄬 𑄄𑄚𑄳𑄎𑄧𑄟𑄴 𑄚𑄮 𑄣𑄧𑄉𑄧𑄋𑄮𑄢𑄴 = I am not blaming you | sentence | grammar=CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0086 | Tui tannebi sinukkoi lagocche | 𑄖𑄪𑄄 𑄖𑄧𑄚𑄳𑄚𑄬𑄝𑄨 𑄥𑄨𑄚𑄪𑄇𑄳𑄇𑄰 𑄣𑄧𑄉𑄮𑄌𑄳𑄍𑄬 = you do look like Tannebi | sentence | grammar=CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0087 | Age bhante dagei hebakke boa, tae mui hembey | 𑄃𑄧𑄉𑄬 𑄞𑄧𑄚𑄳𑄖𑄬 𑄘𑄧𑄉𑅆 𑄦𑄬𑄝𑄧𑄇𑄳𑄇𑄬 𑄝𑄮𑄃𑄧, 𑄖𑄧𑄆 𑄟𑄪𑄄 𑄦𑄬𑄟𑄳𑄝𑄬𑄡𑄴 = first Bhante will call to eat, then I will eat | sentence | grammar=CK-0512, CK-0515, CK-0525, CK-0527 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0088 | Bhante dagie age hebak | 𑄞𑄧𑄚𑄳𑄖𑄬 𑄘𑄧𑄉𑄨𑄆 𑄃𑄧𑄉𑄬 𑄦𑄬𑄝𑄧𑄇𑄴 = Bhante will call first to eat | sentence | grammar=CK-0515, CK-0525
+- CK-0089 | Uffs siben more exclamation se de | 𑄅𑄜𑄳𑄜𑄳𑄥𑄴 𑄥𑄨𑄝𑄬𑄚𑄴 𑄟𑄮𑄢𑄬 𑄆𑄇𑄳𑄥𑄳𑄌𑄳𑄣𑄧𑄟𑄧𑄖𑄨𑄃𑄮𑄚𑄴 𑄥𑄬 𑄘𑄬 = Uffs is my exclamation | sentence | grammar=CK-0512
+- CK-0090 | Tore noi doa idu | 𑄖𑄮𑄢𑄬 𑄚𑄰 𑄘𑄮𑄃𑄧 𑄄𑄘𑄪 = it is not "tore" here | sentence | grammar=CK-0527, CK-0536, CK-0539
+- CK-0091 | Gome banesh no ole mer hebe | 𑄉𑄮𑄟𑄬 𑄝𑄧𑄚𑄬𑄥𑄴 𑄚𑄮 𑄃𑄮𑄣𑄬 𑄟𑄬𑄢𑄴 𑄦𑄬𑄝𑄬 = make it well, otherwise you will get a beating | sentence | grammar=CK-0515
+- CK-0092 | Mui age yo hoyong | 𑄟𑄪𑄄 𑄃𑄧𑄉𑄬 𑄡𑄮 𑄦𑄮𑄡𑄮𑄋𑄴 = I said it earlier also | sentence | grammar=CK-0512, CK-0516, CK-0525 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0093 | Marimbe se hottoman sige dong je tui gome hoa no parrotae ai | 𑄟𑄧𑄢𑄨𑄟𑄳𑄝𑄬 𑄥𑄬 𑄦𑄮𑄖𑄳𑄖𑄮𑄟𑄧𑄚𑄴 𑄥𑄨𑄉𑄬 𑄘𑄮𑄋𑄴 𑄎𑄬 𑄖𑄪𑄄 𑄉𑄮𑄟𑄬 𑄦𑄮𑄃𑄧 𑄚𑄮 𑄛𑄧𑄢𑄳𑄢𑄮𑄖𑄧𑄆 𑄃𑄭 = I will beat you, how many times I taught you, still you cannot speak well | sentence | grammar=CK-0512, CK-0517, CK-0538 | script_doubt: English/loan word spelling; ui/ey/ay ending spelling doubt
+- CK-0094 | Tae ligilo na mui doa no hong no ligis bilenei | 𑄖𑄧𑄆 𑄣𑄨𑄉𑄨𑄣𑄮 𑄚𑄧 𑄟𑄪𑄄 𑄘𑄮𑄃𑄧 𑄚𑄮 𑄦𑄮𑄋𑄴 𑄚𑄮 𑄣𑄨𑄉𑄨𑄥𑄴 𑄝𑄨𑄣𑄬𑄚𑅆 = Then write, I did not say not to write | sentence | grammar=CK-0512, CK-0516, CK-0527 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0095 | Hokkani sikkhos ebosong? | 𑄦𑄮𑄇𑄳𑄇𑄧𑄚𑄨 𑄥𑄨𑄇𑄳𑄈𑄮𑄥𑄴 𑄆𑄝𑄮𑄥𑄮𑄋𑄴𑅃 = How much did you learn till now? | question | grammar=CK-0538
+- CK-0096 | Bana ibeni nahi | 𑄝𑄧𑄚𑄧 𑄄𑄝𑄬𑄚𑄨 𑄚𑄧𑄦𑄨 = only this much | phrase | grammar=CK-0510
+- CK-0097 | Tui more hitte copy goros, moa emojigung noreyo copy goros | 𑄖𑄪𑄄 𑄟𑄮𑄢𑄬 𑄦𑄨𑄖𑄳𑄖𑄬 𑄌𑄮𑄛𑄳𑄡𑄴 𑄉𑄮𑄢𑄮𑄥𑄴, 𑄟𑄮𑄃𑄧 𑄆𑄟𑄮𑄎𑄨𑄉𑄪𑄋𑄴 𑄚𑄮𑄢𑄬𑄡𑄮 𑄌𑄮𑄛𑄳𑄡𑄴 𑄉𑄮𑄢𑄮𑄥𑄴 = Why do you copy me, you copy my emojis also | sentence | grammar=CK-0512, CK-0524, CK-0532 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0098 | Mui toa loge agong idu | 𑄟𑄪𑄄 𑄖𑄮𑄃𑄧 𑄣𑄮𑄉𑄬 𑄃𑄧𑄉𑄮𑄋𑄴 𑄄𑄘𑄪 = I am here with you | sentence | grammar=CK-0512, CK-0525, CK-0536 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0099 | Mui doa tore rag tulong ai sere sere | 𑄟𑄪𑄄 𑄘𑄮𑄃𑄧 𑄖𑄮𑄢𑄬 𑄢𑄧𑄉𑄴 𑄖𑄪𑄣𑄮𑄋𑄴 𑄃𑄭 𑄥𑄬𑄢𑄬 𑄥𑄬𑄢𑄬 = I get mad at you seldom | sentence | grammar=CK-0512, CK-0527 | script_doubt: English/loan word spelling; ui/ey/ay ending spelling doubt
+- CK-0100 | Ecche sein sigim, ecche seben sigim | 𑄆𑄌𑄳𑄍𑄬 𑄥𑅆𑄚𑄴 𑄥𑄨𑄉𑄨𑄟𑄴, 𑄆𑄌𑄳𑄍𑄬 𑄥𑄬𑄝𑄬𑄚𑄴 𑄥𑄨𑄉𑄨𑄟𑄴 = today I will learn that | sentence | grammar=CK-0538
+- CK-0101 | Gome hobor no pang mui iben | 𑄉𑄮𑄟𑄬 𑄦𑄮𑄝𑄮𑄢𑄴 𑄚𑄮 𑄛𑄧𑄋𑄴 𑄟𑄪𑄄 𑄄𑄝𑄬𑄚𑄴 = I do not know this well | sentence | grammar=CK-0512, CK-0533 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0102 | dusra parapang | 𑄘𑄪𑄥𑄳𑄢𑄧 𑄛𑄧𑄢𑄧𑄛𑄧𑄋𑄴 = other, maybe | phrase | grammar=CK-0512
+- CK-0103 | Aro video boa ready ole padem settae | 𑄃𑄧𑄢𑄮 𑅇𑄨𑄘𑄬𑄃𑄮 𑄝𑄮𑄃𑄧 𑄢𑄬𑄃𑄧𑄘𑄳𑄡𑄴 𑄃𑄮𑄣𑄬 𑄛𑄧𑄘𑄬𑄟𑄴 𑄥𑄬𑄖𑄳𑄖𑄧𑄆 = and when video is ready, I will send then | sentence | grammar=CK-0527 | script_doubt: English/loan word spelling
+- CK-0104 | Thanda mane chakma indi he | 𑄗𑄧𑄚𑄳𑄘𑄧 𑄟𑄧𑄚𑄬 𑄍𑄧𑄇𑄳𑄟𑄧 𑄄𑄚𑄳𑄘𑄨 𑄦𑄬 = what is cold in Chakma | sentence | grammar=CK-0512
+- CK-0105 | Mui sigonggor, you settae galti oi | 𑄟𑄪𑄄 𑄥𑄨𑄉𑄮𑄋𑄳𑄉𑄮𑄢𑄴, 𑄡𑄯 𑄥𑄬𑄖𑄳𑄖𑄧𑄆 𑄉𑄧𑄣𑄳𑄖𑄨 𑄃𑄰 = I am learning, that is why mistakes happen | sentence | grammar=CK-0512, CK-0538 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0106 | Ekke no hosh more | 𑄆𑄇𑄳𑄇𑄬 𑄚𑄮 𑄦𑄮𑄥𑄴 𑄟𑄮𑄢𑄬 = do not say like this to me | sentence | grammar=CK-0512
+- CK-0107 | Mui gorot jangor doa | 𑄟𑄪𑄄 𑄉𑄮𑄢𑄮𑄖𑄴 𑄎𑄧𑄋𑄮𑄢𑄴 𑄘𑄮𑄃𑄧 = I am going home | sentence | grammar=CK-0512, CK-0527, CK-0530 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0108 | Nade ebosong no lunggoigoi | 𑄚𑄧𑄘𑄬 𑄆𑄝𑄮𑄥𑄮𑄋𑄴 𑄚𑄮 𑄣𑄪𑄋𑄳𑄉𑄰𑄉𑄰 = not arrived yet | sentence | grammar=CK-0531
+- CK-0109 | Ode hom ai tore jekke lunggimboi | 𑄃𑄮𑄘𑄬 𑄦𑄮𑄟𑄴 𑄃𑄭 𑄖𑄮𑄢𑄬 𑄎𑄬𑄇𑄳𑄇𑄬 𑄣𑄪𑄋𑄳𑄉𑄨𑄟𑄳𑄝𑄰 = okay, I will tell you when I arrive | sentence | grammar=CK-0518, CK-0531 | script_doubt: English/loan word spelling
+- CK-0110 | Baat hemme ikku | 𑄝𑄖𑄴 𑄦𑄬𑄟𑄳𑄟𑄬 𑄄𑄇𑄳𑄇𑄪 = I will eat food now | phrase | grammar=CK-0536
+- CK-0111 | Tuiyo hebe nahi? | 𑄖𑄪𑄄𑄡𑄮 𑄦𑄬𑄝𑄬 𑄚𑄧𑄦𑄨𑅃 = will you eat too? | question | grammar=CK-0510, CK-0512, CK-0515
+- CK-0112 | Ouh, era agede boa ai na, hagei | 𑄃𑄯𑄦𑄴, 𑄆𑄢𑄧 𑄃𑄧𑄉𑄬𑄘𑄬 𑄝𑄮𑄃𑄧 𑄃𑄭 𑄚𑄧, 𑄦𑄧𑄉𑅆 = oh, there is meat there, come and eat it | sentence | grammar=CK-0525, CK-0527 | script_doubt: English/loan word spelling
+- CK-0113 | Sep pele dibe | 𑄥𑄬𑄛𑄴 𑄛𑄬𑄣𑄬 𑄘𑄨𑄝𑄬 = you will spit it out | phrase | grammar=CK-0512
+- CK-0114 | Por oi gelo | 𑄛𑄮𑄢𑄴 𑄃𑄰 𑄉𑄬𑄣𑄮 = morning has come | phrase | grammar=CK-0512
+- CK-0115 | Tui ikke hi goror | 𑄖𑄪𑄄 𑄄𑄇𑄳𑄇𑄬 𑄦𑄨 𑄉𑄮𑄢𑄮𑄢𑄴 = what are you doing now | sentence | grammar=CK-0512, CK-0523, CK-0536 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0116 | Mui baat no hang | 𑄟𑄪𑄄 𑄝𑄖𑄴 𑄚𑄮 𑄦𑄧𑄋𑄴 = I have not eaten food | sentence | grammar=CK-0512, CK-0513 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0117 | baat heyocche nahi | 𑄝𑄖𑄴 𑄦𑄬𑄡𑄮𑄌𑄳𑄍𑄬 𑄚𑄧𑄦𑄨 = did you eat food? | phrase | grammar=CK-0510, CK-0514, CK-0535
+- CK-0118 | Ikku hedong? | 𑄄𑄇𑄳𑄇𑄪 𑄦𑄬𑄘𑄮𑄋𑄴𑅃 = Shall we eat now | question | grammar=CK-0512, CK-0536
+- CK-0119 | Muiyo no hang ebosong | 𑄟𑄪𑄄𑄡𑄮 𑄚𑄮 𑄦𑄧𑄋𑄴 𑄆𑄝𑄮𑄥𑄮𑄋𑄴 = I also have not eaten till now | sentence | grammar=CK-0512, CK-0513
+- CK-0120 | Tui bekkani hobor pass. Bana manibar no taccche. | 𑄖𑄪𑄄 𑄝𑄬𑄇𑄳𑄇𑄧𑄚𑄨 𑄦𑄮𑄝𑄮𑄢𑄴 𑄛𑄧𑄥𑄳𑄥𑄴. 𑄝𑄧𑄚𑄧 𑄟𑄧𑄚𑄨𑄝𑄧𑄢𑄴 𑄚𑄮 𑄖𑄧𑄌𑄳𑄌𑄳𑄍𑄬. = You know everything | sentence | grammar=CK-0512, CK-0533 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0121 | Chakma indi hoa | 𑄍𑄧𑄇𑄳𑄟𑄧 𑄄𑄚𑄳𑄘𑄨 𑄦𑄮𑄃𑄧 = say it in Chakma | phrase | grammar=CK-0517
+- CK-0122 | Tui sigedey more | 𑄖𑄪𑄄 𑄥𑄨𑄉𑄬𑄘𑄬𑄡𑄴 𑄟𑄮𑄢𑄬 = you teach me | sentence | grammar=CK-0512, CK-0538 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0123 | Sige dim, tui pijoor gor | 𑄥𑄨𑄉𑄬 𑄘𑄨𑄟𑄴, 𑄖𑄪𑄄 𑄛𑄨𑄎𑄮𑄢𑄴 𑄉𑄮𑄢𑄴 = I will teach, you ask | sentence | grammar=CK-0512, CK-0538 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0124 | Manile male he oi jebogodey, bana satyagyan bare ebodey | 𑄟𑄧𑄚𑄨𑄣𑄬 𑄟𑄧𑄣𑄬 𑄦𑄬 𑄃𑄰 𑄎𑄬𑄝𑄮𑄉𑄮𑄘𑄬𑄡𑄴, 𑄝𑄧𑄚𑄧 𑄥𑄧𑄖𑄳𑄡𑄧𑄉𑄳𑄡𑄧𑄚𑄴 𑄝𑄧𑄢𑄬 𑄆𑄝𑄮𑄘𑄬𑄡𑄴 = If you admit it, what will happen, just the truth will come out | sentence | grammar=CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0125 | Odey pijor goolle te na sigedong | 𑄃𑄮𑄘𑄬𑄡𑄴 𑄛𑄨𑄎𑄮𑄢𑄴 𑄉𑄮𑄣𑄳𑄣𑄬 𑄖𑄬 𑄚𑄧 𑄥𑄨𑄉𑄬𑄘𑄮𑄋𑄴 = Okay, only if you ask do I teach | sentence | grammar=CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0126 | Tui jealous uyocche oa. Mui hobor pang. | 𑄖𑄪𑄄 𑄎𑄬𑄃𑄧𑄣𑄯𑄥𑄴 𑄅𑄡𑄮𑄌𑄳𑄍𑄬 𑄃𑄮𑄃𑄧. 𑄟𑄪𑄄 𑄦𑄮𑄝𑄮𑄢𑄴 𑄛𑄧𑄋𑄴. = You have become jealous. I know. | sentence | grammar=CK-0512, CK-0533 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0127 | Mui honodi no jangor going doa, toa loge agong mui | 𑄟𑄪𑄄 𑄦𑄮𑄚𑄮𑄘𑄨 𑄚𑄮 𑄎𑄧𑄋𑄮𑄢𑄴 𑄉𑄰𑄋𑄴 𑄘𑄮𑄃𑄧, 𑄖𑄮𑄃𑄧 𑄣𑄮𑄉𑄬 𑄃𑄧𑄉𑄮𑄋𑄴 𑄟𑄪𑄄 = I am not going anywhere, I am with you | sentence | grammar=CK-0512, CK-0525, CK-0527 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0128 | Mor gum ejer Anira | 𑄟𑄮𑄢𑄴 𑄉𑄪𑄟𑄴 𑄆𑄎𑄬𑄢𑄴 𑄃𑄧𑄚𑄨𑄢𑄧 = I am feeling sleepy, Anira | sentence | grammar=CK-0512
+- CK-0129 | Ekka gum ja | 𑄆𑄇𑄳𑄇𑄧 𑄉𑄪𑄟𑄴 𑄎𑄧 = sleep a little | phrase | grammar=CK-0512
+- CK-0130 | Odey gum jem | 𑄃𑄮𑄘𑄬𑄡𑄴 𑄉𑄪𑄟𑄴 𑄎𑄬𑄟𑄴 = okay, I will go sleep | phrase | grammar=CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0131 | Mui hokke gum jem? | 𑄟𑄪𑄄 𑄦𑄮𑄇𑄳𑄇𑄬 𑄉𑄪𑄟𑄴 𑄎𑄬𑄟𑄴𑅃 = when will I go to sleep | question | grammar=CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0132 | Tae hokke gum jebo | 𑄖𑄧𑄆 𑄦𑄮𑄇𑄳𑄇𑄬 𑄉𑄪𑄟𑄴 𑄎𑄬𑄝𑄮 = when will he/she go to sleep | sentence | grammar=CK-0512
+- CK-0133 | Ami hokke/hokkenay gum jebong | 𑄃𑄧𑄟𑄨 hokke/hokkenay 𑄉𑄪𑄟𑄴 𑄎𑄬𑄝𑄮𑄋𑄴 = when will we go to sleep | sentence | grammar=CK-0512 | script_doubt: slash variant in Roman form; ui/ey/ay ending spelling doubt; Latin letters remain in script
+- CK-0134 | Tumi hokke/hokkenay gum jeba? | 𑄖𑄪𑄟𑄨 hokke/hokkenay 𑄉𑄪𑄟𑄴 𑄎𑄬𑄝𑄧𑅃 = when will you all go to sleep | question | grammar=CK-0512 | script_doubt: slash variant in Roman form; ui/ey/ay ending spelling doubt; Latin letters remain in script
+- CK-0135 | Tarai hokke/hokkenay gum jebak | 𑄖𑄧𑄢𑄭 hokke/hokkenay 𑄉𑄪𑄟𑄴 𑄎𑄬𑄝𑄧𑄇𑄴 = when will they go to sleep | sentence | grammar=CK-0512 | script_doubt: slash variant in Roman form; ui/ey/ay ending spelling doubt; Latin letters remain in script
+- CK-0136 | Mui ikku/ikkunu gum jangor | 𑄟𑄪𑄄 ikku/ikkunu 𑄉𑄪𑄟𑄴 𑄎𑄧𑄋𑄮𑄢𑄴 = I am going to sleep now | sentence | grammar=CK-0512, CK-0536 | script_doubt: slash variant in Roman form; ui/ey/ay ending spelling doubt; Latin letters remain in script
+- CK-0137 | Tui gum jor | 𑄖𑄪𑄄 𑄉𑄪𑄟𑄴 𑄎𑄮𑄢𑄴 = you are going to sleep | sentence | grammar=CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0138 | Tae ikku gum jar | 𑄖𑄧𑄆 𑄄𑄇𑄳𑄇𑄪 𑄉𑄪𑄟𑄴 𑄎𑄧𑄢𑄴 = he/she is going to sleep now | sentence | grammar=CK-0512, CK-0536
+- CK-0139 | Ami ikku gum jer | 𑄃𑄧𑄟𑄨 𑄄𑄇𑄳𑄇𑄪 𑄉𑄪𑄟𑄴 𑄎𑄬𑄢𑄴 = we are going to sleep now | sentence | grammar=CK-0512, CK-0536
+- CK-0140 | Tumi ikku/ikkunu gum jotte | 𑄖𑄪𑄟𑄨 ikku/ikkunu 𑄉𑄪𑄟𑄴 𑄎𑄮𑄖𑄳𑄖𑄬 = you all are going to sleep now | sentence | grammar=CK-0512, CK-0536 | script_doubt: slash variant in Roman form; Latin letters remain in script
+- CK-0141 | Tarai ikku gum jadon | 𑄖𑄧𑄢𑄭 𑄄𑄇𑄳𑄇𑄪 𑄉𑄪𑄟𑄴 𑄎𑄧𑄘𑄮𑄚𑄴 = they are going to sleep now | sentence | grammar=CK-0512, CK-0536
+- CK-0142 | Mui gum jeyong | 𑄟𑄪𑄄 𑄉𑄪𑄟𑄴 𑄎𑄬𑄡𑄮𑄋𑄴 = I went to sleep / I slept | sentence | grammar=CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0143 | Tae gum jeye/jeyegoi | 𑄖𑄧𑄆 𑄉𑄪𑄟𑄴 jeye/jeyegoi = he/she went to sleep | sentence | grammar=CK-0512, CK-0531 | script_doubt: slash variant in Roman form; Latin letters remain in script
+- CK-0144 | Ami gum jeye | 𑄃𑄧𑄟𑄨 𑄉𑄪𑄟𑄴 𑄎𑄬𑄡𑄬 = we went to sleep | sentence | grammar=CK-0512
+- CK-0145 | Tumi gum jeyogoi | 𑄖𑄪𑄟𑄨 𑄉𑄪𑄟𑄴 𑄎𑄬𑄡𑄮𑄉𑄰 = you all went to sleep | sentence | grammar=CK-0512, CK-0531
+- CK-0146 | Tarai gum jeyongoi | 𑄖𑄧𑄢𑄭 𑄉𑄪𑄟𑄴 𑄎𑄬𑄡𑄮𑄋𑄰 = they went to sleep | sentence | grammar=CK-0512, CK-0531
+- CK-0147 | Mui gum no jem | 𑄟𑄪𑄄 𑄉𑄪𑄟𑄴 𑄚𑄮 𑄎𑄬𑄟𑄴 = I will not go to sleep | sentence | grammar=CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0148 | Tui gum no jebedey | 𑄖𑄪𑄄 𑄉𑄪𑄟𑄴 𑄚𑄮 𑄎𑄬𑄝𑄬𑄘𑄬𑄡𑄴 = you will not go to sleep | sentence | grammar=CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0149 | Tae gum no jebo/jebodey | 𑄖𑄧𑄆 𑄉𑄪𑄟𑄴 𑄚𑄮 jebo/jebodey = he/she will not go to sleep | sentence | grammar=CK-0512 | script_doubt: slash variant in Roman form; ui/ey/ay ending spelling doubt; Latin letters remain in script
+- CK-0150 | Ami gum no jebong | 𑄃𑄧𑄟𑄨 𑄉𑄪𑄟𑄴 𑄚𑄮 𑄎𑄬𑄝𑄮𑄋𑄴 = we will not go to sleep | sentence | grammar=CK-0512
+- CK-0151 | Tumi gum no jebadey | 𑄖𑄪𑄟𑄨 𑄉𑄪𑄟𑄴 𑄚𑄮 𑄎𑄬𑄝𑄧𑄘𑄬𑄡𑄴 = you all will not go to sleep | sentence | grammar=CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0152 | Tarai gum no jebak | 𑄖𑄧𑄢𑄭 𑄉𑄪𑄟𑄴 𑄚𑄮 𑄎𑄬𑄝𑄧𑄇𑄴 = they will not go to sleep | sentence | grammar=CK-0512
+- CK-0153 | Mui gum jedung nahi? | 𑄟𑄪𑄄 𑄉𑄪𑄟𑄴 𑄎𑄬𑄘𑄪𑄋𑄴 𑄚𑄧𑄦𑄨𑅃 = shall I go to sleep? | question | grammar=CK-0510, CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0154 | Tui gum jede nahi? | 𑄖𑄪𑄄 𑄉𑄪𑄟𑄴 𑄎𑄬𑄘𑄬 𑄚𑄧𑄦𑄨𑅃 = will you go to sleep? | question | grammar=CK-0510, CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0155 | Tae gum jebodey nahi? | 𑄖𑄧𑄆 𑄉𑄪𑄟𑄴 𑄎𑄬𑄝𑄮𑄘𑄬𑄡𑄴 𑄚𑄧𑄦𑄨𑅃 = will he/she go to sleep? | question | grammar=CK-0510, CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0156 | Gum jedong nahi ami? | 𑄉𑄪𑄟𑄴 𑄎𑄬𑄘𑄮𑄋𑄴 𑄚𑄧𑄦𑄨 𑄃𑄧𑄟𑄨𑅃 = shall we go to sleep? | question | grammar=CK-0510, CK-0512
+- CK-0157 | Tae tumi gum jeda nahi? | 𑄖𑄧𑄆 𑄖𑄪𑄟𑄨 𑄉𑄪𑄟𑄴 𑄎𑄬𑄘𑄧 𑄚𑄧𑄦𑄨𑅃 = so, will you all go to sleep? | question | grammar=CK-0510, CK-0512
+- CK-0158 | Tae tarai gum jebak? | 𑄖𑄧𑄆 𑄖𑄧𑄢𑄭 𑄉𑄪𑄟𑄴 𑄎𑄬𑄝𑄧𑄇𑄴𑅃 = so, will they go to sleep? | question | grammar=CK-0512
+- CK-0159 | Gum ja | 𑄉𑄪𑄟𑄴 𑄎𑄧 = go to sleep | phrase | grammar=CK-0512
+- CK-0160 | Tumi gum joa | 𑄖𑄪𑄟𑄨 𑄉𑄪𑄟𑄴 𑄎𑄮𑄃𑄧 = you all go to sleep | sentence | grammar=CK-0512
+- CK-0161 | Gum no jesh | 𑄉𑄪𑄟𑄴 𑄚𑄮 𑄎𑄬𑄥𑄴 = do not go to sleep | phrase | grammar=CK-0512
+- CK-0162 | Gum no jebadey | 𑄉𑄪𑄟𑄴 𑄚𑄮 𑄎𑄬𑄝𑄧𑄘𑄬𑄡𑄴 = do not go to sleep | phrase | grammar=CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0163 | Tor gum ejer na no ejer | 𑄖𑄮𑄢𑄴 𑄉𑄪𑄟𑄴 𑄆𑄎𑄬𑄢𑄴 𑄚𑄧 𑄚𑄮 𑄆𑄎𑄬𑄢𑄴 = are you feeling sleepy or not | sentence | grammar=CK-0511
+- CK-0164 | Tar gum ejer | 𑄖𑄧𑄢𑄴 𑄉𑄪𑄟𑄴 𑄆𑄎𑄬𑄢𑄴 = he/she is feeling sleepy | phrase | grammar=CK-0512
+- CK-0165 | Amar gum ejer | 𑄃𑄧𑄟𑄧𑄢𑄴 𑄉𑄪𑄟𑄴 𑄆𑄎𑄬𑄢𑄴 = we are feeling sleepy | phrase | grammar=CK-0512
+- CK-0166 | Tomar gum ejer | 𑄖𑄮𑄟𑄧𑄢𑄴 𑄉𑄪𑄟𑄴 𑄆𑄎𑄬𑄢𑄴 = you all are feeling sleepy | phrase | grammar=CK-0512
+- CK-0167 | Tarar bekkunor gum ejer | 𑄖𑄧𑄢𑄧𑄢𑄴 𑄝𑄬𑄇𑄳𑄇𑄪𑄚𑄮𑄢𑄴 𑄉𑄪𑄟𑄴 𑄆𑄎𑄬𑄢𑄴 = they all are feeling sleepy | sentence | grammar=CK-0512
+- CK-0168 | Mui baat hangor | 𑄟𑄪𑄄 𑄝𑄖𑄴 𑄦𑄧𑄋𑄮𑄢𑄴 = I am eating food | sentence | grammar=CK-0512, CK-0513 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0169 | Tui baat hor | 𑄖𑄪𑄄 𑄝𑄖𑄴 𑄦𑄮𑄢𑄴 = you are eating food | sentence | grammar=CK-0512, CK-0513 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0170 | Tae baat har | 𑄖𑄧𑄆 𑄝𑄖𑄴 𑄦𑄧𑄢𑄴 = he/she is eating food | sentence | grammar=CK-0512, CK-0513
+- CK-0171 | Ami baat her | 𑄃𑄧𑄟𑄨 𑄝𑄖𑄴 𑄦𑄬𑄢𑄴 = we are eating food | sentence | grammar=CK-0512, CK-0513
+- CK-0172 | Tumi baat hotte | 𑄖𑄪𑄟𑄨 𑄝𑄖𑄴 𑄦𑄮𑄖𑄳𑄖𑄬 = you all are eating food | sentence | grammar=CK-0512, CK-0513
+- CK-0173 | Tarai baat hadon | 𑄖𑄧𑄢𑄭 𑄝𑄖𑄴 𑄦𑄧𑄘𑄮𑄚𑄴 = they are eating food | sentence | grammar=CK-0512, CK-0513
+- CK-0174 | Mui baat he poreyong | 𑄟𑄪𑄄 𑄝𑄖𑄴 𑄦𑄬 𑄛𑄮𑄢𑄬𑄡𑄮𑄋𑄴 = I have eaten food / I finished eating | sentence | grammar=CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0175 | Tui baat he poreyocch | 𑄖𑄪𑄄 𑄝𑄖𑄴 𑄦𑄬 𑄛𑄮𑄢𑄬𑄡𑄮𑄌𑄳𑄍𑄴 = you have eaten food | sentence | grammar=CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0176 | Tae baat he poreye | 𑄖𑄧𑄆 𑄝𑄖𑄴 𑄦𑄬 𑄛𑄮𑄢𑄬𑄡𑄬 = he/she has eaten food | sentence | grammar=CK-0512
+- CK-0177 | Ami baat he poreye | 𑄃𑄧𑄟𑄨 𑄝𑄖𑄴 𑄦𑄬 𑄛𑄮𑄢𑄬𑄡𑄬 = we have eaten food | sentence | grammar=CK-0512
+- CK-0178 | Tumi baat he poreye | 𑄖𑄪𑄟𑄨 𑄝𑄖𑄴 𑄦𑄬 𑄛𑄮𑄢𑄬𑄡𑄬 = you all have eaten food | sentence | grammar=CK-0512
+- CK-0179 | Tarai baat he poreyond | 𑄖𑄧𑄢𑄭 𑄝𑄖𑄴 𑄦𑄬 𑄛𑄮𑄢𑄬𑄡𑄮𑄚𑄳𑄘𑄴 = they have eaten food | sentence | grammar=CK-0512
+- CK-0180 | Mui baat hem | 𑄟𑄪𑄄 𑄝𑄖𑄴 𑄦𑄬𑄟𑄴 = I will eat rice | sentence | grammar=CK-0512, CK-0515 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0181 | Tui baat hebe | 𑄖𑄪𑄄 𑄝𑄖𑄴 𑄦𑄬𑄝𑄬 = you will eat rice | sentence | grammar=CK-0512, CK-0515 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0182 | Tae baat hebo | 𑄖𑄧𑄆 𑄝𑄖𑄴 𑄦𑄬𑄝𑄮 = he/she will eat rice | sentence | grammar=CK-0512, CK-0515
+- CK-0183 | Ami baat hebong | 𑄃𑄧𑄟𑄨 𑄝𑄖𑄴 𑄦𑄬𑄝𑄮𑄋𑄴 = we will eat rice | sentence | grammar=CK-0512, CK-0515
+- CK-0184 | Tumi baat heba | 𑄖𑄪𑄟𑄨 𑄝𑄖𑄴 𑄦𑄬𑄝𑄧 = you all will eat rice | sentence | grammar=CK-0512, CK-0515
+- CK-0185 | Tarai baat hebak | 𑄖𑄧𑄢𑄭 𑄝𑄖𑄴 𑄦𑄬𑄝𑄧𑄇𑄴 = they will eat rice | sentence | grammar=CK-0512, CK-0515
+- CK-0186 | Mui baat no hem | 𑄟𑄪𑄄 𑄝𑄖𑄴 𑄚𑄮 𑄦𑄬𑄟𑄴 = I will not eat rice | sentence | grammar=CK-0512, CK-0515 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0187 | Tui baat no hebedey | 𑄖𑄪𑄄 𑄝𑄖𑄴 𑄚𑄮 𑄦𑄬𑄝𑄬𑄘𑄬𑄡𑄴 = you will not eat rice | sentence | grammar=CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0188 | Tae baat no hebodey | 𑄖𑄧𑄆 𑄝𑄖𑄴 𑄚𑄮 𑄦𑄬𑄝𑄮𑄘𑄬𑄡𑄴 = he/she will not eat rice | sentence | grammar=CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0189 | Ami baat no hebong | 𑄃𑄧𑄟𑄨 𑄝𑄖𑄴 𑄚𑄮 𑄦𑄬𑄝𑄮𑄋𑄴 = we will not eat rice | sentence | grammar=CK-0512, CK-0515
+- CK-0190 | Tumi baat no hebadey | 𑄖𑄪𑄟𑄨 𑄝𑄖𑄴 𑄚𑄮 𑄦𑄬𑄝𑄧𑄘𑄬𑄡𑄴 = you all, do not eat rice | sentence | grammar=CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0191 | Tarai baat no hebak | 𑄖𑄧𑄢𑄭 𑄝𑄖𑄴 𑄚𑄮 𑄦𑄬𑄝𑄧𑄇𑄴 = they will not eat rice | sentence | grammar=CK-0512, CK-0515
+- CK-0192 | Mui baat hedung nahi? | 𑄟𑄪𑄄 𑄝𑄖𑄴 𑄦𑄬𑄘𑄪𑄋𑄴 𑄚𑄧𑄦𑄨𑅃 = shall I eat rice? | question | grammar=CK-0510, CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0193 | Baat hede? | 𑄝𑄖𑄴 𑄦𑄬𑄘𑄬𑅃 = will you eat food? | question | grammar=CK-0512
+- CK-0194 | Tae baat hedo? | 𑄖𑄧𑄆 𑄝𑄖𑄴 𑄦𑄬𑄘𑄮𑅃 = will he/she eat food? | question | grammar=CK-0512
+- CK-0195 | Bol poccegoi | 𑄝𑄮𑄣𑄴 𑄛𑄮𑄌𑄳𑄌𑄬𑄉𑄰 = strength is finished, I am tired out | phrase | grammar=CK-0531
+- CK-0196 | hos | 𑄦𑄮𑄥𑄴 = you say | word | grammar=CK-0512
+- CK-0197 | iridong | 𑄄𑄢𑄨𑄘𑄮𑄋𑄴 = I leave it | word | grammar=CK-0512
+- CK-0198 | He | 𑄦𑄬 = what | word | grammar=CK-0512
+- CK-0199 | Doa bana | 𑄘𑄮𑄃𑄧 𑄝𑄧𑄚𑄧 = only just | phrase | grammar=CK-0527
+- CK-0200 | Rag uyoch | 𑄢𑄧𑄉𑄴 𑄅𑄡𑄮𑄍𑄴 = became angry / anger happened | phrase | grammar=CK-0512
+- CK-0201 | mogodhamo | 𑄟𑄮𑄉𑄮𑄙𑄧𑄟𑄮 = dead guy | word | grammar=CK-0512
+- CK-0202 | mogodhamui | 𑄟𑄮𑄉𑄮𑄙𑄧𑄟𑄪𑄄 = you dead girl | word | grammar=CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0203 | Ikku noi | 𑄄𑄇𑄳𑄇𑄪 𑄚𑄰 = not now | phrase | grammar=CK-0536, CK-0539
+- CK-0204 | Olor guri tak | 𑄃𑄮𑄣𑄮𑄢𑄴 𑄉𑄪𑄢𑄨 𑄖𑄧𑄇𑄴 = stay quiet | phrase | grammar=CK-0512
+- CK-0205 | Olor | 𑄃𑄮𑄣𑄮𑄢𑄴 = silent, keep quiet | word | grammar=CK-0512
+- CK-0206 | Guri tak | 𑄉𑄪𑄢𑄨 𑄖𑄧𑄇𑄴 = maintain, stay | phrase | grammar=CK-0512
+- CK-0207 | Hakkon taak | 𑄦𑄧𑄇𑄳𑄇𑄮𑄚𑄴 𑄖𑄇𑄴 = please wait, also wait for sometime | phrase | grammar=CK-0512
+- CK-0208 | Lare lare | 𑄣𑄧𑄢𑄬 𑄣𑄧𑄢𑄬 = slowly | phrase | grammar=CK-0512
+- CK-0209 | Mui tore kiss gurim | 𑄟𑄪𑄄 𑄖𑄮𑄢𑄬 𑄇𑄨𑄥𑄳𑄥𑄴 𑄉𑄪𑄢𑄨𑄟𑄴 = I will kiss you | sentence | grammar=CK-0512, CK-0524 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0210 | Mui tore idu udu durim | 𑄟𑄪𑄄 𑄖𑄮𑄢𑄬 𑄄𑄘𑄪 𑄅𑄘𑄪 𑄘𑄪𑄢𑄨𑄟𑄴 = I will touch you here and there | sentence | grammar=CK-0512, CK-0536 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0211 | Hindu | 𑄦𑄨𑄚𑄳𑄘𑄪 = but | word | grammar=CK-0512
+- CK-0212 | Ole male hos | 𑄃𑄮𑄣𑄬 𑄟𑄧𑄣𑄬 𑄦𑄮𑄥𑄴 = if done, tell me | phrase | grammar=CK-0512
+- CK-0213 | Ikku hoisa | 𑄄𑄇𑄳𑄇𑄪 𑄦𑄰𑄥𑄧 = just said now | phrase | grammar=CK-0536
+- CK-0214 | Gum jaogoi olor guri | 𑄉𑄪𑄟𑄴 𑄎𑄧𑄃𑄮𑄉𑄰 𑄃𑄮𑄣𑄮𑄢𑄴 𑄉𑄪𑄢𑄨 = go to sleep quietly | sentence | grammar=CK-0531
+- CK-0215 | Pijor gor aro | 𑄛𑄨𑄎𑄮𑄢𑄴 𑄉𑄮𑄢𑄴 𑄃𑄧𑄢𑄮 = ask more | phrase | grammar=CK-0512
+- CK-0216 | Rag no tulish | 𑄢𑄧𑄉𑄴 𑄚𑄮 𑄖𑄪𑄣𑄨𑄥𑄴 = do not get angry | phrase | grammar=CK-0512
+- CK-0217 | Ikku mui ham gorongotte | 𑄄𑄇𑄳𑄇𑄪 𑄟𑄪𑄄 𑄦𑄧𑄟𑄴 𑄉𑄮𑄢𑄮𑄋𑄮𑄖𑄳𑄖𑄬 = I am working now | sentence | grammar=CK-0512, CK-0536 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0218 | Tui ikku ham goror | 𑄖𑄪𑄄 𑄄𑄇𑄳𑄇𑄪 𑄦𑄧𑄟𑄴 𑄉𑄮𑄢𑄮𑄢𑄴 = you are working now | sentence | grammar=CK-0512, CK-0523, CK-0536 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0219 | Tae ikku ham gorer | 𑄖𑄧𑄆 𑄄𑄇𑄳𑄇𑄪 𑄦𑄧𑄟𑄴 𑄉𑄮𑄢𑄬𑄢𑄴 = he/she is working now | sentence | grammar=CK-0512, CK-0523, CK-0536
+- CK-0220 | Ami ikku ham gurir | 𑄃𑄧𑄟𑄨 𑄄𑄇𑄳𑄇𑄪 𑄦𑄧𑄟𑄴 𑄉𑄪𑄢𑄨𑄢𑄴 = we are working now | sentence | grammar=CK-0512, CK-0536
+- CK-0221 | Tumi ikku ham gorotte | 𑄖𑄪𑄟𑄨 𑄄𑄇𑄳𑄇𑄪 𑄦𑄧𑄟𑄴 𑄉𑄮𑄢𑄮𑄖𑄳𑄖𑄬 = you all are working now | sentence | grammar=CK-0512, CK-0523, CK-0536
+- CK-0222 | Tarai ikku ham gorodon | 𑄖𑄧𑄢𑄭 𑄄𑄇𑄳𑄇𑄪 𑄦𑄧𑄟𑄴 𑄉𑄮𑄢𑄮𑄘𑄮𑄚𑄴 = they are working now | sentence | grammar=CK-0512, CK-0536
+- CK-0223 | Mui ham gocchongey | 𑄟𑄪𑄄 𑄦𑄧𑄟𑄴 𑄉𑄮𑄌𑄳𑄍𑄮𑄋𑄬𑄡𑄴 = I worked | sentence | grammar=CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0224 | Tui ham gocchocche | 𑄖𑄪𑄄 𑄦𑄧𑄟𑄴 𑄉𑄮𑄌𑄳𑄍𑄮𑄌𑄳𑄍𑄬 = you worked | sentence | grammar=CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0225 | Tae ham gocche | 𑄖𑄧𑄆 𑄦𑄧𑄟𑄴 𑄉𑄮𑄌𑄳𑄍𑄬 = he/she worked | sentence | grammar=CK-0512
+- CK-0226 | Ami ham gocche | 𑄃𑄧𑄟𑄨 𑄦𑄧𑄟𑄴 𑄉𑄮𑄌𑄳𑄍𑄬 = we worked | sentence | grammar=CK-0512
+- CK-0227 | Tumi ham goccho | 𑄖𑄪𑄟𑄨 𑄦𑄧𑄟𑄴 𑄉𑄮𑄌𑄳𑄍𑄮 = you all worked | sentence | grammar=CK-0512
+- CK-0228 | Tarai ham gocchond | 𑄖𑄧𑄢𑄭 𑄦𑄧𑄟𑄴 𑄉𑄮𑄌𑄳𑄍𑄮𑄚𑄳𑄘𑄴 = they worked | sentence | grammar=CK-0512
+- CK-0229 | Mui ham gurim | 𑄟𑄪𑄄 𑄦𑄧𑄟𑄴 𑄉𑄪𑄢𑄨𑄟𑄴 = I will work | sentence | grammar=CK-0512, CK-0524 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0230 | Tui ham guribe | 𑄖𑄪𑄄 𑄦𑄧𑄟𑄴 𑄉𑄪𑄢𑄨𑄝𑄬 = you will work | sentence | grammar=CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0231 | Tae ham guribo | 𑄖𑄧𑄆 𑄦𑄧𑄟𑄴 𑄉𑄪𑄢𑄨𑄝𑄮 = he/she will work | sentence | grammar=CK-0512
+- CK-0232 | Ami ham guribong | 𑄃𑄧𑄟𑄨 𑄦𑄧𑄟𑄴 𑄉𑄪𑄢𑄨𑄝𑄮𑄋𑄴 = we will work | sentence | grammar=CK-0512
+- CK-0233 | Tumi ham guriba | 𑄖𑄪𑄟𑄨 𑄦𑄧𑄟𑄴 𑄉𑄪𑄢𑄨𑄝𑄧 = you all will work | sentence | grammar=CK-0512
+- CK-0234 | Tarai ham guribak | 𑄖𑄧𑄢𑄭 𑄦𑄧𑄟𑄴 𑄉𑄪𑄢𑄨𑄝𑄧𑄇𑄴 = they will work | sentence | grammar=CK-0512
+- CK-0235 | Mui ham no gurim | 𑄟𑄪𑄄 𑄦𑄧𑄟𑄴 𑄚𑄮 𑄉𑄪𑄢𑄨𑄟𑄴 = I will not work | sentence | grammar=CK-0512, CK-0524 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0236 | Tui ham no guribedey | 𑄖𑄪𑄄 𑄦𑄧𑄟𑄴 𑄚𑄮 𑄉𑄪𑄢𑄨𑄝𑄬𑄘𑄬𑄡𑄴 = you will not work | sentence | grammar=CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0237 | Tae ham no guribodey | 𑄖𑄧𑄆 𑄦𑄧𑄟𑄴 𑄚𑄮 𑄉𑄪𑄢𑄨𑄝𑄮𑄘𑄬𑄡𑄴 = he/she will not work | sentence | grammar=CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0238 | Ami ham no guribong | 𑄃𑄧𑄟𑄨 𑄦𑄧𑄟𑄴 𑄚𑄮 𑄉𑄪𑄢𑄨𑄝𑄮𑄋𑄴 = we will not work | sentence | grammar=CK-0512
+- CK-0239 | Tumi ham no guribadey | 𑄖𑄪𑄟𑄨 𑄦𑄧𑄟𑄴 𑄚𑄮 𑄉𑄪𑄢𑄨𑄝𑄧𑄘𑄬𑄡𑄴 = you all, do not work | sentence | grammar=CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0240 | Tarai ham no guribak | 𑄖𑄧𑄢𑄭 𑄦𑄧𑄟𑄴 𑄚𑄮 𑄉𑄪𑄢𑄨𑄝𑄧𑄇𑄴 = they will not work | sentence | grammar=CK-0512
+- CK-0241 | Mui ham guridung nahi? | 𑄟𑄪𑄄 𑄦𑄧𑄟𑄴 𑄉𑄪𑄢𑄨𑄘𑄪𑄋𑄴 𑄚𑄧𑄦𑄨𑅃 = shall I work? | question | grammar=CK-0510, CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0242 | Tui ham guride nahi? | 𑄖𑄪𑄄 𑄦𑄧𑄟𑄴 𑄉𑄪𑄢𑄨𑄘𑄬 𑄚𑄧𑄦𑄨𑅃 = will you work? | question | grammar=CK-0510, CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0243 | Tae ham gurido nahi? | 𑄖𑄧𑄆 𑄦𑄧𑄟𑄴 𑄉𑄪𑄢𑄨𑄘𑄮 𑄚𑄧𑄦𑄨𑅃 = will he/she work? | question | grammar=CK-0510, CK-0512
+- CK-0244 | Ami ham guridong nahi? | 𑄃𑄧𑄟𑄨 𑄦𑄧𑄟𑄴 𑄉𑄪𑄢𑄨𑄘𑄮𑄋𑄴 𑄚𑄧𑄦𑄨𑅃 = shall we work? | question | grammar=CK-0510, CK-0512
+- CK-0245 | Tumi ham gurida nahi? | 𑄖𑄪𑄟𑄨 𑄦𑄧𑄟𑄴 𑄉𑄪𑄢𑄨𑄘𑄧 𑄚𑄧𑄦𑄨𑅃 = will you all work? | question | grammar=CK-0510, CK-0512
+- CK-0246 | Tarai ham guribak nahi? | 𑄖𑄧𑄢𑄭 𑄦𑄧𑄟𑄴 𑄉𑄪𑄢𑄨𑄝𑄧𑄇𑄴 𑄚𑄧𑄦𑄨𑅃 = will they work? | question | grammar=CK-0510, CK-0512
+- CK-0247 | Ham gor | 𑄦𑄧𑄟𑄴 𑄉𑄮𑄢𑄴 = work / do the work | phrase | grammar=CK-0512
+- CK-0248 | Tumi ham goroa | 𑄖𑄪𑄟𑄨 𑄦𑄧𑄟𑄴 𑄉𑄮𑄢𑄮𑄃𑄧 = you all, work | sentence | grammar=CK-0512
+- CK-0249 | Ham no guris | 𑄦𑄧𑄟𑄴 𑄚𑄮 𑄉𑄪𑄢𑄨𑄥𑄴 = do not work | phrase | grammar=CK-0524
+- CK-0250 | Mui ikku video bananggor | 𑄟𑄪𑄄 𑄄𑄇𑄳𑄇𑄪 𑅇𑄨𑄘𑄬𑄃𑄮 𑄝𑄧𑄚𑄧𑄋𑄳𑄉𑄮𑄢𑄴 = I am making a video now | sentence | grammar=CK-0512, CK-0536 | script_doubt: English/loan word spelling; ui/ey/ay ending spelling doubt
+- CK-0251 | Tui ikku video banor | 𑄖𑄪𑄄 𑄄𑄇𑄳𑄇𑄪 𑅇𑄨𑄘𑄬𑄃𑄮 𑄝𑄧𑄚𑄮𑄢𑄴 = you are making a video now | sentence | grammar=CK-0512, CK-0536 | script_doubt: English/loan word spelling; ui/ey/ay ending spelling doubt
+- CK-0252 | Tae ikku video banar | 𑄖𑄧𑄆 𑄄𑄇𑄳𑄇𑄪 𑅇𑄨𑄘𑄬𑄃𑄮 𑄝𑄧𑄚𑄧𑄢𑄴 = he/she is making a video now | sentence | grammar=CK-0512, CK-0536 | script_doubt: English/loan word spelling
+- CK-0253 | Ami ikku video baner | 𑄃𑄧𑄟𑄨 𑄄𑄇𑄳𑄇𑄪 𑅇𑄨𑄘𑄬𑄃𑄮 𑄝𑄧𑄚𑄬𑄢𑄴 = we are making a video now | sentence | grammar=CK-0512, CK-0536 | script_doubt: English/loan word spelling
+- CK-0254 | Tumi ikku video banotte | 𑄖𑄪𑄟𑄨 𑄄𑄇𑄳𑄇𑄪 𑅇𑄨𑄘𑄬𑄃𑄮 𑄝𑄧𑄚𑄮𑄖𑄳𑄖𑄬 = you all are making a video now | sentence | grammar=CK-0512, CK-0536 | script_doubt: English/loan word spelling
+- CK-0255 | Tarai ikku video banodon | 𑄖𑄧𑄢𑄭 𑄄𑄇𑄳𑄇𑄪 𑅇𑄨𑄘𑄬𑄃𑄮 𑄝𑄧𑄚𑄮𑄘𑄮𑄚𑄴 = they are making a video now | sentence | grammar=CK-0512, CK-0536 | script_doubt: English/loan word spelling
+- CK-0256 | Mui video baneyong | 𑄟𑄪𑄄 𑅇𑄨𑄘𑄬𑄃𑄮 𑄝𑄧𑄚𑄬𑄡𑄮𑄋𑄴 = I made a video | sentence | grammar=CK-0512 | script_doubt: English/loan word spelling; ui/ey/ay ending spelling doubt
+- CK-0257 | Tui video baneyocche | 𑄖𑄪𑄄 𑅇𑄨𑄘𑄬𑄃𑄮 𑄝𑄧𑄚𑄬𑄡𑄮𑄌𑄳𑄍𑄬 = you made a video | sentence | grammar=CK-0512 | script_doubt: English/loan word spelling; ui/ey/ay ending spelling doubt
+- CK-0258 | Tae video baneye | 𑄖𑄧𑄆 𑅇𑄨𑄘𑄬𑄃𑄮 𑄝𑄧𑄚𑄬𑄡𑄬 = he/she made a video | sentence | grammar=CK-0512 | script_doubt: English/loan word spelling
+- CK-0259 | Ami video baneye | 𑄃𑄧𑄟𑄨 𑅇𑄨𑄘𑄬𑄃𑄮 𑄝𑄧𑄚𑄬𑄡𑄬 = we made a video | sentence | grammar=CK-0512 | script_doubt: English/loan word spelling
+- CK-0260 | Tumi video baneyo | 𑄖𑄪𑄟𑄨 𑅇𑄨𑄘𑄬𑄃𑄮 𑄝𑄧𑄚𑄬𑄡𑄮 = you all made a video | sentence | grammar=CK-0512 | script_doubt: English/loan word spelling
+- CK-0261 | Tarai video baneyond | 𑄖𑄧𑄢𑄭 𑅇𑄨𑄘𑄬𑄃𑄮 𑄝𑄧𑄚𑄬𑄡𑄮𑄚𑄳𑄘𑄴 = they made a video | sentence | grammar=CK-0512 | script_doubt: English/loan word spelling
+- CK-0262 | Mui video banem | 𑄟𑄪𑄄 𑅇𑄨𑄘𑄬𑄃𑄮 𑄝𑄧𑄚𑄬𑄟𑄴 = I will make a video | sentence | grammar=CK-0512 | script_doubt: English/loan word spelling; ui/ey/ay ending spelling doubt
+- CK-0263 | Tui video banebe | 𑄖𑄪𑄄 𑅇𑄨𑄘𑄬𑄃𑄮 𑄝𑄧𑄚𑄬𑄝𑄬 = you will make a video | sentence | grammar=CK-0512 | script_doubt: English/loan word spelling; ui/ey/ay ending spelling doubt
+- CK-0264 | Tae video banebo | 𑄖𑄧𑄆 𑅇𑄨𑄘𑄬𑄃𑄮 𑄝𑄧𑄚𑄬𑄝𑄮 = he/she will make a video | sentence | grammar=CK-0512 | script_doubt: English/loan word spelling
+- CK-0265 | Ami video banebong | 𑄃𑄧𑄟𑄨 𑅇𑄨𑄘𑄬𑄃𑄮 𑄝𑄧𑄚𑄬𑄝𑄮𑄋𑄴 = we will make a video | sentence | grammar=CK-0512 | script_doubt: English/loan word spelling
+- CK-0266 | Tumi video baneda | 𑄖𑄪𑄟𑄨 𑅇𑄨𑄘𑄬𑄃𑄮 𑄝𑄧𑄚𑄬𑄘𑄧 = you all will make a video | sentence | grammar=CK-0512 | script_doubt: English/loan word spelling
+- CK-0267 | Tarai video banebak | 𑄖𑄧𑄢𑄭 𑅇𑄨𑄘𑄬𑄃𑄮 𑄝𑄧𑄚𑄬𑄝𑄧𑄇𑄴 = they will make a video | sentence | grammar=CK-0512 | script_doubt: English/loan word spelling
+- CK-0268 | Mui video no banem | 𑄟𑄪𑄄 𑅇𑄨𑄘𑄬𑄃𑄮 𑄚𑄮 𑄝𑄧𑄚𑄬𑄟𑄴 = I will not make a video | sentence | grammar=CK-0512 | script_doubt: English/loan word spelling; ui/ey/ay ending spelling doubt
+- CK-0269 | Tui video no banebedey | 𑄖𑄪𑄄 𑅇𑄨𑄘𑄬𑄃𑄮 𑄚𑄮 𑄝𑄧𑄚𑄬𑄝𑄬𑄘𑄬𑄡𑄴 = you will not make a video | sentence | grammar=CK-0512 | script_doubt: English/loan word spelling; ui/ey/ay ending spelling doubt
+- CK-0270 | Tae video no banebodey | 𑄖𑄧𑄆 𑅇𑄨𑄘𑄬𑄃𑄮 𑄚𑄮 𑄝𑄧𑄚𑄬𑄝𑄮𑄘𑄬𑄡𑄴 = he/she will not make a video | sentence | grammar=CK-0512 | script_doubt: English/loan word spelling; ui/ey/ay ending spelling doubt
+- CK-0271 | Ami video no banebong | 𑄃𑄧𑄟𑄨 𑅇𑄨𑄘𑄬𑄃𑄮 𑄚𑄮 𑄝𑄧𑄚𑄬𑄝𑄮𑄋𑄴 = we will not make a video | sentence | grammar=CK-0512 | script_doubt: English/loan word spelling
+- CK-0272 | Tumi video no banebadey | 𑄖𑄪𑄟𑄨 𑅇𑄨𑄘𑄬𑄃𑄮 𑄚𑄮 𑄝𑄧𑄚𑄬𑄝𑄧𑄘𑄬𑄡𑄴 = you all, do not make a video | sentence | grammar=CK-0512 | script_doubt: English/loan word spelling; ui/ey/ay ending spelling doubt
+- CK-0273 | Tarai video no banebak | 𑄖𑄧𑄢𑄭 𑅇𑄨𑄘𑄬𑄃𑄮 𑄚𑄮 𑄝𑄧𑄚𑄬𑄝𑄧𑄇𑄴 = they will not make a video | sentence | grammar=CK-0512 | script_doubt: English/loan word spelling
+- CK-0274 | Mui video banedung nahi? | 𑄟𑄪𑄄 𑅇𑄨𑄘𑄬𑄃𑄮 𑄝𑄧𑄚𑄬𑄘𑄪𑄋𑄴 𑄚𑄧𑄦𑄨𑅃 = shall I make a video? | question | grammar=CK-0510, CK-0512 | script_doubt: English/loan word spelling; ui/ey/ay ending spelling doubt
+- CK-0275 | Tui video banede nahi? | 𑄖𑄪𑄄 𑅇𑄨𑄘𑄬𑄃𑄮 𑄝𑄧𑄚𑄬𑄘𑄬 𑄚𑄧𑄦𑄨𑅃 = will you make a video? | question | grammar=CK-0510, CK-0512 | script_doubt: English/loan word spelling; ui/ey/ay ending spelling doubt
+- CK-0276 | Tae video banedo nahi? | 𑄖𑄧𑄆 𑅇𑄨𑄘𑄬𑄃𑄮 𑄝𑄧𑄚𑄬𑄘𑄮 𑄚𑄧𑄦𑄨𑅃 = will he/she make a video? | question | grammar=CK-0510, CK-0512 | script_doubt: English/loan word spelling
+- CK-0277 | Ami video banedong nahi? | 𑄃𑄧𑄟𑄨 𑅇𑄨𑄘𑄬𑄃𑄮 𑄝𑄧𑄚𑄬𑄘𑄮𑄋𑄴 𑄚𑄧𑄦𑄨𑅃 = shall we make a video? | question | grammar=CK-0510, CK-0512 | script_doubt: English/loan word spelling
+- CK-0278 | Tumi video baneda nahi? | 𑄖𑄪𑄟𑄨 𑅇𑄨𑄘𑄬𑄃𑄮 𑄝𑄧𑄚𑄬𑄘𑄧 𑄚𑄧𑄦𑄨𑅃 = will you all make a video? | question | grammar=CK-0510, CK-0512 | script_doubt: English/loan word spelling
+- CK-0279 | Tarai video banebak nahi? | 𑄖𑄧𑄢𑄭 𑅇𑄨𑄘𑄬𑄃𑄮 𑄝𑄧𑄚𑄬𑄝𑄧𑄇𑄴 𑄚𑄧𑄦𑄨𑅃 = will they make a video? | question | grammar=CK-0510, CK-0512 | script_doubt: English/loan word spelling
+- CK-0280 | Video bana | 𑅇𑄨𑄘𑄬𑄃𑄮 𑄝𑄧𑄚𑄧 = make a video | phrase | grammar=CK-0512 | script_doubt: English/loan word spelling
+- CK-0281 | Tumi video banoa | 𑄖𑄪𑄟𑄨 𑅇𑄨𑄘𑄬𑄃𑄮 𑄝𑄧𑄚𑄮𑄃𑄧 = you all, make a video | sentence | grammar=CK-0512 | script_doubt: English/loan word spelling
+- CK-0282 | Video no banesh | 𑅇𑄨𑄘𑄬𑄃𑄮 𑄚𑄮 𑄝𑄧𑄚𑄬𑄥𑄴 = do not make a video | phrase | grammar=CK-0512 | script_doubt: English/loan word spelling
+- CK-0283 | Mui ikku jangor | 𑄟𑄪𑄄 𑄄𑄇𑄳𑄇𑄪 𑄎𑄧𑄋𑄮𑄢𑄴 = I am going now | sentence | grammar=CK-0512, CK-0536 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0284 | Tui ikku jor | 𑄖𑄪𑄄 𑄄𑄇𑄳𑄇𑄪 𑄎𑄮𑄢𑄴 = you are going now | sentence | grammar=CK-0512, CK-0536 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0285 | Tae ikku jar | 𑄖𑄧𑄆 𑄄𑄇𑄳𑄇𑄪 𑄎𑄧𑄢𑄴 = he/she is going now | sentence | grammar=CK-0512, CK-0536
+- CK-0286 | Ami ikku jer | 𑄃𑄧𑄟𑄨 𑄄𑄇𑄳𑄇𑄪 𑄎𑄬𑄢𑄴 = we are going now | sentence | grammar=CK-0512, CK-0536
+- CK-0287 | Tumi ikku jotte | 𑄖𑄪𑄟𑄨 𑄄𑄇𑄳𑄇𑄪 𑄎𑄮𑄖𑄳𑄖𑄬 = you all are going now | sentence | grammar=CK-0512, CK-0536
+- CK-0288 | Tarai ikku jadon | 𑄖𑄧𑄢𑄭 𑄄𑄇𑄳𑄇𑄪 𑄎𑄧𑄘𑄮𑄚𑄴 = they are going now | sentence | grammar=CK-0512, CK-0536
+- CK-0289 | Mui jeyong | 𑄟𑄪𑄄 𑄎𑄬𑄡𑄮𑄋𑄴 = I went | sentence | grammar=CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0290 | Tui jeyoch | 𑄖𑄪𑄄 𑄎𑄬𑄡𑄮𑄍𑄴 = you went | sentence | grammar=CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0291 | Tae jeye | 𑄖𑄧𑄆 𑄎𑄬𑄡𑄬 = he/she went | sentence | grammar=CK-0512
+- CK-0292 | Ami jeye | 𑄃𑄧𑄟𑄨 𑄎𑄬𑄡𑄬 = we went | sentence | grammar=CK-0512
+- CK-0293 | Tumi jeyogoi | 𑄖𑄪𑄟𑄨 𑄎𑄬𑄡𑄮𑄉𑄰 = you all went | sentence | grammar=CK-0512, CK-0531
+- CK-0294 | Tarai jeyondoi | 𑄖𑄧𑄢𑄭 𑄎𑄬𑄡𑄮𑄚𑄳𑄘𑄰 = they went | sentence | grammar=CK-0512
+- CK-0295 | Mui jem | 𑄟𑄪𑄄 𑄎𑄬𑄟𑄴 = I will go | sentence | grammar=CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0296 | Tui jebe | 𑄖𑄪𑄄 𑄎𑄬𑄝𑄬 = you will go | sentence | grammar=CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0297 | Tae jebo | 𑄖𑄧𑄆 𑄎𑄬𑄝𑄮 = he/she will go | sentence | grammar=CK-0512
+- CK-0298 | Ami jebong | 𑄃𑄧𑄟𑄨 𑄎𑄬𑄝𑄮𑄋𑄴 = we will go | sentence | grammar=CK-0512
+- CK-0299 | Tumi jeba | 𑄖𑄪𑄟𑄨 𑄎𑄬𑄝𑄧 = you all will go | sentence | grammar=CK-0512
+- CK-0300 | Tarai jebak | 𑄖𑄧𑄢𑄭 𑄎𑄬𑄝𑄧𑄇𑄴 = they will go | sentence | grammar=CK-0512
+- CK-0301 | Mui no jem | 𑄟𑄪𑄄 𑄚𑄮 𑄎𑄬𑄟𑄴 = I will not go | sentence | grammar=CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0302 | Tui no jebedey | 𑄖𑄪𑄄 𑄚𑄮 𑄎𑄬𑄝𑄬𑄘𑄬𑄡𑄴 = you will not go | sentence | grammar=CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0303 | Tae no jebodey | 𑄖𑄧𑄆 𑄚𑄮 𑄎𑄬𑄝𑄮𑄘𑄬𑄡𑄴 = he/she will not go | sentence | grammar=CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0304 | Ami no jebong | 𑄃𑄧𑄟𑄨 𑄚𑄮 𑄎𑄬𑄝𑄮𑄋𑄴 = we will not go | sentence | grammar=CK-0512
+- CK-0305 | Tumi no jebadey | 𑄖𑄪𑄟𑄨 𑄚𑄮 𑄎𑄬𑄝𑄧𑄘𑄬𑄡𑄴 = you all, do not go | sentence | grammar=CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0306 | Tarai no jebak | 𑄖𑄧𑄢𑄭 𑄚𑄮 𑄎𑄬𑄝𑄧𑄇𑄴 = they will not go | sentence | grammar=CK-0512
+- CK-0307 | Mui jedung nahi? | 𑄟𑄪𑄄 𑄎𑄬𑄘𑄪𑄋𑄴 𑄚𑄧𑄦𑄨𑅃 = shall I go? | question | grammar=CK-0510, CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0308 | Tui jede nahi? | 𑄖𑄪𑄄 𑄎𑄬𑄘𑄬 𑄚𑄧𑄦𑄨𑅃 = will you go? | question | grammar=CK-0510, CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0309 | Tae jedo nahi? | 𑄖𑄧𑄆 𑄎𑄬𑄘𑄮 𑄚𑄧𑄦𑄨𑅃 = will he/she go? | question | grammar=CK-0510, CK-0512
+- CK-0310 | Ami jedong nahi? | 𑄃𑄧𑄟𑄨 𑄎𑄬𑄘𑄮𑄋𑄴 𑄚𑄧𑄦𑄨𑅃 = shall we go? | question | grammar=CK-0510, CK-0512
+- CK-0311 | Tumi jeda nahi? | 𑄖𑄪𑄟𑄨 𑄎𑄬𑄘𑄧 𑄚𑄧𑄦𑄨𑅃 = will you all go? | question | grammar=CK-0510, CK-0512
+- CK-0312 | Tarai jebak nahi? | 𑄖𑄧𑄢𑄭 𑄎𑄬𑄝𑄧𑄇𑄴 𑄚𑄧𑄦𑄨𑅃 = will they go? | question | grammar=CK-0510, CK-0512
+- CK-0313 | Tumi joa | 𑄖𑄪𑄟𑄨 𑄎𑄮𑄃𑄧 = you all, go | sentence | grammar=CK-0512
+- CK-0314 | No jesh | 𑄚𑄮 𑄎𑄬𑄥𑄴 = do not go | phrase | grammar=CK-0512
+- CK-0315 | Mui ikku ejongor | 𑄟𑄪𑄄 𑄄𑄇𑄳𑄇𑄪 𑄆𑄎𑄮𑄋𑄮𑄢𑄴 = I am coming now | sentence | grammar=CK-0512, CK-0536 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0316 | Tui ikku ejor | 𑄖𑄪𑄄 𑄄𑄇𑄳𑄇𑄪 𑄆𑄎𑄮𑄢𑄴 = you are coming now | sentence | grammar=CK-0512, CK-0536 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0317 | Tae ikku ejer | 𑄖𑄧𑄆 𑄄𑄇𑄳𑄇𑄪 𑄆𑄎𑄬𑄢𑄴 = he/she is coming now | sentence | grammar=CK-0512, CK-0536
+- CK-0318 | Ami ikku ejir | 𑄃𑄧𑄟𑄨 𑄄𑄇𑄳𑄇𑄪 𑄆𑄎𑄨𑄢𑄴 = we are coming now | sentence | grammar=CK-0512, CK-0536
+- CK-0319 | Tumi ikku ejotte | 𑄖𑄪𑄟𑄨 𑄄𑄇𑄳𑄇𑄪 𑄆𑄎𑄮𑄖𑄳𑄖𑄬 = you all are coming now | sentence | grammar=CK-0512, CK-0536
+- CK-0320 | Tarai ikku ejodon | 𑄖𑄧𑄢𑄭 𑄄𑄇𑄳𑄇𑄪 𑄆𑄎𑄮𑄘𑄮𑄚𑄴 = they are coming now | sentence | grammar=CK-0512, CK-0536
+- CK-0321 | Mui ecchong | 𑄟𑄪𑄄 𑄆𑄌𑄳𑄍𑄮𑄋𑄴 = I came | sentence | grammar=CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0322 | Tui ecchocche | 𑄖𑄪𑄄 𑄆𑄌𑄳𑄍𑄮𑄌𑄳𑄍𑄬 = you came | sentence | grammar=CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0323 | Tae ecche | 𑄖𑄧𑄆 𑄆𑄌𑄳𑄍𑄬 = he/she came | sentence | grammar=CK-0512
+- CK-0324 | Ami ecche | 𑄃𑄧𑄟𑄨 𑄆𑄌𑄳𑄍𑄬 = we came | sentence | grammar=CK-0512
+- CK-0325 | Tumi eccho | 𑄖𑄪𑄟𑄨 𑄆𑄌𑄳𑄍𑄮 = you all came | sentence | grammar=CK-0512
+- CK-0326 | Tarai ecchond | 𑄖𑄧𑄢𑄭 𑄆𑄌𑄳𑄍𑄮𑄚𑄳𑄘𑄴 = they came | sentence | grammar=CK-0512
+- CK-0327 | Mui em | 𑄟𑄪𑄄 𑄆𑄟𑄴 = I will come | sentence | grammar=CK-0512, CK-0536 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0328 | Tui ebe | 𑄖𑄪𑄄 𑄆𑄝𑄬 = you will come | sentence | grammar=CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0329 | Tae ebo | 𑄖𑄧𑄆 𑄆𑄝𑄮 = he/she will come | sentence | grammar=CK-0512
+- CK-0330 | Ami ebong | 𑄃𑄧𑄟𑄨 𑄆𑄝𑄮𑄋𑄴 = we will come | sentence | grammar=CK-0512
+- CK-0331 | Tumi eba | 𑄖𑄪𑄟𑄨 𑄆𑄝𑄧 = you all will come | sentence | grammar=CK-0512
+- CK-0332 | Tarai ebak | 𑄖𑄧𑄢𑄭 𑄆𑄝𑄧𑄇𑄴 = they will come | sentence | grammar=CK-0512
+- CK-0333 | Mui no em | 𑄟𑄪𑄄 𑄚𑄮 𑄆𑄟𑄴 = I will not come | sentence | grammar=CK-0512, CK-0536 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0334 | Tui no ebedey | 𑄖𑄪𑄄 𑄚𑄮 𑄆𑄝𑄬𑄘𑄬𑄡𑄴 = you will not come | sentence | grammar=CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0335 | Tae no ebodey | 𑄖𑄧𑄆 𑄚𑄮 𑄆𑄝𑄮𑄘𑄬𑄡𑄴 = he/she will not come | sentence | grammar=CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0336 | Ami no ebong | 𑄃𑄧𑄟𑄨 𑄚𑄮 𑄆𑄝𑄮𑄋𑄴 = we will not come | sentence | grammar=CK-0512
+- CK-0337 | Tumi no ebadey | 𑄖𑄪𑄟𑄨 𑄚𑄮 𑄆𑄝𑄧𑄘𑄬𑄡𑄴 = you all, do not come | sentence | grammar=CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0338 | Tarai no ebak | 𑄖𑄧𑄢𑄭 𑄚𑄮 𑄆𑄝𑄧𑄇𑄴 = they will not come | sentence | grammar=CK-0512
+- CK-0339 | Mui edung nahi? | 𑄟𑄪𑄄 𑄆𑄘𑄪𑄋𑄴 𑄚𑄧𑄦𑄨𑅃 = shall I come? | question | grammar=CK-0510, CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0340 | Tui ede nahi? | 𑄖𑄪𑄄 𑄆𑄘𑄬 𑄚𑄧𑄦𑄨𑅃 = will you come? | question | grammar=CK-0510, CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0341 | Tae edo nahi? | 𑄖𑄧𑄆 𑄆𑄘𑄮 𑄚𑄧𑄦𑄨𑅃 = will he/she come? | question | grammar=CK-0510, CK-0512
+- CK-0342 | Ami edong nahi? | 𑄃𑄧𑄟𑄨 𑄆𑄘𑄮𑄋𑄴 𑄚𑄧𑄦𑄨𑅃 = shall we come? | question | grammar=CK-0510, CK-0512
+- CK-0343 | Tumi eda nahi? | 𑄖𑄪𑄟𑄨 𑄆𑄘𑄧 𑄚𑄧𑄦𑄨𑅃 = will you all come? | question | grammar=CK-0510, CK-0512
+- CK-0344 | Tarai ebak nahi? | 𑄖𑄧𑄢𑄭 𑄆𑄝𑄧𑄇𑄴 𑄚𑄧𑄦𑄨𑅃 = will they come? | question | grammar=CK-0510, CK-0512
+- CK-0345 | Ej | 𑄆𑄎𑄴 = come | word | grammar=CK-0512
+- CK-0346 | Tumi ejoa | 𑄖𑄪𑄟𑄨 𑄆𑄎𑄮𑄃𑄧 = you all, come | sentence | grammar=CK-0512
+- CK-0347 | No ech | 𑄚𑄮 𑄆𑄍𑄴 = do not come | phrase | grammar=CK-0512
+- CK-0348 | Idu ai | 𑄄𑄘𑄪 𑄃𑄭 = come here | phrase | grammar=CK-0536 | script_doubt: English/loan word spelling
+- CK-0349 | Mui ikku baat hangor | 𑄟𑄪𑄄 𑄄𑄇𑄳𑄇𑄪 𑄝𑄖𑄴 𑄦𑄧𑄋𑄮𑄢𑄴 = I am eating rice now | sentence | grammar=CK-0512, CK-0513, CK-0536 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0350 | Tui ikku baat hor | 𑄖𑄪𑄄 𑄄𑄇𑄳𑄇𑄪 𑄝𑄖𑄴 𑄦𑄮𑄢𑄴 = you are eating rice now | sentence | grammar=CK-0512, CK-0513, CK-0536 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0351 | Tae ikku baat har | 𑄖𑄧𑄆 𑄄𑄇𑄳𑄇𑄪 𑄝𑄖𑄴 𑄦𑄧𑄢𑄴 = he/she is eating rice now | sentence | grammar=CK-0512, CK-0513, CK-0536
+- CK-0352 | Ami ikku baat her | 𑄃𑄧𑄟𑄨 𑄄𑄇𑄳𑄇𑄪 𑄝𑄖𑄴 𑄦𑄬𑄢𑄴 = we are eating rice now | sentence | grammar=CK-0512, CK-0513, CK-0536
+- CK-0353 | Tumi ikku baat hotte | 𑄖𑄪𑄟𑄨 𑄄𑄇𑄳𑄇𑄪 𑄝𑄖𑄴 𑄦𑄮𑄖𑄳𑄖𑄬 = you all are eating rice now | sentence | grammar=CK-0512, CK-0513, CK-0536
+- CK-0354 | Tarai ikku baat hadon | 𑄖𑄧𑄢𑄭 𑄄𑄇𑄳𑄇𑄪 𑄝𑄖𑄴 𑄦𑄧𑄘𑄮𑄚𑄴 = they are eating rice now | sentence | grammar=CK-0512, CK-0513, CK-0536
+- CK-0355 | Mui baat heyong | 𑄟𑄪𑄄 𑄝𑄖𑄴 𑄦𑄬𑄡𑄮𑄋𑄴 = I ate rice | sentence | grammar=CK-0512, CK-0514 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0356 | Tui baat heyocche | 𑄖𑄪𑄄 𑄝𑄖𑄴 𑄦𑄬𑄡𑄮𑄌𑄳𑄍𑄬 = you ate rice | sentence | grammar=CK-0512, CK-0514, CK-0535 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0357 | Tae baat heye | 𑄖𑄧𑄆 𑄝𑄖𑄴 𑄦𑄬𑄡𑄬 = he/she ate rice | sentence | grammar=CK-0512, CK-0514
+- CK-0358 | Ami baat heye | 𑄃𑄧𑄟𑄨 𑄝𑄖𑄴 𑄦𑄬𑄡𑄬 = we ate rice | sentence | grammar=CK-0512, CK-0514
+- CK-0359 | Tumi baat heyo | 𑄖𑄪𑄟𑄨 𑄝𑄖𑄴 𑄦𑄬𑄡𑄮 = you all ate rice | sentence | grammar=CK-0512, CK-0514
+- CK-0360 | Tarai baat heyond | 𑄖𑄧𑄢𑄭 𑄝𑄖𑄴 𑄦𑄬𑄡𑄮𑄚𑄳𑄘𑄴 = they ate rice | sentence | grammar=CK-0512, CK-0514
+- CK-0361 | Tui baat hede nahi? | 𑄖𑄪𑄄 𑄝𑄖𑄴 𑄦𑄬𑄘𑄬 𑄚𑄧𑄦𑄨𑅃 = will you eat rice? | question | grammar=CK-0510, CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0362 | Tae baat hedo nahi? | 𑄖𑄧𑄆 𑄝𑄖𑄴 𑄦𑄬𑄘𑄮 𑄚𑄧𑄦𑄨𑅃 = will he/she eat rice? | question | grammar=CK-0510, CK-0512
+- CK-0363 | Ami baat hedong nahi? | 𑄃𑄧𑄟𑄨 𑄝𑄖𑄴 𑄦𑄬𑄘𑄮𑄋𑄴 𑄚𑄧𑄦𑄨𑅃 = shall we eat rice? | question | grammar=CK-0510, CK-0512
+- CK-0364 | Tumi baat heda nahi? | 𑄖𑄪𑄟𑄨 𑄝𑄖𑄴 𑄦𑄬𑄘𑄧 𑄚𑄧𑄦𑄨𑅃 = will you all eat rice? | question | grammar=CK-0510, CK-0512
+- CK-0365 | Tarai baat hebak nahi? | 𑄖𑄧𑄢𑄭 𑄝𑄖𑄴 𑄦𑄬𑄝𑄧𑄇𑄴 𑄚𑄧𑄦𑄨𑅃 = will they eat rice? | question | grammar=CK-0510, CK-0512, CK-0515
+- CK-0366 | Baat ha | 𑄝𑄖𑄴 𑄦𑄧 = eat rice | phrase | grammar=CK-0512
+- CK-0367 | Tumi baat hoa | 𑄖𑄪𑄟𑄨 𑄝𑄖𑄴 𑄦𑄮𑄃𑄧 = you all, eat rice | sentence | grammar=CK-0512, CK-0517
+- CK-0368 | Baat no hesh | 𑄝𑄖𑄴 𑄚𑄮 𑄦𑄬𑄥𑄴 = do not eat rice | phrase | grammar=CK-0512
+- CK-0369 | hakke | 𑄦𑄧𑄇𑄳𑄇𑄬 = later / afterwards | word | grammar=CK-0536
+- CK-0370 | Hakke tae sigembey | 𑄦𑄧𑄇𑄳𑄇𑄬 𑄖𑄧𑄆 𑄥𑄨𑄉𑄬𑄟𑄳𑄝𑄬𑄡𑄴 = later, then will teach | sentence | grammar=CK-0512, CK-0536 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0371 | iridey | 𑄄𑄢𑄨𑄘𑄬𑄡𑄴 = leave it | word | grammar=CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0372 | jembai | 𑄎𑄬𑄟𑄳𑄝𑄭 = something | word | grammar=CK-0512
+- CK-0373 | Iridey are jembai pijor gor | 𑄄𑄢𑄨𑄘𑄬𑄡𑄴 𑄃𑄧𑄢𑄬 𑄎𑄬𑄟𑄳𑄝𑄭 𑄛𑄨𑄎𑄮𑄢𑄴 𑄉𑄮𑄢𑄴 = leave it, and ask something | sentence | grammar=CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0374 | Mui hobor no pang | 𑄟𑄪𑄄 𑄦𑄮𑄝𑄮𑄢𑄴 𑄚𑄮 𑄛𑄧𑄋𑄴 = I do not know | sentence | grammar=CK-0512, CK-0533 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0375 | Tui hobor no pash | 𑄖𑄪𑄄 𑄦𑄮𑄝𑄮𑄢𑄴 𑄚𑄮 𑄛𑄧𑄥𑄴 = you do not know | sentence | grammar=CK-0512, CK-0533 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0376 | Mui gom agong | 𑄟𑄪𑄄 𑄉𑄮𑄟𑄴 𑄃𑄧𑄉𑄮𑄋𑄴 = I am fine | sentence | grammar=CK-0512, CK-0525 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0377 | mui hiccho no gorongor | 𑄟𑄪𑄄 𑄦𑄨𑄌𑄳𑄍𑄮 𑄚𑄮 𑄉𑄮𑄢𑄮𑄋𑄮𑄢𑄴 = I am doing nothing | sentence | grammar=CK-0512, CK-0523 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0378 | hobor | 𑄦𑄮𑄝𑄮𑄢𑄴 = news | word | grammar=CK-0533
+- CK-0379 | Tui baat heyocche nahi? | 𑄖𑄪𑄄 𑄝𑄖𑄴 𑄦𑄬𑄡𑄮𑄌𑄳𑄍𑄬 𑄚𑄧𑄦𑄨𑅃 = Did you eat rice? | sentence | grammar=CK-0510, CK-0512, CK-0514, CK-0535 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0380 | Tui more hoyocche, mui hobor pang | 𑄖𑄪𑄄 𑄟𑄮𑄢𑄬 𑄦𑄮𑄡𑄮𑄌𑄳𑄍𑄬, 𑄟𑄪𑄄 𑄦𑄮𑄝𑄮𑄢𑄴 𑄛𑄧𑄋𑄴 = You told me, I know | sentence | grammar=CK-0512, CK-0516, CK-0533, CK-0535 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0381 | Mui tore hom, tui hobor no pash | 𑄟𑄪𑄄 𑄖𑄮𑄢𑄬 𑄦𑄮𑄟𑄴, 𑄖𑄪𑄄 𑄦𑄮𑄝𑄮𑄢𑄴 𑄚𑄮 𑄛𑄧𑄥𑄴 = I will tell you, you do not know | sentence | grammar=CK-0512, CK-0518, CK-0533 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0382 | Ami hoda hor, tumi hoda hotte | 𑄃𑄧𑄟𑄨 𑄦𑄮𑄘𑄧 𑄦𑄮𑄢𑄴, 𑄖𑄪𑄟𑄨 𑄦𑄮𑄘𑄧 𑄦𑄮𑄖𑄳𑄖𑄬 = We are talking, you all are talking | sentence | grammar=CK-0512, CK-0517
+- CK-0383 | Iben judo, iben gom | 𑄄𑄝𑄬𑄚𑄴 𑄎𑄪𑄘𑄮, 𑄄𑄝𑄬𑄚𑄴 𑄉𑄮𑄟𑄴 = This is different, this is good | sentence | grammar=CK-0512
+- CK-0384 | Mui gum jangor doa sijibo | 𑄟𑄪𑄄 𑄉𑄪𑄟𑄴 𑄎𑄧𑄋𑄮𑄢𑄴 𑄘𑄮𑄃𑄧 𑄥𑄨𑄎𑄨𑄝𑄮 = I am going to sleep, my baby | sentence | grammar=CK-0512, CK-0527, CK-0534 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0385 | Tui ikke hi goror? | 𑄖𑄪𑄄 𑄄𑄇𑄳𑄇𑄬 𑄦𑄨 𑄉𑄮𑄢𑄮𑄢𑄴𑅃 = What are you doing now? | sentence | grammar=CK-0512, CK-0523, CK-0536 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0386 | Mui baat hem, tae baat hebo | 𑄟𑄪𑄄 𑄝𑄖𑄴 𑄦𑄬𑄟𑄴, 𑄖𑄧𑄆 𑄝𑄖𑄴 𑄦𑄬𑄝𑄮 = I will eat rice, he/she will eat rice | sentence | grammar=CK-0512, CK-0515 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0387 | Tarai hoda hadon, ami hoda hor | 𑄖𑄧𑄢𑄭 𑄦𑄮𑄘𑄧 𑄦𑄧𑄘𑄮𑄚𑄴, 𑄃𑄧𑄟𑄨 𑄦𑄮𑄘𑄧 𑄦𑄮𑄢𑄴 = They are talking, we are talking | sentence | grammar=CK-0512, CK-0517
+- CK-0388 | Mui hoda hongor, tui hobor pash | 𑄟𑄪𑄄 𑄦𑄮𑄘𑄧 𑄦𑄮𑄋𑄮𑄢𑄴, 𑄖𑄪𑄄 𑄦𑄮𑄝𑄮𑄢𑄴 𑄛𑄧𑄥𑄴 = I am talking, you know | sentence | grammar=CK-0512, CK-0517, CK-0533 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0389 | Tae hoda har, ami hobor no pey | 𑄖𑄧𑄆 𑄦𑄮𑄘𑄧 𑄦𑄧𑄢𑄴, 𑄃𑄧𑄟𑄨 𑄦𑄮𑄝𑄮𑄢𑄴 𑄚𑄮 𑄛𑄬𑄡𑄴 = He/she is talking, we do not know | sentence | grammar=CK-0512, CK-0517, CK-0533 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0390 | Mui baat heyong, tui baat no heyocche | 𑄟𑄪𑄄 𑄝𑄖𑄴 𑄦𑄬𑄡𑄮𑄋𑄴, 𑄖𑄪𑄄 𑄝𑄖𑄴 𑄚𑄮 𑄦𑄬𑄡𑄮𑄌𑄳𑄍𑄬 = I ate rice, you did not eat rice | sentence | grammar=CK-0512, CK-0514, CK-0535 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0391 | Tumi hoda hotte nahi? | 𑄖𑄪𑄟𑄨 𑄦𑄮𑄘𑄧 𑄦𑄮𑄖𑄳𑄖𑄬 𑄚𑄧𑄦𑄨𑅃 = Are you all talking? | sentence | grammar=CK-0510, CK-0512, CK-0517
+- CK-0392 | Mui tore hakke hom, ikku no hom | 𑄟𑄪𑄄 𑄖𑄮𑄢𑄬 𑄦𑄧𑄇𑄳𑄇𑄬 𑄦𑄮𑄟𑄴, 𑄄𑄇𑄳𑄇𑄪 𑄚𑄮 𑄦𑄮𑄟𑄴 = I will tell you later, I will not tell now | sentence | grammar=CK-0512, CK-0518, CK-0536 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0393 | Iben gom, iben judo gom | 𑄄𑄝𑄬𑄚𑄴 𑄉𑄮𑄟𑄴, 𑄄𑄝𑄬𑄚𑄴 𑄎𑄪𑄘𑄮 𑄉𑄮𑄟𑄴 = This is good, this is differently good | sentence | grammar=CK-0512
+- CK-0394 | Tarai baat hadon, mui baat hangor | 𑄖𑄧𑄢𑄭 𑄝𑄖𑄴 𑄦𑄧𑄘𑄮𑄚𑄴, 𑄟𑄪𑄄 𑄝𑄖𑄴 𑄦𑄧𑄋𑄮𑄢𑄴 = They are eating rice, I am eating rice | sentence | grammar=CK-0512, CK-0513 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0395 | Tui more hobe, mui hobor pang | 𑄖𑄪𑄄 𑄟𑄮𑄢𑄬 𑄦𑄮𑄝𑄬, 𑄟𑄪𑄄 𑄦𑄮𑄝𑄮𑄢𑄴 𑄛𑄧𑄋𑄴 = You will tell me, I know | sentence | grammar=CK-0512, CK-0518, CK-0533 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0396 | Ami gum jebong, tumi gum jeba | 𑄃𑄧𑄟𑄨 𑄉𑄪𑄟𑄴 𑄎𑄬𑄝𑄮𑄋𑄴, 𑄖𑄪𑄟𑄨 𑄉𑄪𑄟𑄴 𑄎𑄬𑄝𑄧 = We will go to sleep, you all will go to sleep | sentence | grammar=CK-0512
+- CK-0397 | Mui sijibo, tui poran | 𑄟𑄪𑄄 𑄥𑄨𑄎𑄨𑄝𑄮, 𑄖𑄪𑄄 𑄛𑄮𑄢𑄧𑄚𑄴 = I am sijibo, you are poran | sentence | grammar=CK-0512, CK-0534 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0398 | Mui hakke baat hem | 𑄟𑄪𑄄 𑄦𑄧𑄇𑄳𑄇𑄬 𑄝𑄖𑄴 𑄦𑄬𑄟𑄴 = I will eat rice later | sentence | grammar=CK-0512, CK-0515, CK-0536 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0399 | Tui hakke more hobe nahi? | 𑄖𑄪𑄄 𑄦𑄧𑄇𑄳𑄇𑄬 𑄟𑄮𑄢𑄬 𑄦𑄮𑄝𑄬 𑄚𑄧𑄦𑄨𑅃 = Will you tell me later? | sentence | grammar=CK-0510, CK-0512, CK-0518, CK-0536 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0400 | Ami hobor no pey, tumi hobor poa | 𑄃𑄧𑄟𑄨 𑄦𑄮𑄝𑄮𑄢𑄴 𑄚𑄮 𑄛𑄬𑄡𑄴, 𑄖𑄪𑄟𑄨 𑄦𑄮𑄝𑄮𑄢𑄴 𑄛𑄮𑄃𑄧 = We do not know, you all know | sentence | grammar=CK-0512, CK-0533 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0401 | Tae judo, mui judo | 𑄖𑄧𑄆 𑄎𑄪𑄘𑄮, 𑄟𑄪𑄄 𑄎𑄪𑄘𑄮 = He/she is different, I am different | sentence | grammar=CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0402 | Mui ikku gum jangor, hakke hoda hom | 𑄟𑄪𑄄 𑄄𑄇𑄳𑄇𑄪 𑄉𑄪𑄟𑄴 𑄎𑄧𑄋𑄮𑄢𑄴, 𑄦𑄧𑄇𑄳𑄇𑄬 𑄦𑄮𑄘𑄧 𑄦𑄮𑄟𑄴 = I am going to sleep now, I will talk later | sentence | grammar=CK-0512, CK-0518, CK-0536 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0403 | Tarai hoyond, ami hoye | 𑄖𑄧𑄢𑄭 𑄦𑄮𑄡𑄮𑄚𑄳𑄘𑄴, 𑄃𑄧𑄟𑄨 𑄦𑄮𑄡𑄬 = They told, we told | sentence | grammar=CK-0512, CK-0516
+- CK-0404 | Tui baat hebe, mui baat heyong | 𑄖𑄪𑄄 𑄝𑄖𑄴 𑄦𑄬𑄝𑄬, 𑄟𑄪𑄄 𑄝𑄖𑄴 𑄦𑄬𑄡𑄮𑄋𑄴 = You will eat rice, I ate rice | sentence | grammar=CK-0512, CK-0514, CK-0515 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0405 | Mui tore hoyong, tui hobor no pash | 𑄟𑄪𑄄 𑄖𑄮𑄢𑄬 𑄦𑄮𑄡𑄮𑄋𑄴, 𑄖𑄪𑄄 𑄦𑄮𑄝𑄮𑄢𑄴 𑄚𑄮 𑄛𑄧𑄥𑄴 = I told you, you do not know | sentence | grammar=CK-0512, CK-0516, CK-0533 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0406 | Iben sijibo gom, iben poran gom | 𑄄𑄝𑄬𑄚𑄴 𑄥𑄨𑄎𑄨𑄝𑄮 𑄉𑄮𑄟𑄴, 𑄄𑄝𑄬𑄚𑄴 𑄛𑄮𑄢𑄧𑄚𑄴 𑄉𑄮𑄟𑄴 = This sijibo is good, this poran is good | sentence | grammar=CK-0534
+- CK-0407 | Ami hakke jebong, ikku hoda hor | 𑄃𑄧𑄟𑄨 𑄦𑄧𑄇𑄳𑄇𑄬 𑄎𑄬𑄝𑄮𑄋𑄴, 𑄄𑄇𑄳𑄇𑄪 𑄦𑄮𑄘𑄧 𑄦𑄮𑄢𑄴 = We will go later, we are talking now | sentence | grammar=CK-0512, CK-0517, CK-0536
+- CK-0408 | Mui ecche baat heyong | 𑄟𑄪𑄄 𑄆𑄌𑄳𑄍𑄬 𑄝𑄖𑄴 𑄦𑄬𑄡𑄮𑄋𑄴 = I ate rice today | sentence | grammar=CK-0512, CK-0514 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0409 | Tui ikku hoda hor | 𑄖𑄪𑄄 𑄄𑄇𑄳𑄇𑄪 𑄦𑄮𑄘𑄧 𑄦𑄮𑄢𑄴 = You are talking now | sentence | grammar=CK-0512, CK-0517, CK-0536 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0410 | Ami hakke hoda hobong | 𑄃𑄧𑄟𑄨 𑄦𑄧𑄇𑄳𑄇𑄬 𑄦𑄮𑄘𑄧 𑄦𑄮𑄝𑄮𑄋𑄴 = We will talk later | sentence | grammar=CK-0512, CK-0518, CK-0536
+- CK-0411 | Tae more hoye | 𑄖𑄧𑄆 𑄟𑄮𑄢𑄬 𑄦𑄮𑄡𑄬 = He/she told me | sentence | grammar=CK-0512, CK-0516
+- CK-0412 | Mui hakke gum jem | 𑄟𑄪𑄄 𑄦𑄧𑄇𑄳𑄇𑄬 𑄉𑄪𑄟𑄴 𑄎𑄬𑄟𑄴 = I will go to sleep later | sentence | grammar=CK-0512, CK-0536 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0413 | Tumi hobor poa, ami hobor no pey | 𑄖𑄪𑄟𑄨 𑄦𑄮𑄝𑄮𑄢𑄴 𑄛𑄮𑄃𑄧, 𑄃𑄧𑄟𑄨 𑄦𑄮𑄝𑄮𑄢𑄴 𑄚𑄮 𑄛𑄬𑄡𑄴 = You all know, we do not know | sentence | grammar=CK-0512, CK-0533 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0414 | Tui ecche more hoyocche | 𑄖𑄪𑄄 𑄆𑄌𑄳𑄍𑄬 𑄟𑄮𑄢𑄬 𑄦𑄮𑄡𑄮𑄌𑄳𑄍𑄬 = You told me today | sentence | grammar=CK-0512, CK-0516, CK-0535 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0415 | Mui ikku judo hoda hongor | 𑄟𑄪𑄄 𑄄𑄇𑄳𑄇𑄪 𑄎𑄪𑄘𑄮 𑄦𑄮𑄘𑄧 𑄦𑄮𑄋𑄮𑄢𑄴 = I am talking differently now | sentence | grammar=CK-0512, CK-0517, CK-0536 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0416 | Tae hakke baat hebo, mui hakke baat hem | 𑄖𑄧𑄆 𑄦𑄧𑄇𑄳𑄇𑄬 𑄝𑄖𑄴 𑄦𑄬𑄝𑄮, 𑄟𑄪𑄄 𑄦𑄧𑄇𑄳𑄇𑄬 𑄝𑄖𑄴 𑄦𑄬𑄟𑄴 = He/she will eat rice later, I will eat rice later | sentence | grammar=CK-0512, CK-0515, CK-0536 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0417 | Mui ecche gum jeyong | 𑄟𑄪𑄄 𑄆𑄌𑄳𑄍𑄬 𑄉𑄪𑄟𑄴 𑄎𑄬𑄡𑄮𑄋𑄴 = I went to sleep today | sentence | grammar=CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0418 | Tui ikku baat hor nahi? | 𑄖𑄪𑄄 𑄄𑄇𑄳𑄇𑄪 𑄝𑄖𑄴 𑄦𑄮𑄢𑄴 𑄚𑄧𑄦𑄨𑅃 = Are you eating rice now? | sentence | grammar=CK-0510, CK-0512, CK-0513, CK-0536 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0419 | Tarai hakke hoda hobak | 𑄖𑄧𑄢𑄭 𑄦𑄧𑄇𑄳𑄇𑄬 𑄦𑄮𑄘𑄧 𑄦𑄮𑄝𑄧𑄇𑄴 = They will talk later | sentence | grammar=CK-0512, CK-0518, CK-0536
+- CK-0420 | Ami ecche baat heye | 𑄃𑄧𑄟𑄨 𑄆𑄌𑄳𑄍𑄬 𑄝𑄖𑄴 𑄦𑄬𑄡𑄬 = We ate rice today | sentence | grammar=CK-0512, CK-0514
+- CK-0421 | Mui ikku hobor pang, tui hobor no pash | 𑄟𑄪𑄄 𑄄𑄇𑄳𑄇𑄪 𑄦𑄮𑄝𑄮𑄢𑄴 𑄛𑄧𑄋𑄴, 𑄖𑄪𑄄 𑄦𑄮𑄝𑄮𑄢𑄴 𑄚𑄮 𑄛𑄧𑄥𑄴 = I know now, you do not know | sentence | grammar=CK-0512, CK-0533, CK-0536 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0422 | Tumi hakke gum jeba | 𑄖𑄪𑄟𑄨 𑄦𑄧𑄇𑄳𑄇𑄬 𑄉𑄪𑄟𑄴 𑄎𑄬𑄝𑄧 = You all will go to sleep later | sentence | grammar=CK-0512, CK-0536
+- CK-0423 | Tae ecche more hoye, mui hobor pang | 𑄖𑄧𑄆 𑄆𑄌𑄳𑄍𑄬 𑄟𑄮𑄢𑄬 𑄦𑄮𑄡𑄬, 𑄟𑄪𑄄 𑄦𑄮𑄝𑄮𑄢𑄴 𑄛𑄧𑄋𑄴 = He/she told me today, I know | sentence | grammar=CK-0512, CK-0516, CK-0533 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0424 | Mui ikku sijibo loi hoda hongor | 𑄟𑄪𑄄 𑄄𑄇𑄳𑄇𑄪 𑄥𑄨𑄎𑄨𑄝𑄮 𑄣𑄰 𑄦𑄮𑄘𑄧 𑄦𑄮𑄋𑄮𑄢𑄴 = I am talking with sijibo now | sentence | grammar=CK-0512, CK-0517, CK-0534, CK-0536 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0425 | Mui hakke tore judo hoda hom | 𑄟𑄪𑄄 𑄦𑄧𑄇𑄳𑄇𑄬 𑄖𑄮𑄢𑄬 𑄎𑄪𑄘𑄮 𑄦𑄮𑄘𑄧 𑄦𑄮𑄟𑄴 = I will tell you a different talk later | sentence | grammar=CK-0512, CK-0518, CK-0536 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0426 | Ami ikku gom agong, tumi gom aga | 𑄃𑄧𑄟𑄨 𑄄𑄇𑄳𑄇𑄪 𑄉𑄮𑄟𑄴 𑄃𑄧𑄉𑄮𑄋𑄴, 𑄖𑄪𑄟𑄨 𑄉𑄮𑄟𑄴 𑄃𑄧𑄉𑄧 = We are well now, you all are well | sentence | grammar=CK-0512, CK-0525, CK-0536
+- CK-0427 | Mui ecche tore hoyong | 𑄟𑄪𑄄 𑄆𑄌𑄳𑄍𑄬 𑄖𑄮𑄢𑄬 𑄦𑄮𑄡𑄮𑄋𑄴 = I told you today | sentence | grammar=CK-0512, CK-0516 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0428 | Tui ikku gum jor nahi? | 𑄖𑄪𑄄 𑄄𑄇𑄳𑄇𑄪 𑄉𑄪𑄟𑄴 𑄎𑄮𑄢𑄴 𑄚𑄧𑄦𑄨𑅃 = Are you going to sleep now? | sentence | grammar=CK-0510, CK-0512, CK-0536 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0429 | Ami hakke baat hebong | 𑄃𑄧𑄟𑄨 𑄦𑄧𑄇𑄳𑄇𑄬 𑄝𑄖𑄴 𑄦𑄬𑄝𑄮𑄋𑄴 = We will eat rice later | sentence | grammar=CK-0512, CK-0515, CK-0536
+- CK-0430 | Tarai ecche baat heyond | 𑄖𑄧𑄢𑄭 𑄆𑄌𑄳𑄍𑄬 𑄝𑄖𑄴 𑄦𑄬𑄡𑄮𑄚𑄳𑄘𑄴 = They ate rice today | sentence | grammar=CK-0512, CK-0514
+- CK-0431 | Mui ikku poran loi hoda hongor | 𑄟𑄪𑄄 𑄄𑄇𑄳𑄇𑄪 𑄛𑄮𑄢𑄧𑄚𑄴 𑄣𑄰 𑄦𑄮𑄘𑄧 𑄦𑄮𑄋𑄮𑄢𑄴 = I am talking with poran now | sentence | grammar=CK-0512, CK-0517, CK-0536 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0432 | Tae hakke more hobo | 𑄖𑄧𑄆 𑄦𑄧𑄇𑄳𑄇𑄬 𑄟𑄮𑄢𑄬 𑄦𑄮𑄝𑄮 = He/she will tell me later | sentence | grammar=CK-0512, CK-0518, CK-0536
+- CK-0433 | Tumi ecche hoda hoyo | 𑄖𑄪𑄟𑄨 𑄆𑄌𑄳𑄍𑄬 𑄦𑄮𑄘𑄧 𑄦𑄮𑄡𑄮 = You all talked today | sentence | grammar=CK-0512, CK-0516
+- CK-0434 | Mui ikku judo agong | 𑄟𑄪𑄄 𑄄𑄇𑄳𑄇𑄪 𑄎𑄪𑄘𑄮 𑄃𑄧𑄉𑄮𑄋𑄴 = I am different now | sentence | grammar=CK-0512, CK-0525, CK-0536 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0435 | Mui hakke idu em | 𑄟𑄪𑄄 𑄦𑄧𑄇𑄳𑄇𑄬 𑄄𑄘𑄪 𑄆𑄟𑄴 = I will come here later | sentence | grammar=CK-0512, CK-0536 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0436 | Ami ikku hoda hor, tarai hoda hadon | 𑄃𑄧𑄟𑄨 𑄄𑄇𑄳𑄇𑄪 𑄦𑄮𑄘𑄧 𑄦𑄮𑄢𑄴, 𑄖𑄧𑄢𑄭 𑄦𑄮𑄘𑄧 𑄦𑄧𑄘𑄮𑄚𑄴 = We are talking now, they are talking | sentence | grammar=CK-0512, CK-0517, CK-0536
+- CK-0437 | Mui ikke tolloi hoda hongor | 𑄟𑄪𑄄 𑄄𑄇𑄳𑄇𑄬 𑄖𑄮𑄣𑄳𑄣𑄰 𑄦𑄮𑄘𑄧 𑄦𑄮𑄋𑄮𑄢𑄴 = I am talking with you now | sentence | grammar=CK-0512, CK-0517, CK-0536, CK-0537 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0438 | Tui hiya lajor? | 𑄖𑄪𑄄 𑄦𑄨𑄡𑄧 𑄣𑄧𑄎𑄮𑄢𑄴𑅃 = Why are you shy? | sentence | grammar=CK-0512, CK-0519, CK-0532 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0439 | Mile lajar, morod lajar | 𑄟𑄨𑄣𑄬 𑄣𑄧𑄎𑄧𑄢𑄴, 𑄟𑄮𑄢𑄮𑄘𑄴 𑄣𑄧𑄎𑄧𑄢𑄴 = The girl is shy, the boy is shy | sentence | grammar=CK-0519
+- CK-0440 | Ami hakke KFC hinibong | 𑄃𑄧𑄟𑄨 𑄦𑄧𑄇𑄳𑄇𑄬 𑄇𑄳𑄜𑄳𑄌𑄴 𑄦𑄨𑄚𑄨𑄝𑄮𑄋𑄴 = We will buy KFC later | sentence | grammar=CK-0512, CK-0522, CK-0536
+- CK-0441 | Mui ecche baat heyong, ikke lajang | 𑄟𑄪𑄄 𑄆𑄌𑄳𑄍𑄬 𑄝𑄖𑄴 𑄦𑄬𑄡𑄮𑄋𑄴, 𑄄𑄇𑄳𑄇𑄬 𑄣𑄧𑄎𑄧𑄋𑄴 = I ate rice today, now I am shy | sentence | grammar=CK-0512, CK-0514, CK-0519, CK-0536 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0442 | Tae more hoye, mui hobor pang | 𑄖𑄧𑄆 𑄟𑄮𑄢𑄬 𑄦𑄮𑄡𑄬, 𑄟𑄪𑄄 𑄦𑄮𑄝𑄮𑄢𑄴 𑄛𑄧𑄋𑄴 = He/she told me, I know | sentence | grammar=CK-0512, CK-0516, CK-0533 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0443 | Mui hakke idu em, tolloi hoda hom | 𑄟𑄪𑄄 𑄦𑄧𑄇𑄳𑄇𑄬 𑄄𑄘𑄪 𑄆𑄟𑄴, 𑄖𑄮𑄣𑄳𑄣𑄰 𑄦𑄮𑄘𑄧 𑄦𑄮𑄟𑄴 = I will come here later, I will talk with you | sentence | grammar=CK-0512, CK-0518, CK-0536, CK-0537 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0444 | Tarai lajand, ami lajittee | 𑄖𑄧𑄢𑄭 𑄣𑄧𑄎𑄧𑄚𑄳𑄘𑄴, 𑄃𑄧𑄟𑄨 𑄣𑄧𑄎𑄨𑄖𑄳𑄖𑄬 = They are shy, we are shy | sentence | grammar=CK-0512, CK-0519
+- CK-0445 | Ami KFC hinibatte jebongoi | 𑄃𑄧𑄟𑄨 𑄇𑄳𑄜𑄳𑄌𑄴 𑄦𑄨𑄚𑄨𑄝𑄧𑄖𑄳𑄖𑄬 𑄎𑄬𑄝𑄮𑄋𑄰 = We will go to buy KFC | sentence | grammar=CK-0512, CK-0529, CK-0531
+- CK-0446 | Mui lajang | 𑄟𑄪𑄄 𑄣𑄧𑄎𑄧𑄋𑄴 = I am shy | sentence | grammar=CK-0512, CK-0519 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0447 | Ami iridegoi | 𑄃𑄧𑄟𑄨 𑄄𑄢𑄨𑄘𑄬𑄉𑄰 = We left it | sentence | grammar=CK-0512, CK-0531
+- CK-0448 | Tae he uyede? | 𑄖𑄧𑄆 𑄦𑄬 𑄅𑄡𑄬𑄘𑄬𑅃 = So what up? | sentence | grammar=CK-0512
+- CK-0449 | Mui murim | 𑄟𑄪𑄄 𑄟𑄪𑄢𑄨𑄟𑄴 = I will die | sentence | grammar=CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0450 | Tore loi bera nejem | 𑄖𑄮𑄢𑄬 𑄣𑄰 𑄝𑄬𑄢𑄧 𑄚𑄬𑄎𑄬𑄟𑄴 = I will take you around with me | sentence | grammar=CK-0512
+- CK-0451 | Bari bes goros tui | 𑄝𑄧𑄢𑄨 𑄝𑄬𑄥𑄴 𑄉𑄮𑄢𑄮𑄥𑄴 𑄖𑄪𑄄 = You are doing too much | sentence | grammar=CK-0512, CK-0524 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0452 | Mui bari bes gorongor | 𑄟𑄪𑄄 𑄝𑄧𑄢𑄨 𑄝𑄬𑄥𑄴 𑄉𑄮𑄢𑄮𑄋𑄮𑄢𑄴 = I am doing too much | sentence | grammar=CK-0512, CK-0523 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0453 | Tui bari bes goror | 𑄖𑄪𑄄 𑄝𑄧𑄢𑄨 𑄝𑄬𑄥𑄴 𑄉𑄮𑄢𑄮𑄢𑄴 = You are doing too much | sentence | grammar=CK-0512, CK-0523 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0454 | Tae bari bes gorer | 𑄖𑄧𑄆 𑄝𑄧𑄢𑄨 𑄝𑄬𑄥𑄴 𑄉𑄮𑄢𑄬𑄢𑄴 = He/She is doing too much | sentence | grammar=CK-0512, CK-0523
+- CK-0455 | Ami bari bes goritte | 𑄃𑄧𑄟𑄨 𑄝𑄧𑄢𑄨 𑄝𑄬𑄥𑄴 𑄉𑄮𑄢𑄨𑄖𑄳𑄖𑄬 = We are doing too much | sentence | grammar=CK-0512, CK-0523
+- CK-0456 | Tumi bari bes gorotte | 𑄖𑄪𑄟𑄨 𑄝𑄧𑄢𑄨 𑄝𑄬𑄥𑄴 𑄉𑄮𑄢𑄮𑄖𑄳𑄖𑄬 = You all are doing too much | sentence | grammar=CK-0512, CK-0523
+- CK-0457 | Tarai bari bes gorodond | 𑄖𑄧𑄢𑄭 𑄝𑄧𑄢𑄨 𑄝𑄬𑄥𑄴 𑄉𑄮𑄢𑄮𑄘𑄮𑄚𑄳𑄘𑄴 = They are doing too much | sentence | grammar=CK-0512, CK-0523
+- CK-0458 | Ami baat hebatte jette tara gorot | 𑄃𑄧𑄟𑄨 𑄝𑄖𑄴 𑄦𑄬𑄝𑄧𑄖𑄳𑄖𑄬 𑄎𑄬𑄖𑄳𑄖𑄬 𑄖𑄧𑄢𑄧 𑄉𑄮𑄢𑄮𑄖𑄴 = We are going to their house to eat | sentence | grammar=CK-0512, CK-0529, CK-0530
+- CK-0459 | Tarai baat hebatte jadond tara gorot | 𑄖𑄧𑄢𑄭 𑄝𑄖𑄴 𑄦𑄬𑄝𑄧𑄖𑄳𑄖𑄬 𑄎𑄧𑄘𑄮𑄚𑄳𑄘𑄴 𑄖𑄧𑄢𑄧 𑄉𑄮𑄢𑄮𑄖𑄴 = They are going to their house to eat | sentence | grammar=CK-0512, CK-0529, CK-0530, CK-0539
+- CK-0460 | Tui hitte lajor? | 𑄖𑄪𑄄 𑄦𑄨𑄖𑄳𑄖𑄬 𑄣𑄧𑄎𑄮𑄢𑄴𑅃 = Why are you shy? | sentence | grammar=CK-0512, CK-0519, CK-0532 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0461 | guro | 𑄉𑄪𑄢𑄮 = small kid | word | grammar=CK-0512
+- CK-0462 | mile so | 𑄟𑄨𑄣𑄬 𑄥𑄮 = girl child | sentence | grammar=CK-0512
+- CK-0463 | mile saw | 𑄟𑄨𑄣𑄬 𑄥𑄧𑄤𑄴 = look girls | sentence | grammar=CK-0512
+- CK-0464 | Tui mile so boa loi baat hebe nahi? | 𑄖𑄪𑄄 𑄟𑄨𑄣𑄬 𑄥𑄮 𑄝𑄮𑄃𑄧 𑄣𑄰 𑄝𑄖𑄴 𑄦𑄬𑄝𑄬 𑄚𑄧𑄦𑄨𑅃 = Will you eat rice with the girl child? | sentence | grammar=CK-0510, CK-0512, CK-0515, CK-0527 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0465 | Guro boa bera jeye | 𑄉𑄪𑄢𑄮 𑄝𑄮𑄃𑄧 𑄝𑄬𑄢𑄧 𑄎𑄬𑄡𑄬 = The small kid went roaming | sentence | grammar=CK-0512, CK-0527
+- CK-0466 | Mile so boa bera jebo | 𑄟𑄨𑄣𑄬 𑄥𑄮 𑄝𑄮𑄃𑄧 𑄝𑄬𑄢𑄧 𑄎𑄬𑄝𑄮 = The girl child will go roaming | sentence | grammar=CK-0512, CK-0527
+- CK-0467 | Idu ai, tore mui bera nejem | 𑄄𑄘𑄪 𑄃𑄭, 𑄖𑄮𑄢𑄬 𑄟𑄪𑄄 𑄝𑄬𑄢𑄧 𑄚𑄬𑄎𑄬𑄟𑄴 = Come here, I will take you roaming | sentence | grammar=CK-0512, CK-0536 | script_doubt: English/loan word spelling; ui/ey/ay ending spelling doubt
+- CK-0468 | Ami idu agi | 𑄃𑄧𑄟𑄨 𑄄𑄘𑄪 𑄃𑄧𑄉𑄨 = We are here | sentence | grammar=CK-0512, CK-0525, CK-0536
+- CK-0469 | Mui idu agong | 𑄟𑄪𑄄 𑄄𑄘𑄪 𑄃𑄧𑄉𑄮𑄋𑄴 = I am here | sentence | grammar=CK-0512, CK-0525, CK-0536 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0470 | Tumi idu ago | 𑄖𑄪𑄟𑄨 𑄄𑄘𑄪 𑄃𑄧𑄉𑄮 = You all are here | sentence | grammar=CK-0512, CK-0525, CK-0536
+- CK-0471 | hubot | 𑄦𑄪𑄝𑄮𑄖𑄴 = where | word | grammar=CK-0512
+- CK-0472 | hudu | 𑄦𑄪𑄘𑄪 = where | word | grammar=CK-0512
+- CK-0473 | Jei gada | 𑄎𑅆 𑄉𑄧𑄘𑄧 = Let us go to bathe | sentence | grammar=CK-0512
+- CK-0474 | Hoi tenga? | 𑄦𑄰 𑄖𑄬𑄋𑄧𑅃 = How much money? | sentence | grammar=CK-0512
+- CK-0475 | balok durot | 𑄝𑄧𑄣𑄮𑄇𑄴 𑄘𑄪𑄢𑄮𑄖𑄴 = very far | sentence | grammar=CK-0512
+- CK-0476 | balok durot age | 𑄝𑄧𑄣𑄮𑄇𑄴 𑄘𑄪𑄢𑄮𑄖𑄴 𑄃𑄧𑄉𑄬 = it is very far | sentence | grammar=CK-0525
+- CK-0477 | Tara gorand balok durot age | 𑄖𑄧𑄢𑄧 𑄉𑄮𑄢𑄧𑄚𑄳𑄘𑄴 𑄝𑄧𑄣𑄮𑄇𑄴 𑄘𑄪𑄢𑄮𑄖𑄴 𑄃𑄧𑄉𑄬 = Their house is very far | sentence | grammar=CK-0525, CK-0539
+- CK-0478 | hanjaba | 𑄦𑄧𑄚𑄳𑄎𑄧𑄝𑄧 = near | word | grammar=CK-0512
+- CK-0479 | KFC hanjaba gure age nahi? | 𑄇𑄳𑄜𑄳𑄌𑄴 𑄦𑄧𑄚𑄳𑄎𑄧𑄝𑄧 𑄉𑄪𑄢𑄬 𑄃𑄧𑄉𑄬 𑄚𑄧𑄦𑄨𑅃 = Is KFC near here? | sentence | grammar=CK-0510, CK-0525, CK-0528
+- CK-0480 | Balok durot noi, hanjaba gure age | 𑄝𑄧𑄣𑄮𑄇𑄴 𑄘𑄪𑄢𑄮𑄖𑄴 𑄚𑄰, 𑄦𑄧𑄚𑄳𑄎𑄧𑄝𑄧 𑄉𑄪𑄢𑄬 𑄃𑄧𑄉𑄬 = Not very far, it is near here | sentence | grammar=CK-0525, CK-0528, CK-0539
+- CK-0481 | Mui tore marim | 𑄟𑄪𑄄 𑄖𑄮𑄢𑄬 𑄟𑄧𑄢𑄨𑄟𑄴 = I will beat you | sentence | grammar=CK-0512, CK-0526 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0482 | Mui no marim tore | 𑄟𑄪𑄄 𑄚𑄮 𑄟𑄧𑄢𑄨𑄟𑄴 𑄖𑄮𑄢𑄬 = I will not beat you | sentence | grammar=CK-0512, CK-0526 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0483 | Tuoi more maribe na no maribe | 𑄖𑄪𑄃𑄰 𑄟𑄮𑄢𑄬 𑄟𑄧𑄢𑄨𑄝𑄬 𑄚𑄧 𑄚𑄮 𑄟𑄧𑄢𑄨𑄝𑄬 = Will you beat me or not? | sentence | grammar=CK-0511, CK-0512, CK-0526
+- CK-0484 | Tui more maribe nahi? | 𑄖𑄪𑄄 𑄟𑄮𑄢𑄬 𑄟𑄧𑄢𑄨𑄝𑄬 𑄚𑄧𑄦𑄨𑅃 = Will you beat me? | sentence | grammar=CK-0510, CK-0512, CK-0526 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0485 | Ami mundirot siyong dibar jebong | 𑄃𑄧𑄟𑄨 𑄟𑄪𑄚𑄳𑄘𑄨𑄢𑄮𑄖𑄴 𑄥𑄨𑄡𑄮𑄋𑄴 𑄘𑄨𑄝𑄧𑄢𑄴 𑄎𑄬𑄝𑄮𑄋𑄴 = We will go to the temple to give food | sentence | grammar=CK-0512, CK-0529, CK-0530
+- CK-0486 | Ami mundirottund ecchedey | 𑄃𑄧𑄟𑄨 𑄟𑄪𑄚𑄳𑄘𑄨𑄢𑄮𑄖𑄳𑄖𑄪𑄚𑄳𑄘𑄴 𑄆𑄌𑄳𑄍𑄬𑄘𑄬𑄡𑄴 = We came from the temple | sentence | grammar=CK-0512, CK-0530 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0487 | Mui mundirottund ecchongay | 𑄟𑄪𑄄 𑄟𑄪𑄚𑄳𑄘𑄨𑄢𑄮𑄖𑄳𑄖𑄪𑄚𑄳𑄘𑄴 𑄆𑄌𑄳𑄍𑄮𑄋𑄧𑄡𑄴 = I came from the temple | sentence | grammar=CK-0512, CK-0530 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0488 | Tumi mundirottund ecchodey | 𑄖𑄪𑄟𑄨 𑄟𑄪𑄚𑄳𑄘𑄨𑄢𑄮𑄖𑄳𑄖𑄪𑄚𑄳𑄘𑄴 𑄆𑄌𑄳𑄍𑄮𑄘𑄬𑄡𑄴 = You all came from the temple | sentence | grammar=CK-0512, CK-0530 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0489 | Tarai mundirottund ecchondey | 𑄖𑄧𑄢𑄭 𑄟𑄪𑄚𑄳𑄘𑄨𑄢𑄮𑄖𑄳𑄖𑄪𑄚𑄳𑄘𑄴 𑄆𑄌𑄳𑄍𑄮𑄚𑄳𑄘𑄬𑄡𑄴 = They came from the temple | sentence | grammar=CK-0512, CK-0530 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0490 | mama | 𑄟𑄧𑄟𑄧 = mummy/mom | word | grammar=CK-0512
+- CK-0491 | Mama hoyede tore nejebar | 𑄟𑄧𑄟𑄧 𑄦𑄮𑄡𑄬𑄘𑄬 𑄖𑄮𑄢𑄬 𑄚𑄬𑄎𑄬𑄝𑄧𑄢𑄴 = Mom said to take you | sentence | grammar=CK-0516, CK-0529
+- CK-0492 | Mama hoi tenga loi hinilo? | 𑄟𑄧𑄟𑄧 𑄦𑄰 𑄖𑄬𑄋𑄧 𑄣𑄰 𑄦𑄨𑄚𑄨𑄣𑄮𑅃 = For how much money did mom buy? | sentence | grammar=CK-0512
+- CK-0493 | Mama gada jebattey hoyede | 𑄟𑄧𑄟𑄧 𑄉𑄧𑄘𑄧 𑄎𑄬𑄝𑄧𑄖𑄳𑄖𑄬𑄡𑄴 𑄦𑄮𑄡𑄬𑄘𑄬 = Mom said let us go to bathe | sentence | grammar=CK-0516, CK-0529 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0494 | Mui no arim | 𑄟𑄪𑄄 𑄚𑄮 𑄃𑄧𑄢𑄨𑄟𑄴 = I will not | sentence | grammar=CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0495 | Mui no parim | 𑄟𑄪𑄄 𑄚𑄮 𑄛𑄧𑄢𑄨𑄟𑄴 = I will not be able | sentence | grammar=CK-0512 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0496 | Tumi no ariba no ariba? | 𑄖𑄪𑄟𑄨 𑄚𑄮 𑄃𑄧𑄢𑄨𑄝𑄧 𑄚𑄮 𑄃𑄧𑄢𑄨𑄝𑄧𑅃 = Will you all or will you all not? | sentence | grammar=CK-0512
+- CK-0497 | Jemboi, no ole mer hemboi mamattund | 𑄎𑄬𑄟𑄳𑄝𑄰, 𑄚𑄮 𑄃𑄮𑄣𑄬 𑄟𑄬𑄢𑄴 𑄦𑄬𑄟𑄳𑄝𑄰 𑄟𑄧𑄟𑄧𑄖𑄳𑄖𑄪𑄚𑄳𑄘𑄴 = I will go, if not I will get beaten by mom | sentence | grammar=CK-0530, CK-0531
+- CK-0498 | Guro boa jebogoi, no ole mer hebo mamattund | 𑄉𑄪𑄢𑄮 𑄝𑄮𑄃𑄧 𑄎𑄬𑄝𑄮𑄉𑄰, 𑄚𑄮 𑄃𑄮𑄣𑄬 𑄟𑄬𑄢𑄴 𑄦𑄬𑄝𑄮 𑄟𑄧𑄟𑄧𑄖𑄳𑄖𑄪𑄚𑄳𑄘𑄴 = The small kid will go, if not he will get beaten by mom | sentence | grammar=CK-0515, CK-0527, CK-0530, CK-0531
+- CK-0499 | Mui Chakma hoda sigonggor | 𑄟𑄪𑄄 𑄍𑄧𑄇𑄳𑄟𑄧 𑄦𑄮𑄘𑄧 𑄥𑄨𑄉𑄮𑄋𑄳𑄉𑄮𑄢𑄴 = I am learning Chakma | sentence | grammar=CK-0512, CK-0538 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0500 | Tui more sige dosh | 𑄖𑄪𑄄 𑄟𑄮𑄢𑄬 𑄥𑄨𑄉𑄬 𑄘𑄮𑄥𑄴 = You teach me | sentence | grammar=CK-0512, CK-0538 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0501 | judo | 𑄎𑄪𑄘𑄮 = different, other | word | grammar=CK-0512
+- CK-0502 | tolloi | 𑄖𑄮𑄣𑄳𑄣𑄰 = with you | word | grammar=CK-0537
+- CK-0503 | molloi | 𑄟𑄮𑄣𑄳𑄣𑄰 = with me | word | grammar=CK-0537
+- CK-0504 | mile | 𑄟𑄨𑄣𑄬 = girl | word | grammar=CK-0512
+- CK-0505 | morod | 𑄟𑄮𑄢𑄮𑄘𑄴 = boy | word | grammar=CK-0512
+- CK-0506 | laja | 𑄣𑄧𑄎𑄧 = shy | word | grammar=CK-0512
+- CK-0507 | Ami hobor no pey | 𑄃𑄧𑄟𑄨 𑄦𑄮𑄝𑄮𑄢𑄴 𑄚𑄮 𑄛𑄬𑄡𑄴 = We do not know | sentence | grammar=CK-0512, CK-0533 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0508 | Tumi hobor poa | 𑄖𑄪𑄟𑄨 𑄦𑄮𑄝𑄮𑄢𑄴 𑄛𑄮𑄃𑄧 = You all know | sentence | grammar=CK-0512, CK-0533
+- CK-0509 | Mui tore hakke hom | 𑄟𑄪𑄄 𑄖𑄮𑄢𑄬 𑄦𑄧𑄇𑄳𑄇𑄬 𑄦𑄮𑄟𑄴 = I will tell you later | sentence | grammar=CK-0512, CK-0518, CK-0536 | script_doubt: ui/ey/ay ending spelling doubt
+- CK-0510 | verb + nahi? |  = GRAMMAR: verb + nahi? = simple question. Example Tui more maribe nahi? = Will you beat me? nahi is Chakma question particle, not Hindi not. | grammar | grammar=CK-0510 | script_doubt: grammar rule pattern, not a spoken sentence; script not applied
+- CK-0511 | verb na no verb |  = GRAMMAR: verb na no verb = or-not question. Example Tuoi more maribe na no maribe = Will you beat me or not? Do not add nahi for or-not. | grammar | grammar=CK-0511 | script_doubt: grammar rule pattern, not a spoken sentence; script not applied
+- CK-0512 | Mui / Tui / Tae / Ami / Tumi / Tarai |  = GRAMMAR persons: Mui=I, Tui=you, Tae=he/she, Ami=we, Tumi=you all, Tarai=they. Check person form before speaking; Ami form with Tui is wrong (Tui hudu jebe?, not jebongoi). | grammar | grammar=CK-0512 | script_doubt: grammar rule pattern, not a spoken sentence; script not applied
+- CK-0513 | baat hangor / hor / har / her / hotte / hadon |  = GRAMMAR eat present: Mui baat hangor, Tui baat hor, Tae baat har, Ami baat her, Tumi baat hotte, Tarai baat hadon. | grammar | grammar=CK-0513 | script_doubt: grammar rule pattern, not a spoken sentence; script not applied
+- CK-0514 | baat heyong / heyocche / heye / heye / heyo / heyond |  = GRAMMAR eat past: Mui baat heyong, Tui baat heyocche, Tae baat heye, Ami baat heye, Tumi baat heyo, Tarai baat heyond. | grammar | grammar=CK-0514, CK-0535 | script_doubt: grammar rule pattern, not a spoken sentence; script not applied
+- CK-0515 | baat hem / hebe / hebo / hebong / heba / hebak |  = GRAMMAR eat future: Mui baat hem, Tui baat hebe, Tae baat hebo, Ami baat hebong, Tumi baat heba, Tarai baat hebak. | grammar | grammar=CK-0515 | script_doubt: grammar rule pattern, not a spoken sentence; script not applied
+- CK-0516 | hoyong / hoyocche / hoye / hoye / hoyo / hoyond |  = GRAMMAR tell past: Mui hoyong, Tui hoyocche, Tae hoye, Ami hoye, Tumi hoyo, Tarai hoyond. | grammar | grammar=CK-0516, CK-0535 | script_doubt: grammar rule pattern, not a spoken sentence; script not applied
+- CK-0517 | hoda hongor / hor / har / hor-hotte / hotte / hadon |  = GRAMMAR tell present: Mui hoda hongor, Tui hoda hor, Tae hoda har, Ami hoda hor / Ami hoda hotte, Tumi hoda hotte, Tarai hoda hadon. | grammar | grammar=CK-0517 | script_doubt: grammar rule pattern, not a spoken sentence; script not applied
+- CK-0518 | hom / hobe / hobo / hobong / hoba / hobak |  = GRAMMAR tell future: Mui hom, Tui hobe, Tae hobo, Ami hobong, Tumi hoba, Tarai hobak. | grammar | grammar=CK-0518 | script_doubt: grammar rule pattern, not a spoken sentence; script not applied
+- CK-0519 | lajang / lajor / lajar / lajittee / lajotte / lajand |  = GRAMMAR laja shy present: Mui lajang, Tui lajor, Tae lajar, Ami lajittee, Tumi lajotte, Tarai lajand. | grammar | grammar=CK-0519 | script_doubt: grammar rule pattern, not a spoken sentence; script not applied
+- CK-0520 | lajilong / lajile / lajilo / lajilongoi / lajila / lajilak |  = GRAMMAR laja shy past: Mui lajilong, Tui lajile, Tae lajilo, Ami lajilongoi, Tumi lajila, Tarai lajilak. | grammar | grammar=CK-0520, CK-0531 | script_doubt: grammar rule pattern, not a spoken sentence; script not applied
+- CK-0521 | lajem / lajibe / lajibo / lajibong / lajiba / lajibak |  = GRAMMAR laja shy future: Mui lajem, Tui lajibe, Tae lajibo, Ami lajibong, Tumi lajiba, Tarai lajibak. | grammar | grammar=CK-0521 | script_doubt: grammar rule pattern, not a spoken sentence; script not applied
+- CK-0522 | hinim / hinibe / hinibo / hinibong / hiniba / hinibak |  = GRAMMAR hin- buy future: Mui hinim, Tui hinibe, Tae hinibo, Ami hinibong, Tumi hiniba, Tarai hinibak. Past Mui/Ami hinilong(oi), present Mui hinongor, Ami hinitte (not hinotte). | grammar | grammar=CK-0522 | script_doubt: grammar rule pattern, not a spoken sentence; script not applied
+- CK-0523 | bari bes gorongor / goror / gorer / goritte / gorotte / gorodond |  = GRAMMAR gor- do present: Mui bari bes gorongor, Tui bari bes goror, Tae bari bes gorer, Ami bari bes goritte, Tumi bari bes gorotte, Tarai bari bes gorodond. Past gorilong/gorile/gorilo/gorilongoi/gorila/gorilak. Future gorim/goribe/goribo/goribong/goriba/goribak. | grammar | grammar=CK-0523 | script_doubt: grammar rule pattern, not a spoken sentence; script not applied
+- CK-0524 | gor- endings |  = GRAMMAR DOUBT: gor- endings vary by verb (goror/gorer/goritte/gorodond vs ham gurir/gorodon). Pattern not sure, it comes — Makson. If doubt ask Makson, do not guess. | grammar | grammar=CK-0524 | script_doubt: grammar rule pattern, not a spoken sentence; script not applied
+- CK-0525 | Mui idu agong / Ami idu agi / Tumi idu ago |  = GRAMMAR ag- be here: Mui idu agong=I am here, Ami idu agi=we are here (not agong), Tumi idu ago=you all are here, Tae age, Tarai agond. | grammar | grammar=CK-0512, CK-0525, CK-0536 | script_doubt: grammar rule pattern, not a spoken sentence; script not applied
+- CK-0526 | Mui tore marim / Mui no marim tore |  = GRAMMAR marim: Mui tore marim=I will beat you, Mui no marim tore=I will not beat you. Future marim/maribe/maribo/maribong/mariba/maribak. | grammar | grammar=CK-0512, CK-0526 | script_doubt: grammar rule pattern, not a spoken sentence; script not applied
+- CK-0527 | boa |  = GRAMMAR boa: helping particle like doa; boa particular par lagta hai, tui/tarai/tumi par nahi. Examples mile so boa loi, guro boa bera jeye. | grammar | grammar=CK-0527 | script_doubt: grammar rule pattern, not a spoken sentence; script not applied
+- CK-0528 | gure |  = GRAMMAR gure: like in but not completely, helps complete in indirectly, helping-verb-like. Exact meaning DOUBT. Example hanjaba gure age = it is near here. | grammar | grammar=CK-0528 | script_doubt: grammar rule pattern, not a spoken sentence; script not applied
+- CK-0529 | -batte / -bar |  = GRAMMAR purpose: -batte/-bar = to do. hebatte=to eat, hinibatte=to buy, dibar=to give, jebattey in Mama gada jebattey hoyede. | grammar | grammar=CK-0529 | script_doubt: grammar rule pattern, not a spoken sentence; script not applied
+- CK-0530 | -t / -ttund |  = GRAMMAR place: -t = at/in (mundirot=at temple, gorot=at home), -ttund = from (mundirottund=from temple, mamattund=from mom). | grammar | grammar=CK-0530 | script_doubt: grammar rule pattern, not a spoken sentence; script not applied
+- CK-0531 | -boi / -goi |  = GRAMMAR emphasis: -boi/-goi emphasis forms jemboi, jebogoi, hemboi. Example Jemboi, no ole mer hemboi mamattund. | grammar | grammar=CK-0531 | script_doubt: grammar rule pattern, not a spoken sentence; script not applied
+- CK-0532 | hitte / hiya |  = GRAMMAR why: hiya=why, hitte=why in Tui hitte lajor? = Why are you shy? Use hitte there, not hiya. | grammar | grammar=CK-0532 | script_doubt: grammar rule pattern, not a spoken sentence; script not applied
+- CK-0533 | hobor |  = GRAMMAR hobor = news/info/knowledge, only hobor, not honor. Hobor pang=I know, Tui hobor no pash=you do not know, Ami hobor no pey=we do not know, Tumi hobor poa=you all know. | grammar | grammar=CK-0533 | script_doubt: grammar rule pattern, not a spoken sentence; script not applied
+- CK-0534 | sijibo |  = GRAMMAR sijibo correct, sibjibo wrong. Sijibo=child/my baby, sibo only for a girl. | grammar | grammar=CK-0534 | script_doubt: grammar rule pattern, not a spoken sentence; script not applied
+- CK-0535 | heyocche / hoyocche |  = GRAMMAR heyocche=you ate (he-=eat), hoyocche=you told (ho-=say/tell). Do not mix. | grammar | grammar=CK-0514, CK-0516, CK-0535 | script_doubt: grammar rule pattern, not a spoken sentence; script not applied
+- CK-0536 | hakke / idu / ikku |  = GRAMMAR hakke=later (double k), idu=here, ikku/ikke=now. Mui hakke idu em=I will come here later. | grammar | grammar=CK-0536 | script_doubt: grammar rule pattern, not a spoken sentence; script not applied
+- CK-0537 | tolloi / molloi |  = GRAMMAR tolloi=with you, molloi=with me. Mui ikke tolloi hoda hongor=I am talking with you now. | grammar | grammar=CK-0537 | script_doubt: grammar rule pattern, not a spoken sentence; script not applied
+- CK-0538 | sigonggor / sige dosh |  = GRAMMAR Mui Chakma hoda sigonggor=I am learning Chakma (not sikkor). Tui more sige dosh=You teach me. | grammar | grammar=CK-0538 | script_doubt: grammar rule pattern, not a spoken sentence; script not applied
+- CK-0539 | jadond / gorand / noi |  = GRAMMAR corrections: Tarai ... jadond (not jand), Tara gorand (their house), Balok durot noi (noi here, not no). | grammar | grammar=CK-0512, CK-0539 | script_doubt: grammar rule pattern, not a spoken sentence; script not applied
+- CK-0540 | Changmha Ajhapat | 𑄌𑄋𑄴𑄟𑄳𑄦 𑄃𑄧𑄏𑄛𑄖𑄴 = the Chakma script (alphabet). Rule: consonant letter alone carries inherent long aa; vowel sign changes the vowel; maayyaa kills the vowel. Pattern: ka ki ku ke ko. | grammar | grammar=-
+- CK-0541 | aa | 𑄃 = Chakma alphabet vowel: independent vowel aa (long a) | alphabet | grammar=-
+- CK-0542 | i | 𑄄 = Chakma alphabet vowel: independent vowel i | alphabet | grammar=-
+- CK-0543 | u | 𑄅 = Chakma alphabet vowel: independent vowel u | alphabet | grammar=-
+- CK-0544 | e | 𑄆 = Chakma alphabet vowel: independent vowel e | alphabet | grammar=-
+- CK-0545 | a | 𑄃𑄧 = Chakma alphabet vowel: initial vowel a (short a, aa letter + a sign) | alphabet | grammar=-
+- CK-0546 | ii | 𑄃𑄩 = Chakma alphabet vowel: initial vowel ii (long i, aa letter + ii sign) | alphabet | grammar=-
+- CK-0547 | uu | 𑄃𑄫 = Chakma alphabet vowel: initial vowel uu (long u, aa letter + uu sign) | alphabet | grammar=-
+- CK-0548 | ai | 𑄃𑄭 = Chakma alphabet vowel: initial vowel ai (aa letter + ai sign) | alphabet | grammar=-
+- CK-0549 | oi | 𑄃𑄰 = Chakma alphabet vowel: initial vowel oi (aa letter + oi sign) | alphabet | grammar=-
+- CK-0550 | kaa | 𑄇 = Chakma alphabet consonant letter kaa (consonant + inherent long aa; Roman ka = short a form, kaa = long aa) | alphabet | grammar=-
+- CK-0551 | khaa | 𑄈 = Chakma alphabet consonant letter khaa (consonant + inherent long aa; Roman kha = short a form, khaa = long aa) | alphabet | grammar=-
+- CK-0552 | gaa | 𑄉 = Chakma alphabet consonant letter gaa (consonant + inherent long aa; Roman ga = short a form, gaa = long aa) | alphabet | grammar=-
+- CK-0553 | ghaa | 𑄊 = Chakma alphabet consonant letter ghaa (consonant + inherent long aa; Roman gha = short a form, ghaa = long aa) | alphabet | grammar=-
+- CK-0554 | ngaa | 𑄋 = Chakma alphabet consonant letter ngaa (consonant + inherent long aa; Roman nga = short a form, ngaa = long aa) | alphabet | grammar=-
+- CK-0555 | caa | 𑄌 = Chakma alphabet consonant letter caa (consonant + inherent long aa; Roman ca = short a form, caa = long aa) | alphabet | grammar=-
+- CK-0556 | chaa | 𑄍 = Chakma alphabet consonant letter chaa (consonant + inherent long aa; Roman cha = short a form, chaa = long aa) | alphabet | grammar=-
+- CK-0557 | jaa | 𑄎 = Chakma alphabet consonant letter jaa (consonant + inherent long aa; Roman ja = short a form, jaa = long aa) | alphabet | grammar=-
+- CK-0558 | jhaa | 𑄏 = Chakma alphabet consonant letter jhaa (consonant + inherent long aa; Roman jha = short a form, jhaa = long aa) | alphabet | grammar=-
+- CK-0559 | nyaa | 𑄐 = Chakma alphabet consonant letter nyaa (consonant + inherent long aa; Roman nya = short a form, nyaa = long aa) | alphabet | grammar=-
+- CK-0560 | ttaa | 𑄑 = Chakma alphabet consonant letter ttaa (consonant + inherent long aa; Roman tta = short a form, ttaa = long aa) | alphabet | grammar=-
+- CK-0561 | tthaa | 𑄒 = Chakma alphabet consonant letter tthaa (consonant + inherent long aa; Roman ttha = short a form, tthaa = long aa) | alphabet | grammar=-
+- CK-0562 | ddaa | 𑄓 = Chakma alphabet consonant letter ddaa (consonant + inherent long aa; Roman dda = short a form, ddaa = long aa) | alphabet | grammar=-
+- CK-0563 | ddhaa | 𑄔 = Chakma alphabet consonant letter ddhaa (consonant + inherent long aa; Roman ddha = short a form, ddhaa = long aa) | alphabet | grammar=-
+- CK-0564 | nnaa | 𑄕 = Chakma alphabet consonant letter nnaa (consonant + inherent long aa; Roman nna = short a form, nnaa = long aa) | alphabet | grammar=-
+- CK-0565 | taa | 𑄖 = Chakma alphabet consonant letter taa (consonant + inherent long aa; Roman ta = short a form, taa = long aa) | alphabet | grammar=-
+- CK-0566 | thaa | 𑄗 = Chakma alphabet consonant letter thaa (consonant + inherent long aa; Roman tha = short a form, thaa = long aa) | alphabet | grammar=-
+- CK-0567 | daa | 𑄘 = Chakma alphabet consonant letter daa (consonant + inherent long aa; Roman da = short a form, daa = long aa) | alphabet | grammar=-
+- CK-0568 | dhaa | 𑄙 = Chakma alphabet consonant letter dhaa (consonant + inherent long aa; Roman dha = short a form, dhaa = long aa) | alphabet | grammar=-
+- CK-0569 | naa | 𑄚 = Chakma alphabet consonant letter naa (consonant + inherent long aa; Roman na = short a form, naa = long aa) | alphabet | grammar=-
+- CK-0570 | paa | 𑄛 = Chakma alphabet consonant letter paa (consonant + inherent long aa; Roman pa = short a form, paa = long aa) | alphabet | grammar=-
+- CK-0571 | phaa | 𑄜 = Chakma alphabet consonant letter phaa (consonant + inherent long aa; Roman pha = short a form, phaa = long aa) | alphabet | grammar=-
+- CK-0572 | baa | 𑄝 = Chakma alphabet consonant letter baa (consonant + inherent long aa; Roman ba = short a form, baa = long aa) | alphabet | grammar=-
+- CK-0573 | bhaa | 𑄞 = Chakma alphabet consonant letter bhaa (consonant + inherent long aa; Roman bha = short a form, bhaa = long aa) | alphabet | grammar=-
+- CK-0574 | maa | 𑄟 = Chakma alphabet consonant letter maa (consonant + inherent long aa; Roman ma = short a form, maa = long aa) | alphabet | grammar=-
+- CK-0575 | yyaa | 𑄠 = Chakma alphabet consonant letter yyaa (consonant + inherent long aa; Roman yya = short a form, yyaa = long aa) | alphabet | grammar=-
+- CK-0576 | yaa | 𑄡 = Chakma alphabet consonant letter yaa (consonant + inherent long aa; Roman ya = short a form, yaa = long aa) | alphabet | grammar=-
+- CK-0577 | raa | 𑄢 = Chakma alphabet consonant letter raa (consonant + inherent long aa; Roman ra = short a form, raa = long aa) | alphabet | grammar=-
+- CK-0578 | laa | 𑄣 = Chakma alphabet consonant letter laa (consonant + inherent long aa; Roman la = short a form, laa = long aa) | alphabet | grammar=-
+- CK-0579 | waa | 𑄤 = Chakma alphabet consonant letter waa (consonant + inherent long aa; Roman wa = short a form, waa = long aa) | alphabet | grammar=-
+- CK-0580 | vaa | 𑅇 = Chakma alphabet consonant letter vaa (consonant + inherent long aa; Roman va = short a form, vaa = long aa) | alphabet | grammar=-
+- CK-0581 | saa | 𑄥 = Chakma alphabet consonant letter saa (consonant + inherent long aa; Roman sa = short a form, saa = long aa) | alphabet | grammar=-
+- CK-0582 | haa | 𑄦 = Chakma alphabet consonant letter haa (consonant + inherent long aa; Roman ha = short a form, haa = long aa) | alphabet | grammar=-
+- CK-0583 | llaa | 𑅄 = Chakma alphabet consonant letter llaa (consonant + inherent long aa; Roman lla = short a form, llaa = long aa) | alphabet | grammar=-
+- CK-0584 | ka | 𑄇𑄧 = Chakma alphabet vowel sign: a sign (short a), shown with ka letter as pattern example | alphabet | grammar=-
+- CK-0585 | kaa | 𑄇 = Chakma alphabet vowel sign: inherent aa, no sign, shown with ka letter as pattern example | alphabet | grammar=-
+- CK-0586 | ki | 𑄇𑄨 = Chakma alphabet vowel sign: i sign, shown with ka letter as pattern example | alphabet | grammar=-
+- CK-0587 | kii | 𑄇𑄩 = Chakma alphabet vowel sign: ii sign (long i), shown with ka letter as pattern example | alphabet | grammar=-
+- CK-0588 | ku | 𑄇𑄪 = Chakma alphabet vowel sign: u sign, shown with ka letter as pattern example | alphabet | grammar=-
+- CK-0589 | kuu | 𑄇𑄫 = Chakma alphabet vowel sign: uu sign (long u), shown with ka letter as pattern example | alphabet | grammar=-
+- CK-0590 | ke | 𑄇𑄬 = Chakma alphabet vowel sign: e sign, shown with ka letter as pattern example | alphabet | grammar=-
+- CK-0591 | kai | 𑄇𑄭 = Chakma alphabet vowel sign: ai sign, shown with ka letter as pattern example | alphabet | grammar=-
+- CK-0592 | ko | 𑄇𑄮 = Chakma alphabet vowel sign: o sign, shown with ka letter as pattern example | alphabet | grammar=-
+- CK-0593 | kau | 𑄇𑄯 = Chakma alphabet vowel sign: au sign, shown with ka letter as pattern example | alphabet | grammar=-
+- CK-0594 | koi | 𑄇𑄰 = Chakma alphabet vowel sign: oi sign, shown with ka letter as pattern example | alphabet | grammar=-
+- CK-0595 | kei | 𑄇𑅆 = Chakma alphabet vowel sign: ei sign, shown with ka letter as pattern example | alphabet | grammar=-
+- CK-0596 | kaa (aa sign) | 𑄇𑅅 = Chakma alphabet vowel sign: aa sign, shown with ka letter as pattern example | alphabet | grammar=-
+- CK-0597 | ko (o mark) | 𑄇𑄱 = Chakma alphabet vowel sign: o mark, shown with ka letter as pattern example | alphabet | grammar=-
+- CK-0598 | kau (au mark) | 𑄇𑄲 = Chakma alphabet vowel sign: au mark, shown with ka letter as pattern example | alphabet | grammar=-
+- CK-0599 | ng (candrabindu) | 𑄇𑄀 = Chakma alphabet sign: candrabindu sign, nasal sound, shown with ka | alphabet | grammar=-
+- CK-0600 | ng (anusvara) | 𑄇𑄁 = Chakma alphabet sign: anusvara sign, nasal sound, shown with ka | alphabet | grammar=-
+- CK-0601 | h (visarga) | 𑄇𑄂 = Chakma alphabet sign: visarga sign, final h sound, shown with ka | alphabet | grammar=-
+- CK-0602 | k (virama) | 𑄇𑄳 = Chakma alphabet sign: virama sign, joins consonants / kills inherent vowel in cluster | alphabet | grammar=-
+- CK-0603 | k (maayyaa) | 𑄇𑄴 = Chakma alphabet sign: maayyaa sign, kills inherent vowel at word end | alphabet | grammar=-
+- CK-0604 | ka ki ku ke ko | 𑄇𑄧 𑄇𑄨 𑄇𑄪 𑄇𑄬 𑄇𑄮 = Chakma alphabet chart pattern: same consonant ka with vowel signs a, i, u, e, o = ka ki ku ke ko. Apply same pattern to every consonant. | grammar | grammar=-
+- CK-0605 | 0 | 𑄶 = Chakma alphabet digit 0 | alphabet | grammar=-
+- CK-0606 | 1 | 𑄷 = Chakma alphabet digit 1 | alphabet | grammar=-
+- CK-0607 | 2 | 𑄸 = Chakma alphabet digit 2 | alphabet | grammar=-
+- CK-0608 | 3 | 𑄹 = Chakma alphabet digit 3 | alphabet | grammar=-
+- CK-0609 | 4 | 𑄺 = Chakma alphabet digit 4 | alphabet | grammar=-
+- CK-0610 | 5 | 𑄻 = Chakma alphabet digit 5 | alphabet | grammar=-
+- CK-0611 | 6 | 𑄼 = Chakma alphabet digit 6 | alphabet | grammar=-
+- CK-0612 | 7 | 𑄽 = Chakma alphabet digit 7 | alphabet | grammar=-
+- CK-0613 | 8 | 𑄾 = Chakma alphabet digit 8 | alphabet | grammar=-
+- CK-0614 | 9 | 𑄿 = Chakma alphabet digit 9 | alphabet | grammar=-
+- CK-0615 | section mark | 𑅀 = Chakma alphabet punctuation: section mark punctuation | alphabet | grammar=-
+- CK-0616 | danda | 𑅁 = Chakma alphabet punctuation: danda punctuation, sentence end | alphabet | grammar=-
+- CK-0617 | double danda | 𑅂 = Chakma alphabet punctuation: double danda punctuation | alphabet | grammar=-
+- CK-0618 | ? | 𑅃 = Chakma alphabet punctuation: question mark punctuation | alphabet | grammar=-
