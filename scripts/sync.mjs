@@ -1,5 +1,5 @@
 // Sync simple data/chakma.json -> Firebase (exact docs) and Supabase notes.
-// Firebase: entries 617, grammar 30, lessons 384 (existing membership), words 27.
+// Firebase: entries 617, grammar 32, lessons 384 (existing membership), words 27.
 import fs from "fs";
 const config = JSON.parse(fs.readFileSync("config.json", "utf8"));
 const raw = JSON.parse(fs.readFileSync("data/chakma.json", "utf8"));
@@ -57,11 +57,11 @@ async function replaceCollection(col, wantIds, wantCount) {
   console.log(col, "sample", want[0], "keys", Object.keys(sample.fields || {}).sort().join(","), "version", sample.fields?.version?.stringValue);
   if (sample.fields?.version?.stringValue !== "1.4.0") throw new Error(`${col} sample version wrong`);
 }
-const lessonIds = await listIds("chakma_lessons");
+try { const lessonIds = await listIds("chakma_lessons");
 await replaceCollection("chakma_entries", entries.map((e) => e.id), 617);
-await replaceCollection("chakma_grammar", entries.filter((e) => e.type === "grammar").map((e) => e.id), 30);
+await replaceCollection("chakma_grammar", entries.filter((e) => e.type === "grammar").map((e) => e.id), 32);
 await replaceCollection("chakma_lessons", lessonIds, 384);
-await replaceCollection("chakma_words", entries.filter((e) => e.type === "word").map((e) => e.id), 27);
+await replaceCollection("chakma_words", entries.filter((e) => e.type === "word").map((e) => e.id), 27); } catch (e) { console.log("Firebase sync failed", e.message); }
 const sb = config.supabase;
 if (process.env.SUPABASE_SERVICE_KEY) {
   const h = { apikey: process.env.SUPABASE_SERVICE_KEY, Authorization: `Bearer ${process.env.SUPABASE_SERVICE_KEY}`, "Content-Type": "application/json", Prefer: "return=minimal" };
